@@ -11,8 +11,14 @@ const host = process.env.IMAGE2_UI_HOST || (hostFlagIndex >= 0 ? process.argv[ho
 const types = { ".html":"text/html; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".mjs":"text/javascript; charset=utf-8", ".css":"text/css; charset=utf-8", ".json":"application/json; charset=utf-8", ".png":"image/png", ".jpg":"image/jpeg", ".jpeg":"image/jpeg", ".webp":"image/webp", ".svg":"image/svg+xml", ".mp4":"video/mp4", ".webm":"video/webm" };
 
 const server = http.createServer((request, response) => {
-  const requestUrl = new URL(request.url || "/", `http://${request.headers.host || "127.0.0.1"}`);
-  let pathname = decodeURIComponent(requestUrl.pathname);
+  // A path such as "//" parses as a host-less URL and throws; answer it instead of crashing the server.
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(request.url || "/", `http://${request.headers.host || "127.0.0.1"}`).pathname);
+  } catch {
+    response.writeHead(400, { "Content-Type":"text/plain; charset=utf-8" }).end("Bad request");
+    return;
+  }
   if (pathname.endsWith("/")) pathname += "index.html";
   const target = path.resolve(root, `.${pathname}`);
   if (target !== root && !target.startsWith(`${root}${path.sep}`)) {
