@@ -1160,19 +1160,37 @@ function initSystemRuleTags() {
     targets.forEach((target) => target.classList.toggle("is-rule-active", target.dataset.rule === rule));
     cards.forEach((card) => card.classList.toggle("is-rule-active", card.dataset.ruleCard === rule));
 
+  }
+
+  // A tag jumps to its rule card: bring the card fully into view, then pulse it so the eye lands on it.
+  function jumpToCard(rule) {
     const card = cards.find((item) => item.dataset.ruleCard === rule);
     if (!card) return;
+    const header = document.querySelector("[data-site-header]");
+    const topInset = header ? Math.max(0, header.getBoundingClientRect().bottom) + 12 : 12;
     const rect = card.getBoundingClientRect();
-    if (rect.top < 0 || rect.bottom > window.innerHeight) {
-      card.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    if (rect.top < topInset || rect.bottom > window.innerHeight - 12) {
+      const top = window.scrollY + rect.top - Math.max(topInset, (window.innerHeight - rect.height) / 2);
+      window.scrollTo({ top, behavior: reducedMotion.matches ? "auto" : "smooth" });
     }
+    if (reducedMotion.matches) return;
+    card.animate(
+      [
+        { scale: "1" },
+        { scale: "1.045", offset: .35 },
+        { scale: "1" },
+      ],
+      { duration: 520, delay: 120, easing: "cubic-bezier(.2,.8,.2,1)" },
+    );
   }
 
   const toggleRule = (rule) => setActiveRule(stage.dataset.activeRule === rule ? null : rule);
 
   tags.forEach((tag) => tag.addEventListener("click", (event) => {
     event.stopPropagation();
-    toggleRule(tag.dataset.ruleTag);
+    const rule = tag.dataset.ruleTag;
+    toggleRule(rule);
+    if (stage.dataset.activeRule === rule) jumpToCard(rule);
   }));
   cards.forEach((card) => card.addEventListener("click", (event) => {
     event.stopPropagation();
