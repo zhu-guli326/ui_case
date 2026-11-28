@@ -26,11 +26,12 @@
   <script src="./src/core/analytics/analytics.config.js"></script>
   <script src="./src/core/analytics/analytics.js" defer></script>
   <script src="./src/features/home/home.js" defer></script>
-  <script src="./src/features/home/specular-button.js" defer></script>
+  <script src="./src/features/home/home-system-explainer.js" defer></script>
   <script src="./src/features/home/home-cta.js" defer></script>
   <script src="./src/features/home/home-cta-motion.js" defer></script>
   <script src="./src/features/home/home-system-live-motion.js" defer></script>
-  <script src="./src/features/home/home-hero-motion.js" defer></script>
+  <script type="module" src="./assets/home/interactive.js"></script>
+  <link rel="stylesheet" href="./assets/home/interactive.css">
   <script src="./src/features/home/home-global-motion.js" defer></script>
   <script src="./src/features/home/featured-carousel-autoplay.js" defer></script>
 </head>
@@ -48,8 +49,22 @@
           <a class="text-link-light" href="./library.html?lang=zh" data-smart-lang-link="./library.html"><span data-zh="先看看案例" data-en="Browse references">先看看案例</span> ↗</a>
         </div>
       </div>
-      <a class="project-scroll" href="#cases"><span data-zh="往下看看" data-en="Keep scrolling">往下看看</span><i></i></a>
+      <a class="project-scroll" href="#design-dna"><span data-zh="往下看看" data-en="Keep scrolling">往下看看</span><i></i></a>
     </header>
+
+    <section class="dna-hero" id="design-dna" aria-labelledby="designDnaTitle">
+      <div class="dna-intro">
+        <p class="dna-eyebrow">ONDESIGN / DESIGN DNA FOR AI CODING</p>
+        <h2 id="designDnaTitle" data-zh="让 AI 看懂，
+你想要的设计。" data-en="Give AI a clearer
+design direction.">让 AI 看懂，<br>你想要的设计。</h2>
+        <p class="dna-description" data-zh="从真实界面中找参考，把字体、配色、间距和组件变成清晰的设计规则，再交给 AI 构建。" data-en="Find a real interface you love. Turn its type, color, spacing and components into clear rules, then build with AI.">从真实界面中找参考，把字体、配色、间距和组件变成清晰的设计规则，再交给 AI 构建。</p>
+        <div class="dna-actions"><a class="dna-primary" href="./library.html?lang=zh" data-smart-lang-link="./library.html"><span data-zh="浏览真实案例" data-en="Explore real cases">浏览真实案例</span><span aria-hidden="true">↗</span></a><a class="dna-secondary" href="#capabilities" data-zh="了解如何使用 ↓" data-en="See how it works ↓">了解如何使用 ↓</a></div>
+        <ol class="dna-path"><li><span>01</span><b data-zh="找参考" data-en="Discover">找参考</b></li><li><span>02</span><b data-zh="拆规则" data-en="Define">拆规则</b></li><li><span>03</span><b data-zh="交给 AI" data-en="Build">交给 AI</b></li></ol>
+        <p class="dna-note" data-zh="从喜欢的界面，到有依据的设计。" data-en="From an interface you love to decisions you can explain.">从喜欢的界面，到有依据的设计。</p>
+      </div>
+      <div id="designCanvas"><noscript><p>Design DNA：字体、配色、间距与组件，共同构成一致的界面规则。 / Typography, color, spacing and components create a coherent interface.</p></noscript></div>
+    </section>
 
     <section class="featured-cases" id="cases" aria-labelledby="featuredCasesTitle">
       <header class="featured-cases-heading">
@@ -120,25 +135,29 @@
         <p data-zh="同一套字体、颜色、间距和组件状态，页面一多也不会越做越散。" data-en="Keep the same type, color, spacing, and component states so the product stays coherent as it grows.">同一套字体、颜色、间距和组件状态，页面一多也不会越做越散。</p>
       </header>
 
-      <div class="system-explainer-stage">
+      <div class="system-explainer-stage" data-system-tour>
         <article class="system-app" aria-label="Design system applied to a real product interface">
-          <div class="system-app-topbar"><span class="system-app-brand"><i>O</i>ONDesign</span><span class="system-app-search" data-zh="搜页面、组件或项目…" data-en="Search pages, components, or projects…">搜页面、组件或项目…</span><span class="system-app-top-actions">⌘K · ●</span></div>
-          <div class="system-app-body">
-            <aside class="system-app-sidebar"><span data-zh="概览" data-en="Overview">概览</span><span data-zh="项目" data-en="Projects">项目</span><span data-zh="页面" data-en="Pages">页面</span><span data-zh="组件" data-en="Components">组件</span><span data-zh="Token" data-en="Tokens">Token</span><span data-zh="团队" data-en="Team">团队</span><span data-zh="设置" data-en="Settings">设置</span></aside>
-            <div class="system-app-main">
-              <div class="system-app-hero"><div><h3 data-zh="把设计和开发放到一条线上" data-en="Keep design and development on the same track">把设计和开发放到一条线上</h3><p data-zh="参考、组件、页面和 Token 放在一起，改一处，后面都能跟着走。" data-en="Keep references, components, pages, and tokens together so one change can carry through the rest.">参考、组件、页面和 Token 放在一起，改一处，后面都能跟着走。</p><div class="system-app-actions"><button type="button" data-zh="新建一个页面" data-en="New page">新建一个页面</button><button type="button" data-zh="导入现有设计" data-en="Import design">导入现有设计</button></div></div><div class="system-app-art" aria-hidden="true"><i>O</i></div></div>
-              <div class="system-app-section-title"><span data-zh="最近在做" data-en="Recent work">最近在做</span><a href="./library.html?lang=zh" data-smart-lang-link="./library.html" data-zh="都看看 ↗" data-en="See all ↗">都看看 ↗</a></div>
-              <div class="system-projects"><article class="system-project-card"><div class="system-project-thumb"></div><strong>ONDesign</strong><small data-zh="进行中 · 2 小时前" data-en="In progress · 2h ago">进行中 · 2 小时前</small></article><article class="system-project-card"><div class="system-project-thumb"></div><strong data-zh="数据分析" data-en="Analytics">数据分析</strong><small data-zh="进行中 · 1 天前" data-en="In progress · 1d ago">进行中 · 1 天前</small></article><article class="system-project-card"><div class="system-project-thumb"></div><strong data-zh="组件库" data-en="Component library">组件库</strong><small data-zh="已发布 · 3 天前" data-en="Published · 3d ago">已发布 · 3 天前</small></article><article class="system-project-card"><div class="system-project-thumb"></div><strong data-zh="后台系统" data-en="Admin system">后台系统</strong><small data-zh="进行中 · 1 周前" data-en="In progress · 1w ago">进行中 · 1 周前</small></article></div>
-              <div class="system-app-section-title"><span data-zh="最近改了什么" data-en="Recent changes">最近改了什么</span></div>
-              <div class="system-activity"><span><span data-zh="改了组件" data-en="Updated component">改了组件</span><b>Button / Primary</b></span><span><span data-zh="加了新页面" data-en="Added page">加了新页面</span><b data-zh="数据看板" data-en="Dashboard">数据看板</b></span></div>
+          <span class="system-app-pixels system-app-pixels-a" aria-hidden="true"></span>
+          <span class="system-app-pixels system-app-pixels-b" aria-hidden="true"></span>
+          <div class="system-app-stack">
+            <p class="system-app-eyebrow" data-tour-target="eyebrow" data-spec="12 / Medium"><span>WEB · EXPERIMENTAL</span><span class="system-app-status" data-tour-target="status" data-spec="Success · Info · Warning"><i></i>LIVE</span></p>
+            <span class="system-app-gap" data-tour-target="gap-1" aria-hidden="true"><b>24</b></span>
+            <h3 class="system-app-title" data-tour-target="title" data-spec="72 / Semibold">BRING YOUR TEAM<br>TO THE TABLE.</h3>
+            <span class="system-app-gap" data-tour-target="gap-2" aria-hidden="true"><b>16</b></span>
+            <p class="system-app-copy" data-tour-target="copy" data-spec="16 / Regular" data-zh="一套规则落到每一页，产品才会长成同一个样子。" data-en="One set of rules on every page keeps the product looking like one product.">一套规则落到每一页，产品才会长成同一个样子。</p>
+            <span class="system-app-gap" data-tour-target="gap-3" aria-hidden="true"><b>24</b></span>
+            <div class="system-app-actions">
+              <span class="system-app-ghost" data-tour-target="ghost" data-spec="Secondary" data-zh="先看规则" data-en="See the rules">先看规则</span>
+              <span class="system-app-cta" data-tour-target="cta" data-spec="Primary · #18A957">PRE-REGISTER</span>
             </div>
           </div>
+          <span class="system-app-cursor" aria-hidden="true"></span>
         </article>
 
-        <aside class="system-callout system-callout-left system-callout-type"><div class="system-callout-title"><i>Aa</i><span data-zh="字体" data-en="Typography">字体</span></div><div class="type-sample"><strong><span data-zh="大标题" data-en="Heading">大标题</span><em>32 / Bold</em></strong><p><span data-zh="正文" data-en="Body">正文</span><em>16 / Regular</em></p><small><span data-zh="辅助文字" data-en="Supporting text">辅助文字</span><em>12 / Regular</em></small></div></aside>
-        <aside class="system-callout system-callout-left system-callout-spacing"><div class="system-callout-title"><i>▦</i><span data-zh="间距" data-en="Spacing">间距</span></div><div class="spacing-sample" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="spacing-note">24 · 16 · 24</div></aside>
-        <aside class="system-callout system-callout-right system-callout-color"><div class="system-callout-title"><i>◐</i><span data-zh="颜色" data-en="Colors">颜色</span></div><div class="color-sample"><div class="color-sample-row"><span class="color-chip color-chip-primary" data-zh="主按钮" data-en="Primary">主按钮</span><span class="color-chip" data-zh="次按钮" data-en="Secondary">次按钮</span></div><div class="color-sample-row"><span class="color-chip color-chip-success" data-zh="成功" data-en="Success">成功</span><span class="color-chip color-chip-info" data-zh="信息" data-en="Info">信息</span><span class="color-chip color-chip-warning" data-zh="提醒" data-en="Warning">提醒</span></div></div></aside>
-        <aside class="system-callout system-callout-right system-callout-states"><div class="system-callout-title"><i>◇</i><span data-zh="组件状态" data-en="Component states">组件状态</span></div><div class="state-sample"><div class="state-row"><span>Default</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row"><span>Hover</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row"><span>Active</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row"><span>Disabled</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div></div></aside>
+        <aside class="system-callout system-callout-left system-callout-type" data-tour-rule="type" tabindex="0"><div class="system-callout-title"><i>Aa</i><span data-zh="字体" data-en="Typography">字体</span></div><div class="type-sample"><strong data-tour-item="title"><span data-zh="大标题" data-en="Heading">大标题</span><em>72 / Semibold</em></strong><p data-tour-item="copy"><span data-zh="正文" data-en="Body">正文</span><em>16 / Regular</em></p><small data-tour-item="eyebrow"><span data-zh="辅助文字" data-en="Supporting text">辅助文字</span><em>12 / Medium</em></small></div></aside>
+        <aside class="system-callout system-callout-left system-callout-spacing" data-tour-rule="spacing" tabindex="0"><div class="system-callout-title"><i>▦</i><span data-zh="间距" data-en="Spacing">间距</span></div><div class="spacing-sample" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="spacing-note"><span data-tour-item="gap-1">24</span> · <span data-tour-item="gap-2">16</span> · <span data-tour-item="gap-3">24</span></div></aside>
+        <aside class="system-callout system-callout-right system-callout-color" data-tour-rule="color" tabindex="0"><div class="system-callout-title"><i>◐</i><span data-zh="颜色" data-en="Colors">颜色</span></div><div class="color-sample"><div class="color-sample-row"><span class="color-chip color-chip-primary" data-tour-item="cta" data-zh="主按钮" data-en="Primary">主按钮</span><span class="color-chip" data-tour-item="ghost" data-zh="次按钮" data-en="Secondary">次按钮</span></div><div class="color-sample-row" data-tour-item="status"><span class="color-chip color-chip-success" data-zh="成功" data-en="Success">成功</span><span class="color-chip color-chip-info" data-zh="信息" data-en="Info">信息</span><span class="color-chip color-chip-warning" data-zh="提醒" data-en="Warning">提醒</span></div></div></aside>
+        <aside class="system-callout system-callout-right system-callout-states" data-tour-rule="states" tabindex="0"><div class="system-callout-title"><i>◇</i><span data-zh="组件状态" data-en="Component states">组件状态</span></div><div class="state-sample"><div class="state-row" data-tour-item="default"><span>Default</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row" data-tour-item="hover"><span>Hover</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row" data-tour-item="active"><span>Active</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div><div class="state-row" data-tour-item="disabled"><span>Disabled</span><span class="state-button" data-zh="按钮" data-en="Button">按钮</span></div></div></aside>
       </div>
     </section>
 

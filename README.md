@@ -19,6 +19,10 @@ Public source for <https://www.ondesign.tech/>.
 - Chinese pages follow Ant Design hierarchy/density with ONDesign green as the primary brand color.
 - English pages use the same component geometry and tokens; language-specific differences are limited primarily to typography/density.
 
+Install dependencies: `npm ci`
+
+Rebuild the HeroUI home island after editing `home-hero.jsx` or its Tailwind input: `npm run build:home`. The generated `assets/home/interactive.js` and `interactive.css` are committed for the static host.
+
 Local preview: `npm run dev`
 
-Validation: `npm run guard:repo && npm run check && npm test`
+Validation: `npm run check` (and `npm run build:catalog -- --check` when catalog data changes).

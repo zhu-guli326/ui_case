@@ -1,6 +1,6 @@
 # Learn / Home Page Requirements
 
-Last updated: 2026-10-31
+Last updated: 2026-11-07
 
 ## Page identity
 
@@ -26,6 +26,18 @@ A visitor should quickly understand:
 2. What Design DNA changes.
 3. What ONDesign helps define: style, structure, components and design rules.
 4. What the user can do next.
+
+### Cover and interactive introduction
+
+- Keep the original full-bleed studio photograph and Design DNA title as the first-screen cover.
+- Place the bilingual 3D introduction immediately below the cover, before featured cases. It explains the product in plain language and links to the case library and workflow. The cover scroll link targets this introduction.
+- The cover owns the page H1; the interactive introduction uses an H2.
+- Component source: `@heroui/react` 2.8.5 (official HeroUI), React 18.3.1; `Button` and `HeroUIProvider` are rendered in `src/features/home/home-hero.jsx`. Phosphor icons share the local `Icon` entry. `npm run build:home` emits the self-hosted JS/CSS loaded by `learn.html`.
+- The outer hero consumes global design tokens. The miniature 3D interface is explanatory artwork: its optical type sizes, layered shadows and muted green material palette are a documented illustration exception, not a second site-wide theme.
+- A React island uses HeroUI buttons for rule selection, layer separation and reset; the surrounding site remains static HTML/JS. This explicitly requested component integration does not migrate the full page to React.
+- The interface canvas supports pointer dragging and keyboard arrows with bounded 3D rotation; Home resets. Touch preserves vertical page scrolling.
+- Typography, color, spacing and component rules update a visible token panel and live explanation.
+- Reduced-motion users receive a static canvas with working rule controls; no automatic rotation or orientation tracking.
 
 ## Core functions
 
@@ -145,6 +157,17 @@ The live design-system explainer keeps the central product workspace and the fou
 - More small design-system signals may appear (grid, radius, state, surface, layout/token references), but they must support the main idea rather than become a dense card wall.
 - Touch/mobile shows the complete explainer without depending on hover.
 - `prefers-reduced-motion: reduce` shows a complete static explainer.
+- The central canvas is a code-built landing page (nav bar, dot grid, pixel blocks, display headline, body copy, secondary + primary actions, three track cards) that consumes the same rules the callouts state: 64 / 16 / 12 type scale, brand primary / secondary / semantic colors, real 24 · 16 · 24 spacers. Do not replace it with a screenshot; overlays cannot be aligned to a cropped bitmap.
+- The section's main message is **why components matter**. The canvas contains five instances of one Button component (nav, hero CTA, three track buttons); shape and states come from one shared definition (`--btn-radius` on the stage), and the fourth callout is the Button / Primary component card with its states and a live instance count.
+- Desktop (≥1181px): each callout is connected to the element it currently explains by a rounded orthogonal wire drawn in an SVG layer. After the entrance, a tour runs Typography → Color → Spacing (short beats: the card lights up, its sample row is marked, the wire re-routes to the matching element with one pulse, and that element shows a dashed spec outline + label) → Components (the climax):
+  1. No component — the five buttons drift apart (different radius / color / height), each labelled with its own values; caption "没有组件：5 个按钮，5 种样子".
+  2. Use the component — wires fan out from the component card to every instance; each snaps to the definition in turn and the count goes 0/5 → 5/5.
+  3. Edit once — radius 6 → 999 on the definition; all instances and the card's own samples change together.
+  4. States follow — Hover / Active / Disabled apply to every instance at once, with a cursor on the hero CTA.
+  A caption pill below the canvas states each phase in the current language.
+- Hovering or focusing a callout holds the tour on that rule; leaving resumes with the next rule. The tour runs only while the stage is in view and the tab is visible. Inactive cards dim but stay readable.
+- ≤1180px stacks canvas and cards without wires, caption or tour (≤720px also hides the nav links and track cards). Reduced motion draws the wires statically with no loop or pulse; hover/focus still highlights a rule without motion.
+- Ownership: the entrance reveal stays in `home.js`; wires and the rule tour are owned only by `src/features/home/home-system-explainer.js`; visuals live in `home-system-explainer-base.css`.
 
 ### Final CTA
 

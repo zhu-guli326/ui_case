@@ -27,3 +27,5 @@ demo/*/screenshots/validate-*.png
 coverage/
 scripts/__pycache__/
 **/*.pyc
+.vercel
+.env*

@@ -440,7 +440,6 @@ function applyLanguage(event) {
 
   if (event && homeMotionInitialized && !reducedMotion.matches) {
     window.requestAnimationFrame(() => {
-      replayHeroIntroMotion();
       window.ScrollTrigger?.refresh();
     });
   }
@@ -460,7 +459,6 @@ let dragStart = null;
 let dragDistance = 0;
 let suppressNextClick = false;
 let homeMotionInitialized = false;
-let heroIntroTimeline = null;
 
 const carouselDots = caseCards.map((_, index) => {
   const dot = document.createElement("button");
@@ -832,35 +830,9 @@ async function ensureHomeMotionLibraries() {
   }
 }
 
-function initHeroPointer() {
-  const hero = document.querySelector(".project-hero");
-  const image = hero?.querySelector(".project-hero-image");
-  if (!hero || !image || !finePointer.matches || reducedMotion.matches || !window.gsap) return;
-
-  const moveX = window.gsap.quickTo(image, "x", { duration: .8, ease: "power3.out" });
-  const moveY = window.gsap.quickTo(image, "y", { duration: .8, ease: "power3.out" });
-
-  hero.addEventListener("pointermove", (event) => {
-    const rect = hero.getBoundingClientRect();
-    const px = clamp(((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100);
-    const py = clamp(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100);
-    hero.style.setProperty("--hero-pointer-x", `${px}%`);
-    hero.style.setProperty("--hero-pointer-y", `${py}%`);
-    moveX((px - 50) * -.08);
-    moveY((py - 50) * -.06);
-  });
-
-  hero.addEventListener("pointerleave", () => {
-    hero.style.setProperty("--hero-pointer-x", "50%");
-    hero.style.setProperty("--hero-pointer-y", "44%");
-    moveX(0);
-    moveY(0);
-  });
-}
-
 function initMagneticLinks() {
   if (!finePointer.matches || reducedMotion.matches || !window.gsap) return;
-  const links = document.querySelectorAll(".project-hero-actions a, .project-cta-actions a, .discovery-more");
+  const links = document.querySelectorAll(".project-cta-actions a, .discovery-more");
 
   links.forEach((link) => {
     const moveX = window.gsap.quickTo(link, "x", { duration: .35, ease: "power3.out" });
@@ -881,72 +853,13 @@ function initMagneticLinks() {
   });
 }
 
-function replayHeroIntroMotion() {
-  if (reducedMotion.matches || !window.gsap) return;
-  if (window.scrollY > 120) {
-    window.ScrollTrigger?.refresh();
-    return;
-  }
-
-  const hero = document.querySelector(".project-hero");
-  const heroContent = hero?.querySelector(".project-hero-content");
-  if (!hero || !heroContent) return;
-
-  const heroIntro = [
-    heroContent.querySelector(".project-eyebrow"),
-    heroContent.querySelector("h1"),
-    heroContent.querySelector("p:not(.project-eyebrow)"),
-    heroContent.querySelector(".project-hero-actions"),
-  ].filter(Boolean);
-  const scrollHint = hero.querySelector(".project-scroll");
-  if (!heroIntro.length) return;
-
-  heroIntroTimeline?.kill();
-  window.gsap.set([...heroIntro, scrollHint].filter(Boolean), { clearProps: "opacity,visibility,transform" });
-
-  heroIntroTimeline = window.gsap.timeline({ defaults: { ease: "power3.out" } });
-  heroIntroTimeline
-    .from(heroIntro[0], { autoAlpha: 0, y: 18, duration: .55, clearProps: "opacity,visibility,transform" })
-    .from(heroIntro[1], { autoAlpha: 0, y: 52, duration: .9, clearProps: "opacity,visibility,transform" }, "-=.28")
-    .from(heroIntro[2], { autoAlpha: 0, y: 24, duration: .65, clearProps: "opacity,visibility,transform" }, "-=.48")
-    .from(heroIntro[3], { autoAlpha: 0, y: 20, duration: .6, clearProps: "opacity,visibility,transform" }, "-=.42");
-
-  if (scrollHint) {
-    heroIntroTimeline.from(scrollHint, { autoAlpha: 0, y: 16, duration: .5, clearProps: "opacity,visibility,transform" }, "-=.24");
-  }
-}
-
 function initHomeMotion() {
   if (reducedMotion.matches || !window.gsap || !window.ScrollTrigger) return;
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
   document.body.classList.add("home-motion-active");
 
-  const hero = document.querySelector(".project-hero");
-  const heroImage = hero?.querySelector(".project-hero-image");
-  const heroContent = hero?.querySelector(".project-hero-content");
   homeMotionInitialized = true;
-  replayHeroIntroMotion();
-
-  if (hero && heroImage && heroContent) {
-    gsap.to(heroImage, {
-      scale: 1.13,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .8 },
-    });
-    gsap.to(heroContent, {
-      yPercent: -13,
-      autoAlpha: .28,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom 18%", scrub: .8 },
-    });
-    gsap.to(".project-scroll", {
-      autoAlpha: 0,
-      y: -18,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "35% top", scrub: true },
-    });
-  }
 
   gsap.from(".featured-carousel", {
     autoAlpha: 0,
@@ -1137,7 +1050,6 @@ function initHomeMotion() {
     scrollTrigger: { trigger: ".project-footer", start: "top 88%", once: true },
   });
 
-  initHeroPointer();
   initMagneticLinks();
   window.setTimeout(() => ScrollTrigger.refresh(), 120);
 }

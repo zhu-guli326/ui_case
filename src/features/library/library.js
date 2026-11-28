@@ -87,7 +87,7 @@ function updateCatalogCounts() {
   const copy = currentCopy();
   const counts = {};
   for (const guide of styleGuides) counts[guide.category] = (counts[guide.category] || 0) + 1;
-  elements.caseTotal.textContent = styleGuides.length;
+  elements.resultCount.textContent = copy.count(styleGuides.length);
   elements.categoryNav.querySelector('[data-filter="all"] b').textContent = styleGuides.length;
   elements.categoryNav.querySelectorAll("[data-filter]:not([data-filter=all])").forEach((item) => {
     const count = counts[item.dataset.filter] || 0;
