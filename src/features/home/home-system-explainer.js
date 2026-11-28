@@ -1,6 +1,7 @@
 // Design-system explainer rule tour (learn.html #design-system-live).
-// Owns only this section's connector wires and the type → color → spacing →
-// states highlight loop. The section entrance reveal stays in home.js.
+// Owns only this section's connector wires, the type → color → spacing →
+// states highlight loop, and pinning a rule when a card item is pressed.
+// The section entrance reveal stays in home.js.
 (() => {
   const stage = document.querySelector("[data-system-tour]");
   const app = stage?.querySelector(".system-app");
@@ -57,6 +58,9 @@
   let wired = false;
   let inView = false;
   let hoverRule = null;
+  // A pressed card item pins its step on the canvas until it is pressed again,
+  // another item is pressed, Escape is pressed, or the viewer clicks elsewhere.
+  let pinned = null;
 
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
@@ -192,7 +196,7 @@
     routeAll();
   }
 
-  function applyStep(config, step) {
+  function applyStep(config, step, fixedTone = null) {
     clearStep();
     stage.classList.add("is-touring");
     cards.forEach((card, rule) => card.classList.toggle("is-active", rule === config.rule));
@@ -206,7 +210,10 @@
     }
     if (step.state && cta) cta.dataset.state = step.state;
     placeCursor(Boolean(step.cursor));
-    if (step.tones && status) {
+    if (fixedTone && status) {
+      status.dataset.tone = fixedTone;
+      status.dataset.spec = fixedTone[0].toUpperCase() + fixedTone.slice(1);
+    } else if (step.tones && status) {
       let tone = 0;
       status.dataset.tone = step.tones[tone];
       toneTimer = window.setInterval(() => {
@@ -259,7 +266,7 @@
   }
 
   function canLoop() {
-    return wired && inView && !hoverRule && !document.hidden && !reducedMotion.matches;
+    return wired && inView && !hoverRule && !pinned && !document.hidden && !reducedMotion.matches;
   }
 
   function resume() {
@@ -279,14 +286,103 @@
     resume();
   }
 
+  // One-shot feedback on the canvas element a pressed item controls.
+  function playPress(node) {
+    if (!node || reducedMotion.matches) return;
+    node.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: .35 }, { transform: "scale(1)" }],
+      { duration: 460, easing: "cubic-bezier(.2,.8,.2,1)", composite: "add" },
+    );
+    const canvas = app.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "system-tour-ripple";
+    ripple.style.left = `${rect.left - canvas.left + rect.width / 2}px`;
+    ripple.style.top = `${rect.top - canvas.top + rect.height / 2}px`;
+    ripple.style.setProperty("--ripple-size", `${Math.max(rect.width, rect.height) + 48}px`);
+    app.append(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  }
+
+  function markPressed() {
+    stage.querySelectorAll("[data-tour-item], [data-tour-tone]").forEach((node) => {
+      if (!node.hasAttribute("role")) return;
+      const pressed = node.dataset.tourTone
+        ? pinned?.tone === node.dataset.tourTone
+        : Boolean(pinned) && !pinned.tone && pinned.item === node.dataset.tourItem;
+      node.setAttribute("aria-pressed", String(pressed));
+      node.classList.toggle("is-pinned", pressed);
+    });
+  }
+
+  function pin(rule, item, tone = null) {
+    const config = RULES.find((entry) => entry.rule === rule);
+    const step = config?.steps.find((entry) => entry.item === item);
+    if (!step) return;
+    runId += 1;
+    hoverRule = null;
+    pinned = { rule, item, tone };
+    applyStep(config, step, tone);
+    markPressed();
+    const target = targets.get(step.target);
+    playPress(target);
+    // Below the desktop layout the cards sit under the canvas: bring the canvas into view.
+    const rect = app.getBoundingClientRect();
+    if (!desktop.matches && (rect.bottom < 80 || rect.top > window.innerHeight - 80)) {
+      app.scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
+  }
+
+  function unpin() {
+    if (!pinned) return;
+    pinned = null;
+    markPressed();
+    stop();
+    window.setTimeout(resume, 400);
+  }
+
+  function pressablesFor(card) {
+    return [...card.querySelectorAll("[data-tour-item]")].flatMap((node) => {
+      const tones = [...node.querySelectorAll("[data-tour-tone]")];
+      return tones.length ? tones.map((chip) => ({ node: chip, item: node.dataset.tourItem, tone: chip.dataset.tourTone })) : [{ node, item: node.dataset.tourItem, tone: null }];
+    });
+  }
+
+  cards.forEach((card, rule) => {
+    pressablesFor(card).forEach(({ node, item, tone }) => {
+      node.setAttribute("role", "button");
+      node.setAttribute("tabindex", "0");
+      node.setAttribute("aria-pressed", "false");
+      const press = (event) => {
+        event.stopPropagation();
+        if (pinned && pinned.item === item && pinned.tone === tone) unpin();
+        else pin(rule, item, tone);
+      };
+      node.addEventListener("click", press);
+      node.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        press(event);
+      });
+    });
+  });
+
+  // Only a real click elsewhere unpins: the featured carousel autoplays by calling .click().
+  document.addEventListener("click", (event) => {
+    if (pinned && event.isTrusted && !stage.contains(event.target)) unpin();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") unpin();
+  });
+
   cards.forEach((card, rule) => {
     const enter = () => {
-      if (!wired) return;
+      if (!wired || pinned) return;
       hoverRule = rule;
       holdRule(rule);
     };
     const leave = () => {
-      if (hoverRule !== rule) return;
+      if (pinned || hoverRule !== rule) return;
       hoverRule = null;
       stop();
       window.setTimeout(resume, 500);
@@ -300,6 +396,8 @@
   const observer = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     if (!inView) {
+      pinned = null;
+      markPressed();
       stop();
       return;
     }

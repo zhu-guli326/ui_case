@@ -166,6 +166,7 @@ The live design-system explainer keeps the central product workspace and the fou
   4. States follow — Hover / Active / Disabled apply to every instance at once, with a cursor on the hero CTA.
   A caption pill below the canvas states each phase in the current language.
 - Hovering or focusing a callout holds the tour on that rule; leaving resumes with the next rule. The tour runs only while the stage is in view and the tab is visible. Inactive cards dim but stay readable.
+- Every sample inside a callout is a button (Heading / Body / Supporting text, the three spacers, Primary / Secondary / Success / Info / Warning, Default / Hover / Active / Disabled). Pressing one pins exactly that step on the canvas — Success / Info / Warning each fix that single tone — and plays a short pop + ripple on the element it controls; the tour pauses while a step is pinned. Pressing it again, pressing Escape, or a real click outside the stage unpins and resumes the tour. Works at every width; below the desktop layout, pressing scrolls the canvas into view. Reduced motion pins without the pop or ripple.
 - ≤1180px stacks canvas and cards without wires, caption or tour (≤720px also hides the nav links and track cards). Reduced motion draws the wires statically with no loop or pulse; hover/focus still highlights a rule without motion.
 - Ownership: the entrance reveal stays in `home.js`; wires and the rule tour are owned only by `src/features/home/home-system-explainer.js`; visuals live in `home-system-explainer-base.css`.
 
