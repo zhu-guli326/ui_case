@@ -4,53 +4,8 @@
  */
 
 /* ---- Card surface ------------------------------------------------------- */
-.entry-card {
-  border-radius: 12px;
-}
-
-.entry-card:hover {
-  transform: translateY(-2px);
-}
-
-.entry-card-face {
-  border-color: #f0f0f0;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 4px 12px rgba(0, 0, 0, .04);
-}
-
-.entry-card:hover .entry-card-face {
-  border-color: #d9d9d9;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .07);
-}
-
-.entry-card-front {
-  background: #fff;
-}
-
-.entry-card-back {
-  background: #f7f8fa;
-  color: #262626;
-}
-
-.entry-card-back::before,
-.entry-card-back::after {
-  display: none;
-}
-
-.entry-visual {
-  margin-top: 0;
-  border-color: #f0f0f0;
-  border-radius: 8px;
-  box-shadow: none;
-}
 
 /* ---- Back face layout -------------------------------------------------- */
-.entry-card-back-shell {
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 12px;
-  padding: 16px;
-}
 
 .entry-variant-panel {
   display: grid;
@@ -111,26 +66,6 @@
   content: "·";
 }
 
-.entry-variant-back {
-  min-height: 30px;
-  padding: 0 10px;
-  border: 1px solid #d9d9d9;
-  border-radius: 6px;
-  background: #fff;
-  color: #595959;
-  font-size: 11px;
-  font-weight: 500;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, .02);
-}
-
-.entry-variant-back:hover,
-.entry-variant-back:focus-visible {
-  border-color: var(--accent);
-  background: #fff;
-  color: var(--accent);
-  outline: none;
-}
-
 /* Preview is the visual focus. */
 .entry-state-preview {
   grid-row: 2;
@@ -164,7 +99,6 @@
 }
 
 .entry-context-tags span,
-.entry-tags span,
 .detail-tags span {
   padding: 3px 7px;
   border: 1px solid #d9d9d9;
@@ -243,75 +177,12 @@
 }
 
 /* ---- Actions ----------------------------------------------------------- */
-.entry-card-back-actions {
-  display: flex;
-  justify-content: flex-end;
-  pointer-events: auto;
-}
-
-.entry-copy-prompt-button {
-  width: auto;
-  min-height: 32px;
-  padding: 0 13px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
-}
-
-.entry-copy-prompt-button b {
-  font-size: 13px;
-}
-
-.entry-copy-prompt-button:hover,
-.entry-copy-prompt-button:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 82%, #000);
-  background: color-mix(in srgb, var(--accent) 88%, #000);
-  color: #fff;
-  outline: none;
-}
 
 /* Remove pill-heavy language from the front face as well. */
-.entry-flip-tag {
-  border-radius: 4px;
-}
-
-.entry-flip-button,
-.entry-front-copy-button,
-.entry-detail-button {
-  border-radius: 6px;
-}
 
 /* Guidance cards share the same hierarchy. */
-.entry-guidance-panel {
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-}
-
-.entry-guidance-panel > .entry-state-preview {
-  grid-row: 2;
-}
-
-.entry-guidance-panel > .entry-variant-active {
-  grid-row: 3;
-  padding: 8px 10px;
-  border: 1px solid #f0f0f0;
-  border-radius: 6px;
-  background: #fafafa;
-  color: #595959;
-  white-space: normal;
-}
-
-.entry-guidance-panel > .entry-context-row {
-  grid-row: 4;
-}
 
 @media (max-width: 720px) {
-  .entry-card-back-shell {
-    padding: 12px;
-  }
 
   .entry-variant-panel {
     gap: 10px;
@@ -329,13 +200,5 @@
   .entry-context-row {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .entry-card-back-actions {
-    justify-content: stretch;
-  }
-
-  .entry-copy-prompt-button {
-    width: 100%;
   }
 }

@@ -1,6 +1,6 @@
 # Vocabulary Page Requirements
 
-Last updated: 2026-11-09
+Last updated: 2026-11-28
 
 ## Page identity
 
@@ -69,13 +69,12 @@ The page should behave more like a visual directory + learning reference than a 
 - Touch layouts should remain directly usable without requiring hover.
 - The floating search uses the same shared geometry as Library and Skills, while keeping Vocabulary-specific placeholder text, keyboard behavior and search logic.
 - Card behavior and preview behavior should remain consistent inside the page.
-- If cards support flipped states or variants, the interaction must have a clear learning purpose rather than decorative complexity.
-- Flip-capable cards should visibly communicate clickability. Use a restrained GSAP affordance: a one-time hint on newly encountered cards, subtle pointer/focus lift and tilt on desktop, and a short transition when switching front/back content. Do not use continuous pulsing or looping motion.
-- The flip follows a short, vertical-axis card turn: show the outgoing face until the card is nearly edge-on, switch the real front/back state, then reveal the incoming face. Do not make a persistent `rotateY(180deg)` transform responsible for hit testing, and keep the transition available even if the optional GSAP affordance script does not load.
-- Card flip and state-variant controls must remain repeatably clickable after card re-rendering, search/filter changes and language switching; interaction handling should live on a persistent parent rather than depend on one-time listeners attached to replaceable card DOM.
-- Interaction reliability takes priority over decorative 3D flip effects. Avoid transform/backface-based hit testing when it makes pointer targets intermittent; a simple front/back state transition is preferred if it is more dependable.
-- The visible card surface should remain a reliable toggle target, while explicit controls such as favorite, copy Prompt, state buttons and detail actions must keep their own independent behavior.
-- Respect `prefers-reduced-motion`: keep the same front/back state behavior but skip GSAP movement and decorative transitions.
+- Vocabulary items are visual-first tiles: the code-rendered preview fills the top of the tile edge to edge; below it sit the category (plus a small "含状态变体 / Has states" mark when the term has state variants), the term name with its English alias, and the user's own phrasing clamped to two lines. No copy-prompt button, tag row or flip control on the tile.
+- The whole tile is one target (a stretched button) that opens the term detail dialog and updates `?term=`; Enter/Space work from the keyboard. Only the favorite star has its own action; it appears on hover or focus, and always when saved or on touch devices.
+- The detail dialog holds everything that used to be on the card: definition, tags, the copyable Agent prompt, related terms, source, and — for terms in `interactiveVariantIds` — a 状态变体 / State variants section whose state buttons switch the preview in place.
+- Cards do not flip. Do not reintroduce front/back faces, 3D turns or a flip-affordance animation.
+- Category filters are single-select: the selected row is filled and marked on the left; never draw a checkbox.
+- Respect `prefers-reduced-motion`: tiles keep their behavior but skip the hover lift.
 - Chinese and English content must switch through the global language system.
 - Selecting the Navigation category without a search query reveals the visual navigation-and-discovery patterns directly, without an introductory text block, before the matching vocabulary cards.
 

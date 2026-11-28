@@ -1,6 +1,6 @@
 import { vocabularyTranslations } from "./vocabulary-i18n.js";
 import { navigationPatterns } from "./vocabulary-navigation-data.js";
-import { cardMediaPool, interactiveVariantIds, layoutCardMedia } from "./vocabulary-card-config.js";
+import { interactiveVariantIds } from "./vocabulary-card-config.js";
 import { localizeVocabularyEntry, vocabularyCategories, vocabularyEntries as baseVocabularyEntries } from "./data/index.js";
 import { vocabularyComponentEntries } from "./vocabulary-component-data.js";
 import { vocabularyPreviewMarkup } from "./vocabulary-preview.js";
@@ -231,7 +231,7 @@ function renderCategories() {
 function previewMarkup(entry) {
   const localized = localizedEntry(entry);
   const preview = vocabularyPreviewMarkup(entry, { imageUrl: entry.example.src, language: currentLanguage });
-  return `<div class="entry-visual" role="img" aria-label="${escapeHtml(tr(`${localized.name}的界面缩略图`, `Thumbnail for ${localized.name}`))}">${preview}</div>`;
+  return `<div class="entry-tile-visual" role="img" aria-label="${escapeHtml(tr(`${localized.name}的界面缩略图`, `Thumbnail for ${localized.name}`))}">${preview}</div>`;
 }
 
 function detailPreviewMarkup(entry) {
@@ -242,54 +242,33 @@ function variantStateMarkup(entry) {
   const localized = localizedEntry(entry);
   const states = localized.states || [];
   return `<div class="entry-variant-panel" data-variant-panel data-entry-variant="${escapeHtml(entry.id)}" data-variant-index="0">
-    <div class="entry-variant-heading"><div class="entry-variant-title"><span>${escapeHtml(tr("状态变体", "State variants"))}</span><strong>${escapeHtml(localized.name)}</strong></div><button class="entry-variant-back" type="button" data-flip-card aria-pressed="true">${escapeHtml(tr("返回介绍", "Back to intro"))} ↶</button></div>
+    <div class="entry-variant-heading"><div class="entry-variant-title"><span>${escapeHtml(tr("状态变体", "State variants"))}</span><strong>${escapeHtml(localized.name)}</strong></div></div>
     <div class="entry-state-controls"><span class="entry-state-label">${escapeHtml(tr("选择要预览的状态", "Choose a state to preview"))}</span><div class="entry-state-tabs" role="group" aria-label="${escapeHtml(tr(`${localized.name}状态`, `${localized.name} states`))}">${states.slice(0, 4).map((state, index) => `<button class="${index === 0 ? "is-active" : ""}" type="button" data-variant-state="${index}" data-variant-copy="${escapeHtml(state[1])}" aria-pressed="${index === 0}">${escapeHtml(state[0])}</button>`).join("")}</div><div class="entry-variant-active" data-variant-active aria-live="polite">${escapeHtml(states[0]?.[1] || localized.role)}</div></div>
     <div class="entry-state-preview" data-variant-preview>${detailPreviewMarkup(entry)}</div>
     <div class="entry-context-row"><span>${escapeHtml(tr("适用标签", "Pattern tags"))}</span><div class="entry-context-tags" aria-label="${escapeHtml(tr("词条标签", "Term tags"))}">${(localized.tags || []).slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></div>
   </div>`;
 }
 
-function guidanceBackMarkup(entry) {
-  const localized = localizedEntry(entry);
-  return `<div class="entry-variant-panel entry-guidance-panel">
-    <div class="entry-variant-heading"><div class="entry-variant-title"><span>${escapeHtml(tr("设计说明", "Design guidance"))}</span><strong>${escapeHtml(localized.name)}</strong></div><button class="entry-variant-back" type="button" data-flip-card aria-pressed="true">${escapeHtml(tr("返回介绍", "Back to intro"))} ↶</button></div>
-    <div class="entry-state-preview">${detailPreviewMarkup(entry)}</div>
-    <div class="entry-variant-active">${escapeHtml(`${localized.definition} ${localized.role}`.trim())}</div>
-    <div class="entry-context-row"><span>${escapeHtml(tr("适用标签", "Pattern tags"))}</span><div class="entry-context-tags" aria-label="${escapeHtml(tr("词条标签", "Term tags"))}">${(localized.tags || []).slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div></div>
-  </div>`;
+// Detail-dialog section: the state variants that used to sit on the back of each card.
+function variantSectionMarkup(entry) {
+  if (!interactiveVariantIds.has(entry.id)) return "";
+  return `<section class="detail-variants" aria-label="${escapeHtml(tr("状态变体", "State variants"))}">${variantStateMarkup(entry)}</section>`;
 }
 
-const cardMediaUrl = (entry) => layoutCardMedia[entry.id] || cardMediaPool[[...entry.id].reduce((sum, character) => sum + character.charCodeAt(0), 0) % cardMediaPool.length];
-
+// Visual-first tile: the preview leads; name and the user's own words follow.
+// The whole tile opens the detail dialog, which holds the prompt, tags and state variants.
 function cardMarkup(entry) {
   const localized = localizedEntry(entry);
   const favorite = state.favorites.has(entry.id);
   const hasVariants = interactiveVariantIds.has(entry.id);
-  const flipLabel = hasVariants
-    ? tr(`翻转 ${localized.name}，查看状态变体`, `Flip ${localized.name} to see state variants`)
-    : tr(`翻转 ${localized.name}，查看设计说明`, `Flip ${localized.name} to see design guidance`);
-  const flipTag = hasVariants ? tr("状态变体", "STATE VARIANTS") : tr("翻转查看", "FLIP FOR MORE");
-  return `<article class="entry-card has-variants ${hasVariants ? "has-state-variants" : "has-guidance-back"}" data-entry-id="${escapeHtml(entry.id)}">
-    <div class="entry-card-inner">
-      <section class="entry-card-face entry-card-front" aria-hidden="false">
-        <button class="entry-flip-hitarea" type="button" data-flip-card aria-pressed="false" aria-label="${escapeHtml(flipLabel)}"></button>
-        <div class="entry-card-body">
-          <div class="entry-card-meta"><span>${escapeHtml(categoryLabel(entry.category))}</span><button class="entry-flip-tag" type="button" data-flip-card aria-pressed="false" aria-label="${escapeHtml(flipLabel)}">${escapeHtml(flipTag)} ↻</button><button class="favorite-button${favorite ? " is-favorite" : ""}" type="button" data-favorite="${escapeHtml(entry.id)}" aria-pressed="${favorite}" aria-label="${escapeHtml(favorite ? `${tr("取消收藏", "Remove from favorites")} ${localized.name}` : `${tr("收藏", "Add to favorites")} ${localized.name}`)}" title="${escapeHtml(favorite ? tr("取消收藏", "Remove from favorites") : tr("收藏", "Add to favorites"))}">${favorite ? "★" : "☆"}</button></div>
-          <h3>${escapeHtml(localized.name)}${termAliasMarkup(entry)}</h3>
-          <p class="entry-ask">“${escapeHtml(localized.ask)}”</p>
-          ${previewMarkup(entry)}
-          <div class="entry-tags" aria-label="${escapeHtml(tr("词条标签", "Term tags"))}">${(localized.tags || []).slice(0, 3).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
-          <button class="entry-detail-button" type="button" data-copy-prompt="${escapeHtml(entry.id)}"><span>${escapeHtml(tr("复制 Prompt", "Copy prompt"))}</span><b aria-hidden="true">⧉</b></button>
-        </div>
-      </section>
-      <section class="entry-card-face entry-card-back" aria-hidden="true" inert>
-        <button class="entry-flip-hitarea entry-flip-hitarea--back" type="button" data-flip-card aria-pressed="false" aria-label="${escapeHtml(tr(`翻回 ${localized.name} 的介绍`, `Flip back to the ${localized.name} introduction`))}"></button>
-        <div class="entry-card-back-shell">
-          ${hasVariants ? variantStateMarkup(entry) : guidanceBackMarkup(entry)}
-          <div class="entry-card-back-actions"><button class="entry-copy-prompt-button" type="button" data-term-detail="${escapeHtml(entry.id)}"><span>${escapeHtml(tr("查看完整详情", "View full details"))}</span><b aria-hidden="true">↗</b></button></div>
-        </div>
-      </section>
+  return `<article class="entry-tile" data-entry-id="${escapeHtml(entry.id)}">
+    ${previewMarkup(entry)}
+    <div class="entry-tile-body">
+      <span class="entry-tile-category">${escapeHtml(categoryLabel(entry.category))}${hasVariants ? `<b>${escapeHtml(tr("含状态变体", "Has states"))}</b>` : ""}</span>
+      <h3 class="entry-tile-title"><button class="entry-tile-open" type="button" data-term-detail="${escapeHtml(entry.id)}">${escapeHtml(localized.name)}${termAliasMarkup(entry)}</button></h3>
+      <p class="entry-tile-ask">“${escapeHtml(localized.ask)}”</p>
     </div>
+    <button class="entry-tile-favorite${favorite ? " is-favorite" : ""}" type="button" data-favorite="${escapeHtml(entry.id)}" aria-pressed="${favorite}" aria-label="${escapeHtml(favorite ? `${tr("取消收藏", "Remove from favorites")} ${localized.name}` : `${tr("收藏", "Add to favorites")} ${localized.name}`)}" title="${escapeHtml(favorite ? tr("取消收藏", "Remove from favorites") : tr("收藏", "Add to favorites"))}">${favorite ? "★" : "☆"}</button>
   </article>`;
 }
 
@@ -323,16 +302,25 @@ function renderEntries({ preserveLimit = false } = {}) {
     : state.category === "favorites"
       ? currentLanguage === "en" ? `You saved ${list.length} ${list.length === 1 ? "term" : "terms"}` : `你收藏了 ${list.length} 个词条`
       : currentLanguage === "en" ? `${categoryLabel(state.category)} · ${list.length} ${list.length === 1 ? "term" : "terms"}` : `${categoryLabel(state.category)} · ${list.length} 个词条`;
-  document.querySelectorAll("[data-copy-prompt]").forEach((button) => button.addEventListener("click", (event) => {
-    event.stopPropagation();
-    copyPrompt(button.dataset.copyPrompt);
-  }));
-  document.querySelectorAll("[data-term-detail]").forEach((button) => button.addEventListener("click", (event) => {
+  entryGrid.querySelectorAll("[data-term-detail]").forEach((button) => button.addEventListener("click", (event) => {
     event.stopPropagation();
     openTerm(button.dataset.termDetail);
   }));
-  document.querySelectorAll("[data-variant-state]").forEach((button) => button.addEventListener("click", (event) => {
+  entryGrid.querySelectorAll("[data-favorite]").forEach((button) => button.addEventListener("click", (event) => {
     event.stopPropagation();
+    const id = button.dataset.favorite;
+    const adding = !state.favorites.has(id);
+    if (adding) state.favorites.add(id); else state.favorites.delete(id);
+    persistFavorites();
+    render();
+    focusDataAttribute("data-favorite", id);
+    if (!document.activeElement || document.activeElement === document.body) focusCategory(state.category);
+    showToast(adding ? tr("已加入收藏", "Added to favorites") : tr("已取消收藏", "Removed from favorites"));
+  }));
+}
+
+function bindVariantControls(root) {
+  root.querySelectorAll("[data-variant-state]").forEach((button) => button.addEventListener("click", () => {
     const panel = button.closest("[data-variant-panel]");
     const tone = [...button.classList].find((name) => name.startsWith("is-") && name !== "is-active")?.replace("is-", "") || "info";
     panel?.setAttribute("data-variant-tone", tone);
@@ -345,17 +333,6 @@ function renderEntries({ preserveLimit = false } = {}) {
     const activeCopy = button.dataset.variantCopy;
     const output = panel.querySelector("[data-variant-active]");
     if (output && activeCopy) output.textContent = activeCopy;
-  }));
-  document.querySelectorAll("[data-favorite]").forEach((button) => button.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const id = button.dataset.favorite;
-    const adding = !state.favorites.has(id);
-    if (adding) state.favorites.add(id); else state.favorites.delete(id);
-    persistFavorites();
-    render();
-    focusDataAttribute("data-favorite", id);
-    if (!document.activeElement || document.activeElement === document.body) focusCategory(state.category);
-    showToast(adding ? tr("已加入收藏", "Added to favorites") : tr("已取消收藏", "Removed from favorites"));
   }));
 }
 
@@ -398,6 +375,8 @@ function detailGuideMarkup(entry) {
     </section>
   </div>`;
 }
+
+const baseEntryFor = (entry) => vocabularyById[entry.id] || entry;
 
 function tabsDetailMarkup(entry, related, favorite) {
   const variants = [
@@ -446,6 +425,7 @@ function tabsDetailMarkup(entry, related, favorite) {
       <div class="tabs-solution-example" role="img" aria-label="${escapeHtml(tr("标签页完整产品示例", "Complete tabs product example"))}"><div class="tabs-product-head"><span><i></i>ATLAS</span><b>Mei Lin</b></div><div class="tabs-product-title"><div><small>${escapeHtml(tr("工作区 / 产品团队", "Workspace / Product team"))}</small><strong>${escapeHtml(tr("项目概览", "Project overview"))}</strong></div><span class="tabs-product-action">${escapeHtml(tr("新建报告", "New report"))}</span></div><div class="tabs-product-tabs"><span class="is-active">${escapeHtml(tr("概览", "Overview"))}</span><span>${escapeHtml(tr("动态", "Activity"))}</span><span>${escapeHtml(tr("文件", "Files"))}</span></div><div class="tabs-product-panel"><div><small>${escapeHtml(tr("本月访问", "Monthly visits"))}</small><strong>12,480</strong><em>+18.4%</em></div><div class="tabs-product-graph"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
     </header>
 
+    ${variantSectionMarkup(baseEntryFor(entry))}
     <section class="tabs-choice-section"><div class="tabs-section-heading"><div><span>01 / ${escapeHtml(tr("选择类型", "Choose a type"))}</span><h2>${escapeHtml(tr("先看样式，再决定用哪一种", "See the patterns before choosing"))}</h2></div><p>${escapeHtml(tr("四种常见 Tabs 都给出完整内容场景。重点不是哪个更好看，而是哪一种匹配你的信息结构。", "Each common Tabs pattern is shown in a complete content scenario. Choose by information structure, not decoration."))}</p></div><div class="tabs-variant-grid">${variantMarkup}</div></section>
 
     <section class="tabs-decision-section"><div class="tabs-section-heading"><div><span>02 / ${escapeHtml(tr("快速判断", "Quick decision"))}</span><h2>${escapeHtml(tr("什么时候应该使用 Tabs？", "When should you use Tabs?"))}</h2></div></div><div class="tabs-decision-grid"><article class="is-positive"><span>✓</span><div><h3>${escapeHtml(tr("适合使用", "Use Tabs"))}</h3><ul><li>${escapeHtml(tr("同一个对象下有 2–5 组并列内容", "Two to five peer views of the same object"))}</li><li>${escapeHtml(tr("用户需要在同一语境内快速对比", "Users compare content within one context"))}</li><li>${escapeHtml(tr("切换后保留标题、操作和页面位置", "The page title and actions stay in place"))}</li></ul></div></article><article class="is-negative"><span>×</span><div><h3>${escapeHtml(tr("不要使用", "Avoid Tabs"))}</h3><ul><li>${escapeHtml(tr("每一项其实是完全独立的任务", "Each destination is a separate task"))}</li><li>${escapeHtml(tr("分类超过 5 个且用户必须逐个扫描", "More than five categories must be scanned"))}</li><li>${escapeHtml(tr("需要表达前后步骤或完成进度", "The flow represents ordered steps or progress"))}</li></ul></div></article></div></section>
@@ -471,6 +451,7 @@ function formDetailMarkup(entry, baseEntry, related, favorite) {
       <figure class="form-solution-preview"><div class="detail-preview" role="img" aria-label="${escapeHtml(tr(`${entry.name}完整界面示例`, `Complete ${entry.name} example`))}">${detailPreviewMarkup(baseEntry)}</div><figcaption>${escapeHtml(tr("先看真实任务结构，再决定字段数量、校验和响应式规则。", "Start from the task structure, then decide fields, validation, and responsive rules."))}</figcaption></figure>
     </header>
 
+    ${variantSectionMarkup(baseEntry)}
     <section class="form-decision-section"><div class="form-section-heading"><span>01 / ${escapeHtml(tr("使用判断", "DECISION"))}</span><h2>${escapeHtml(tr("先确认它是否匹配任务", "Check whether it fits the task"))}</h2></div><div class="form-decision-grid"><article class="is-positive"><span>✓</span><div><h3>${escapeHtml(tr("适合使用", "Use when"))}</h3>${listMarkup(entry.useWhen)}</div></article><article class="is-negative"><span>×</span><div><h3>${escapeHtml(tr("不要这样用", "Avoid when"))}</h3>${listMarkup(entry.avoidWhen)}</div></article></div></section>
 
     <section class="form-blueprint-section"><div class="form-section-heading"><span>02 / ${escapeHtml(tr("信息结构", "ANATOMY"))}</span><h2>${escapeHtml(tr("表单应该由什么组成", "What the form needs"))}</h2></div><div class="form-blueprint-grid">${anatomy}</div></section>
@@ -503,6 +484,7 @@ function openTerm(id, { focusTitle = false } = {}) {
     <blockquote class="detail-ask">“${escapeHtml(entry.ask)}”</blockquote>
     <p class="detail-definition"><strong>${escapeHtml(entry.definition)}</strong> ${escapeHtml(entry.role)}</p>
     <figure class="detail-figure"><div class="detail-preview" role="img" aria-label="${escapeHtml(tr(`${entry.name}的完整解决方案原型`, `Complete solution prototype for ${entry.name}`))}">${detailPreviewMarkup(baseEntry)}</div><figcaption>${escapeHtml(componentCaption(entry))}</figcaption></figure>
+    ${variantSectionMarkup(baseEntry)}
     ${detailGuideMarkup(entry)}
     <section class="prompt-panel"><div class="prompt-heading"><h3>${tr("你可以这样告诉 AI Agent", "Tell your AI agent this")}</h3><button class="copy-prompt-button" type="button" data-copy-prompt="${escapeHtml(entry.id)}">${tr("复制提示词", "Copy prompt")}</button></div><pre id="prompt-${escapeHtml(entry.id)}"><code>${escapeHtml(entry.prompt)}</code></pre></section>
     <section class="confusion-panel"><h3>${tr("容易混淆", "Commonly confused")}</h3><p>${escapeHtml(entry.confusedWith)}</p><p class="related-terms"><strong>${tr("相关词：", "Related terms: ")}</strong>${related.map((relatedEntry) => `<button type="button" data-related-term="${escapeHtml(relatedEntry.id)}">${escapeHtml(relatedEntry.name)}</button>`).join(" ")}</p></section>
@@ -522,6 +504,7 @@ function openTerm(id, { focusTitle = false } = {}) {
     $("[data-detail-favorite]")?.focus({ preventScroll: true });
   });
   termDialogContent.querySelectorAll("[data-copy-prompt]").forEach((button) => button.addEventListener("click", () => copyPrompt(button.dataset.copyPrompt)));
+  bindVariantControls(termDialogContent);
   termDialogContent.querySelectorAll("[data-related-term]").forEach((button) => button.addEventListener("click", () => openTerm(button.dataset.relatedTerm, { focusTitle: true })));
 }
 

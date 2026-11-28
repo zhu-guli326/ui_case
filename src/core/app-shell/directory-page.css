@@ -311,17 +311,18 @@ body.library-page .category-nav,
 body.vocabulary-page .taxonomy nav { display: grid; gap: 2px; margin: 0; }
 
 body.library-page .category-link,
-body.vocabulary-page .taxonomy-link { display: grid; grid-template-columns: 14px minmax(0,1fr) auto; min-height: 34px; align-items: center; gap: 8px; width: 100%; padding: 0 5px; border: 0; border-radius: 5px; background: transparent; color: var(--directory-secondary); font-size: 12px; text-align: left; }
+body.vocabulary-page .taxonomy-link { display: grid; grid-template-columns: minmax(0,1fr) auto; position: relative; min-height: 34px; align-items: center; gap: 8px; width: 100%; padding: 0 10px; border: 0; border-radius: 5px; background: transparent; color: var(--directory-secondary); font-size: 12px; text-align: left; }
+/* Single-select filters: the selected row is filled and marked on the left, never a checkbox. */
 body.library-page .category-link::before,
-body.vocabulary-page .taxonomy-link::before { width: 14px; height: 14px; border: 1px solid #d9d9d9; border-radius: 3px; content: ""; }
+body.vocabulary-page .taxonomy-link::before { position: absolute; top: 8px; bottom: 8px; left: 0; width: 3px; border-radius: 2px; background: transparent; content: ""; }
 body.library-page .category-link b,
 body.vocabulary-page .taxonomy-link b { color: var(--directory-tertiary); font-size: 10px; }
 body.library-page .category-link:hover,
 body.vocabulary-page .taxonomy-link:hover { background: var(--directory-fill); color: var(--directory-text); }
 body.library-page .category-link.is-active,
-body.vocabulary-page .taxonomy-link.is-selected { border-color: transparent; background: transparent; color: var(--directory-text); font-weight: 600; }
+body.vocabulary-page .taxonomy-link.is-selected { border-color: transparent; background: var(--directory-fill); color: var(--directory-text); font-weight: 600; }
 body.library-page .category-link.is-active::before,
-body.vocabulary-page .taxonomy-link.is-selected::before { border-color: var(--directory-primary); background: var(--directory-primary); box-shadow: inset 0 0 0 3px #fff; }
+body.vocabulary-page .taxonomy-link.is-selected::before { background: var(--directory-primary); }
 
 body.library-page .library-filter-note,
 body.library-page .sidebar-skills,
@@ -361,10 +362,8 @@ body.library-page .catalog-bar { display: flex; min-height: 54px; align-items: e
 body.library-page .catalog-bar h2 { margin: 6px 0 0; color: var(--directory-text); font-size: 24px; font-weight: 650; letter-spacing: -.03em; }
 body.library-page .demo-gallery,
 body.vocabulary-page .entry-grid { gap: 16px; }
-body.library-page .demo-card,
-body.vocabulary-page .entry-card-face { border-color: var(--directory-border); border-radius: var(--directory-radius); background: var(--directory-surface); box-shadow: var(--directory-shadow); }
-body.library-page .demo-card:hover,
-body.vocabulary-page .entry-card:hover .entry-card-face { border-color: #cfcfcf; box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+body.library-page .demo-card { border-color: var(--directory-border); border-radius: var(--directory-radius); background: var(--directory-surface); box-shadow: var(--directory-shadow); }
+body.library-page .demo-card:hover { border-color: #cfcfcf; box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
 body.library-page .demo-card-body { background: var(--directory-surface); }
 
 @media (max-width:1180px) {
@@ -418,7 +417,6 @@ body.library-page .demo-card-body { background: var(--directory-surface); }
 
 @media (prefers-reduced-motion:reduce) {
   body.directory-page .demo-card,
-  body.directory-page .entry-card,
   body.directory-page .category-link,
   body.directory-page .taxonomy-link,
   body.directory-page .directory-toolbar > .search-field,
