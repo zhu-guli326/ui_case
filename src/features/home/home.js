@@ -1145,8 +1145,50 @@ function initHomeMotion() {
 ensureDiscoveryEnhancement();
 renderCarousel();
 scheduleAutoplay();
+function initSystemRuleTags() {
+  const stage = document.querySelector("#design-system-live .system-explainer-stage");
+  if (!stage) return;
+  const tags = [...stage.querySelectorAll("[data-rule-tag]")];
+  const targets = [...stage.querySelectorAll("[data-rule]")];
+  const cards = [...stage.querySelectorAll("[data-rule-card]")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setActiveRule(rule) {
+    if (rule) stage.dataset.activeRule = rule;
+    else delete stage.dataset.activeRule;
+    tags.forEach((tag) => tag.setAttribute("aria-pressed", String(tag.dataset.ruleTag === rule)));
+    targets.forEach((target) => target.classList.toggle("is-rule-active", target.dataset.rule === rule));
+    cards.forEach((card) => card.classList.toggle("is-rule-active", card.dataset.ruleCard === rule));
+
+    const card = cards.find((item) => item.dataset.ruleCard === rule);
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      card.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
+  }
+
+  const toggleRule = (rule) => setActiveRule(stage.dataset.activeRule === rule ? null : rule);
+
+  tags.forEach((tag) => tag.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleRule(tag.dataset.ruleTag);
+  }));
+  cards.forEach((card) => card.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleRule(card.dataset.ruleCard);
+  }));
+  document.addEventListener("click", (event) => {
+    if (stage.dataset.activeRule && !stage.contains(event.target)) setActiveRule(null);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && stage.dataset.activeRule) setActiveRule(null);
+  });
+}
+
 initStatsCounter();
 initWorkflowCardMotion();
+initSystemRuleTags();
 
 applyLanguage();
 if (window.image2I18n?.registerPage) window.image2I18n.registerPage((language) => applyLanguage({ detail: language }));

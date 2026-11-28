@@ -140,14 +140,14 @@
   background: rgba(255,255,255,.012);
 }
 
-.system-app-sidebar span {
+.system-app-sidebar > span {
   padding: 9px 10px;
   border-radius: var(--ds-radius-md);
   color: rgba(255,255,255,.48);
   font-size: 11px;
 }
 
-.system-app-sidebar span:first-child {
+.system-app-sidebar > span:first-child {
   background: color-mix(in srgb, var(--ds-color-primary) 18%, transparent);
   color: var(--ds-color-primary-hover);
 }
@@ -187,7 +187,7 @@
   margin-top: var(--ds-space-5);
 }
 
-.system-app-actions button {
+.system-app-actions button:not(.system-rule-tag) {
   height: var(--ds-control-height-md);
   padding: 0 var(--ds-control-padding-x-md);
   border: 1px solid rgba(255,255,255,.12);
@@ -198,7 +198,7 @@
   font-size: 11px;
 }
 
-.system-app-actions button:first-child {
+.system-app-actions button:not(.system-rule-tag):first-child {
   border-color: var(--ds-color-primary);
   background: var(--ds-color-primary);
   color: #06120a;
@@ -358,38 +358,93 @@
 .system-callout-right::after { left: calc(-1 * var(--link-w)); }
 .system-callout-right::before { left: calc(-1 * var(--link-w) - 4px); }
 
-/* Each rule card's icon also tags the workspace element that rule governs. */
-#design-system-live [data-rule] {
+/* Each rule card's icon also tags the workspace element that rule governs.
+ * Tags are buttons: pressing one spotlights its rule card and its target, and fades the rest. */
+#design-system-live .system-rule-target {
   position: relative;
   outline: 1px dashed color-mix(in srgb, var(--ds-color-primary) 55%, transparent);
   outline-offset: 6px;
   border-radius: var(--ds-radius-sm);
+  transition: outline-color .25s ease, opacity .25s ease;
 }
 
-#design-system-live [data-rule]::after {
-  content: attr(data-rule);
+#design-system-live .system-rule-tag {
   position: absolute;
+  z-index: 2;
   top: -12px;
   right: 10px;
   display: grid;
-  min-width: 22px;
+  min-width: 24px;
   height: 22px;
-  padding: 0 5px;
+  margin: 0;
+  padding: 0 6px;
   place-items: center;
+  border: 0;
   border-radius: 999px;
   background: var(--ds-color-primary);
   color: #06120a;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
+  font: 700 10px/1 var(--ds-font-sans, inherit);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+#design-system-live .system-rule-tag:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds-color-primary) 22%, transparent);
+}
+
+#design-system-live .system-rule-tag:focus-visible {
+  outline: 2px solid var(--ds-color-text-inverse);
+  outline-offset: 2px;
+}
+
+#design-system-live .system-rule-tag[aria-pressed="true"] {
+  background: var(--ds-color-text-inverse);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ds-color-primary) 40%, transparent);
 }
 
 /* The half-filled circle glyph renders as a sliver in most fonts, so the color icon is drawn. */
-#design-system-live [data-rule="◐"]::after {
+#design-system-live .system-rule-tag[data-rule-tag="color"] {
   font-size: 0;
-  background:
-    radial-gradient(circle, transparent 0 3.5px, #06120a 4px 5px, var(--ds-color-primary) 5.5px),
-    conic-gradient(from 180deg, #06120a 0 50%, var(--ds-color-primary) 0);
+}
+
+#design-system-live .system-rule-tag[data-rule-tag="color"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+#design-system-live .system-callout {
+  cursor: pointer;
+  transition: opacity .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+#design-system-live .system-explainer-stage[data-active-rule] .system-callout:not(.is-rule-active),
+#design-system-live .system-explainer-stage[data-active-rule] .system-rule-target:not(.is-rule-active) {
+  opacity: .38;
+}
+
+#design-system-live .system-explainer-stage[data-active-rule] .system-rule-target:not(.is-rule-active) {
+  outline-color: transparent;
+}
+
+#design-system-live .system-callout.is-rule-active {
+  border-color: var(--ds-color-primary);
+  box-shadow: 0 26px 70px rgba(0,0,0,.34), 0 0 0 1px var(--ds-color-primary), 0 0 42px color-mix(in srgb, var(--ds-color-primary) 28%, transparent);
+}
+
+#design-system-live .system-rule-target.is-rule-active {
+  outline: 2px solid var(--ds-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #design-system-live .system-rule-target,
+  #design-system-live .system-rule-tag,
+  #design-system-live .system-callout { transition: none; }
 }
 
 .system-callout-color .system-callout-title i { font-size: 0; }
