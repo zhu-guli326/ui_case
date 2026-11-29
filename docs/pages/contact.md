@@ -1,6 +1,6 @@
 # Contact Page Requirements
 
-Last updated: 2026-08-31
+Last updated: 2026-11-29
 
 ## Page identity
 
@@ -24,9 +24,16 @@ A visitor should be able to identify the right way to reach ONDesign, understand
 
 ## Information structure
 
-1. Short contact context
-2. Available contact / social / project channels
-3. Any concise response expectation or usage note if needed
+1. Short contact context (hero lead)
+2. Channels: email first (address shown as text, a mailto action and a copy-address button, plus the response expectation), then GitHub, X and RED as external links
+3. What to include when writing (page problems, content suggestions, collaboration or advertising)
+
+## Shared layout (About / Contact / Privacy)
+
+- One shared implementation: `src/features/info/info.css` (layout and visuals, global `--ds-*` tokens only, no page-local `:root`) and `src/features/info/info.js` (language swap and copy buttons).
+- Hero (kicker, title, one-sentence lead), then a sticky side rail beside a single readable text column. The rail switches between About / Contact / Privacy (current page marked) and lists this page's sections as anchors. Below 900px the rail becomes one row of the three page links and the section list is hidden.
+- Chinese and English share one DOM: every translatable element carries `data-zh` / `data-en` (title and meta description included) and `info.js` swaps them through `image2I18n.registerPage`.
+- The pages must not scroll horizontally at any width; wide tables scroll inside their own container.
 
 ## Interaction rules
 

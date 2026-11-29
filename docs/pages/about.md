@@ -1,6 +1,6 @@
 # About Page Requirements
 
-Last updated: 2026-08-31
+Last updated: 2026-11-29
 
 ## Page identity
 
@@ -25,10 +25,18 @@ A visitor should be able to understand what ONDesign does, why Design DNA matter
 
 ## Information structure
 
-1. What ONDesign is
-2. Why it exists
-3. What users can do with it
-4. Relevant next links
+1. What ONDesign is (hero lead + what we do)
+2. Where to start: four cards for Design Tools, Design Skills, UI Dictionary and Case Library, using the same wording as the knowledge directory
+3. Why it exists
+4. Content principles
+5. Open source link (GitHub)
+
+## Shared layout (About / Contact / Privacy)
+
+- One shared implementation: `src/features/info/info.css` (layout and visuals, global `--ds-*` tokens only, no page-local `:root`) and `src/features/info/info.js` (language swap and copy buttons).
+- Hero (kicker, title, one-sentence lead), then a sticky side rail beside a single readable text column. The rail switches between About / Contact / Privacy (current page marked) and lists this page's sections as anchors. Below 900px the rail becomes one row of the three page links and the section list is hidden.
+- Chinese and English share one DOM: every translatable element carries `data-zh` / `data-en` (title and meta description included) and `info.js` swaps them through `image2I18n.registerPage`.
+- The pages must not scroll horizontally at any width; wide tables scroll inside their own container.
 
 ## Interaction rules
 

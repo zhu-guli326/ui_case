@@ -1,6 +1,6 @@
 # Privacy Page Requirements
 
-Last updated: 2026-08-31
+Last updated: 2026-11-29
 
 ## Page identity
 
@@ -24,10 +24,20 @@ A visitor should be able to understand what privacy-relevant services or data pr
 
 ## Information structure
 
-1. Scope / introduction
-2. Data or service practices that need disclosure
-3. External services / analytics disclosures where applicable
-4. Contact or policy update information when applicable
+1. Scope / introduction with the last-updated date
+2. At a glance: no account, settings stay in the browser, analytics, advertising
+3. Browser storage table listing every localStorage / sessionStorage key the site writes and why
+4. Analytics: Google Analytics, Microsoft Clarity (heatmaps and session replays) and the site's own event endpoint with its random session ID
+5. Google AdSense and cookies
+6. Third-party resources the browser loads (GitHub API, shields.io, jsDelivr, Unsplash) and outbound links
+7. Contact
+
+## Shared layout (About / Contact / Privacy)
+
+- One shared implementation: `src/features/info/info.css` (layout and visuals, global `--ds-*` tokens only, no page-local `:root`) and `src/features/info/info.js` (language swap and copy buttons).
+- Hero (kicker, title, one-sentence lead), then a sticky side rail beside a single readable text column. The rail switches between About / Contact / Privacy (current page marked) and lists this page's sections as anchors. Below 900px the rail becomes one row of the three page links and the section list is hidden.
+- Chinese and English share one DOM: every translatable element carries `data-zh` / `data-en` (title and meta description included) and `info.js` swaps them through `image2I18n.registerPage`.
+- The pages must not scroll horizontally at any width; wide tables scroll inside their own container.
 
 ## Interaction rules
 
