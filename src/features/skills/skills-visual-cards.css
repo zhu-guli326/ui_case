@@ -56,17 +56,8 @@
   padding: 14px 16px 16px;
 }
 
-.repo-list:not(.is-web-list) .repo-main {
-  gap: 8px;
-}
-
 .repo-list:not(.is-web-list) .repo-category {
   margin: 0 0 1px;
-}
-
-.repo-list:not(.is-web-list) .repo-main > a {
-  font-size: 16px;
-  line-height: 1.25;
 }
 
 .repo-list:not(.is-web-list) .repo-description {
@@ -81,10 +72,6 @@
 }
 
 /* Secondary repository metadata belongs in the detail view, not the cover wall. */
-.repo-list:not(.is-web-list) .repo-focus,
-.repo-list:not(.is-web-list) .repo-footer {
-  display: none;
-}
 
 /* The Skill wall caps at three desktop columns. Wider windows grow the cards
  * instead of adding a fourth column, so one screen stays a three-column wall.
@@ -100,3 +87,26 @@
     column-count: 1;
   }
 }
+
+/* ---- SKILL card --------------------------------------------------------
+ * Cover, then category, name, a two-line description and the source domain.
+ * No fake browser chrome or order numbers over the cover. The title link is
+ * stretched over the whole card so the card is one click target. */
+.repo-row { position: relative; }
+.repo-row:has(.repo-title a:focus-visible) { outline: 2px solid var(--ant-primary); outline-offset: 2px; }
+.repo-list:not(.is-web-list) .repo-card-body { display: grid; gap: 6px; }
+.repo-title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; font-weight: 650; line-height: 1.3; }
+.repo-title a { color: var(--ant-text); text-decoration: none; overflow-wrap: anywhere; }
+.repo-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.repo-title a:focus-visible { outline: none; }
+.repo-row:hover .repo-title a { color: var(--ant-primary); }
+.repo-source {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: var(--ant-text-tertiary);
+  font: 11px/1.4 "Space Mono", ui-monospace, monospace;
+  letter-spacing: .02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

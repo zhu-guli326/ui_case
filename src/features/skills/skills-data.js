@@ -179,23 +179,6 @@ export const categoryLabels = {
   PRESENTATION: { zh: "演示 / PPT", en: "Presentation / PPT" }
 };
 
-export const categoryVisuals = {
-  VIDEO: { zh: "导演下一幕", en: "Direct the\nnext scene" },
-  DESIGN: { zh: "从意图到\n界面", en: "From intent\nto interface" },
-  POSTER: { zh: "让一张海报\n有编辑张力", en: "Give a poster\neditorial tension" },
-  MOTION: { zh: "让动效\n有目的", en: "Motion has\na purpose" },
-  ENGINEERING: { zh: "更有把握地\n交付", en: "Ship with\nconfidence" },
-  FRONTEND: { zh: "为真实使用\n而构建", en: "Build for\nreal use" },
-  UX: { zh: "让路径\n更清晰", en: "Make paths\nclear" },
-  A11Y: { zh: "默认\n无障碍", en: "Accessible\nby default" },
-  SYSTEM: { zh: "让每个部分\n保持一致", en: "Keep every\npiece coherent" },
-  "3D": { zh: "增加一个\n新维度", en: "Add a new\ndimension" },
-  "AI DESIGN": { zh: "从提示到\n产品", en: "Prompt to\nproduct" },
-  DIRECTORY: { zh: "找到真正\n适合的", en: "Find what\nfits" },
-  REVIEW: { zh: "看见还\n缺少什么", en: "See what\nis missing" },
-  PRESENTATION: { zh: "把内容变成\n一场演示", en: "Turn content into\na presentation" }
-};
-
 export const skillVisuals = {
   "Vincentwei1021/video-shotcraft": { zh: "把镜头写成\n可复用配方", en: "Turn shots into\nreusable recipes" },
   "emilkowalski/skills": { zh: "让界面细节\n更自然", en: "Make interface\ndetails feel natural" },

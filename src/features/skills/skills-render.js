@@ -6,8 +6,7 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     categoryCount,
     repoSortButtons,
     directoryModeButtons,
-    repoSortGroup,
-    repoInspector
+    repoSortGroup
   } = elements;
 
   const { categoryGroups, designReferenceGroups, designReferenceWebsites } = data;
@@ -20,13 +19,12 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     getCategoryLabel,
     getSkillBrowserLabel,
     getSkillCoverMarkup,
-    getSkillVisual,
     formatNumber,
     formatDate,
     buildSkillDetailHref,
     getWebsitePreviewMarkup
   } = helpers;
-  const { track, copyCloneCommand, syncDirectoryStateToUrl } = actions;
+  const { track, syncDirectoryStateToUrl } = actions;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const videoObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
@@ -119,31 +117,6 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     }));
   }
 
-  function renderInspector() {
-    if (!repoInspector) return;
-    const item = getRepositoryItems().find((repository) => repository.slug === state.selectedSlug) || getFilteredRepositories()[0] || getRepositoryItems()[0];
-    if (!item) return;
-    state.selectedSlug = item.slug;
-    const copyLabel = state.currentLanguage === "en" ? "Copy command" : "复制调用";
-    const repoName = item.slug.split("/").pop();
-    repoInspector.innerHTML = `
-      <p class="inspector-label">${state.currentLanguage === "en" ? "SELECTED SKILL" : "当前选中"}</p>
-      <p class="inspector-category">${escapeHtml(getCategoryLabel(item.category))}</p>
-      <h3>${escapeHtml(item.title)}<span aria-label="Curated skill">${skillIcon("badge-check")}</span></h3>
-      <p class="inspector-copy">${escapeHtml(state.currentLanguage === "en" ? (item.description || item.fallback) : item.fallback)}</p>
-      <dl><div><dt>${state.currentLanguage === "en" ? "Best for" : "适合用于"}</dt><dd>${escapeHtml(item.focus)}</dd></div><div><dt>${state.currentLanguage === "en" ? "Repository" : "来源仓库"}</dt><dd>${escapeHtml(item.slug)}</dd></div></dl>
-      <div class="inspector-command"><code>git clone https://github.com/${escapeHtml(item.slug)}.git ~/.codex/skills/${escapeHtml(repoName)}</code><button type="button" data-copy-invoke="${item.slug}">${copyLabel}</button></div>
-      <a class="inspector-link" href="https://github.com/${item.slug}" target="_blank" rel="noreferrer" data-repo-link="${item.slug}"><span>${state.currentLanguage === "en" ? "Open repository" : "打开仓库"}</span>${skillIcon("external-link")}</a>
-    `;
-    repoInspector.querySelectorAll("[data-copy-invoke]").forEach((button) => button.addEventListener("click", () => copyCloneCommand(button)));
-    repoInspector.querySelectorAll("[data-repo-link]").forEach((link) => link.addEventListener("click", () => track("skill_repo_open", { repository: link.dataset.repoLink })));
-  }
-
-  function selectRepository(slug) {
-    state.selectedSlug = slug;
-    renderRepositories();
-  }
-
   function renderRepositoryToolbar() {
     const isWebMode = state.activeDirectoryMode === "WEB";
     renderRepositoryFilters();
@@ -188,23 +161,17 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     const visibleItems = items.slice(0, skillBatchCount);
     const hiddenCount = items.length - visibleItems.length;
     repoList.classList.remove("is-web-list");
-    repoList.innerHTML = visibleItems.map((item, index) => `
-      <article class="repo-row repo-card-${index % 6}" data-category="${escapeHtml(item.category)}">
-        <a class="repo-scene" data-category="${escapeHtml(item.category)}" href="${escapeHtml(buildSkillDetailHref(item.slug))}" aria-label="${state.currentLanguage === "en" ? "View skill details" : "查看 Skill 详情"}: ${escapeHtml(item.title)}">
-          <span class="repo-browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>${escapeHtml(getSkillBrowserLabel(item))}</b><em>${skillIcon("external-link")}</em></span>
-          ${getSkillCoverMarkup(item)}
-          <span class="repo-cover-shade" aria-hidden="true"></span>
-          <span class="repo-index">${String(index + 1).padStart(2, "0")}</span>
-          <span class="repo-cover-caption"><strong>${escapeHtml(getSkillVisual(item))}</strong><small>${escapeHtml(getCategoryLabel(item.category))}</small></span>
-        </a>
+    const detailLabel = state.currentLanguage === "en" ? "View skill details" : "查看 Skill 详情";
+    // Cover first, then category, name, two-line description and the source it comes from.
+    // The title link is stretched over the whole card, so the card is one click target.
+    repoList.innerHTML = visibleItems.map((item) => `
+      <article class="repo-row" data-category="${escapeHtml(item.category)}">
+        <div class="repo-scene" aria-hidden="true">${getSkillCoverMarkup(item)}</div>
         <div class="repo-card-body">
-          <div class="repo-main">
-            <p class="repo-category">${escapeHtml(getCategoryLabel(item.category))}</p>
-            <a href="${escapeHtml(buildSkillDetailHref(item.slug))}" data-skill-detail="${item.slug}">${escapeHtml(item.title)}<span class="repo-verified" aria-label="Curated skill">${skillIcon("badge-check")}</span></a>
-            <p class="repo-description">${escapeHtml(state.currentLanguage === "en" ? (item.description || item.fallback) : item.fallback)}</p>
-            <p class="repo-focus">${escapeHtml(item.focus)}</p>
-          </div>
-          <div class="repo-footer"><div class="repo-stats"><span title="GitHub Stars"><i aria-hidden="true">${skillIcon("star")}</i><small>GitHub Stars</small><b>${escapeHtml(item.starsLabel || formatNumber(item.stars))}</b></span><small>${formatDate(item.updatedAt)}</small></div><div class="repo-actions"><button class="repo-copy-btn" type="button" data-copy-invoke="${item.slug}" title="${state.currentLanguage === "en" ? "Copy the Codex clone command" : "复制 Codex 调用命令"}"><span>${state.currentLanguage === "en" ? "Copy command" : "复制调用"}</span><b aria-hidden="true">${skillIcon("plus")}</b></button></div></div>
+          <p class="repo-category">${escapeHtml(getCategoryLabel(item.category))}</p>
+          <h3 class="repo-title"><a href="${escapeHtml(buildSkillDetailHref(item.slug))}" data-skill-detail="${item.slug}" aria-label="${detailLabel}: ${escapeHtml(item.title)}">${escapeHtml(item.title)}</a><span class="repo-verified" title="${state.currentLanguage === "en" ? "Curated skill" : "精选 Skill"}">${skillIcon("badge-check")}</span></h3>
+          <p class="repo-description">${escapeHtml(state.currentLanguage === "en" ? (item.description || item.fallback) : item.fallback)}</p>
+          <p class="repo-source">${escapeHtml(getSkillBrowserLabel(item))}</p>
         </div>
       </article>
     `).join("") + (hiddenCount > 0 ? `
@@ -213,7 +180,6 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
       </div>
     ` : "");
     repoList.querySelectorAll("[data-skill-detail]").forEach((link) => link.addEventListener("click", () => track("skill_detail_open", { repository: link.dataset.skillDetail })));
-    repoList.querySelectorAll("[data-copy-invoke]").forEach((button) => button.addEventListener("click", () => copyCloneCommand(button)));
     repoList.querySelector("[data-repo-more]")?.addEventListener("click", () => {
       skillBatchCount += SKILL_BATCH_SIZE;
       track("skill_load_more", { visible: Math.min(skillBatchCount, items.length) });
@@ -242,17 +208,18 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     repoList.innerHTML = `
       <section class="web-reference-group">
         <div class="web-reference-grid">
-          ${ordered.map((site, index) => `
+          ${ordered.map((site) => `
             <article class="web-reference-card">
-              <a class="web-reference-visual" href="${site.url}" target="_blank" rel="noreferrer" data-design-reference="${escapeHtml(site.domain)}" aria-label="${escapeHtml(site.name)}">
+              <div class="web-reference-visual" aria-hidden="true">
+                <span class="web-reference-fallback"><strong>${escapeHtml(site.name)}</strong><small>${escapeHtml(site.domain)}</small></span>
                 ${getWebsitePreviewMarkup(site)}
-                <span class="web-reference-top"><span>${escapeHtml(groupLabels.get(site.group) || "")}</span><b>${String(index + 1).padStart(2, "0")}</b></span>
-              </a>
+              </div>
               <div class="web-reference-body">
-                <a class="web-reference-title" href="${site.url}" target="_blank" rel="noreferrer" data-design-reference="${escapeHtml(site.domain)}"><span>${escapeHtml(site.name)}</span><i aria-hidden="true">${skillIcon("external-link")}</i></a>
-                <p class="web-reference-domain">${escapeHtml(site.domain)}${site.openSource ? `<span class="web-source-badge">${state.currentLanguage === "en" ? "Source code" : "有源代码"}</span>` : ""}</p>
+                <p class="web-reference-meta"><span>${escapeHtml(groupLabels.get(site.group) || "")}</span>${site.openSource ? `<span class="web-source-badge">${state.currentLanguage === "en" ? "Source code" : "有源代码"}</span>` : ""}</p>
+                <h3 class="web-reference-title"><a href="${site.url}" target="_blank" rel="noreferrer" data-design-reference="${escapeHtml(site.domain)}">${escapeHtml(site.name)}</a><i aria-hidden="true">${skillIcon("external-link")}</i></h3>
+                <p class="web-reference-domain">${escapeHtml(site.domain)}</p>
                 <p class="web-reference-description">${escapeHtml(state.currentLanguage === "en" ? site.descriptionEn : site.descriptionZh)}</p>
-                <footer><span>${state.currentLanguage === "en" ? "Best for" : "适合用于"}</span><strong>${escapeHtml(state.currentLanguage === "en" ? site.focusEn : site.focusZh)}</strong></footer>
+                <p class="web-reference-focus"><span>${state.currentLanguage === "en" ? "Best for" : "适合"}</span>${escapeHtml(state.currentLanguage === "en" ? site.focusEn : site.focusZh)}</p>
               </div>
             </article>
           `).join("")}
@@ -271,5 +238,5 @@ export function createSkillsRenderer({ elements, data, state, helpers, actions }
     if (!items.length) repoList.innerHTML = `<p class="repo-empty">${state.currentLanguage === "en" ? "No matching websites. Try another keyword or purpose." : "没有找到匹配的网站，请换个关键词或用途。"}</p>`;
   }
 
-  return { renderRepositories, renderInspector, selectRepository };
+  return { renderRepositories };
 }

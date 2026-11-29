@@ -4,7 +4,6 @@ import {
   skillsTranslations,
   categoryGroups,
   categoryLabels,
-  categoryVisuals,
   skillVisuals,
   skillOfficialPages
 } from "./skills-data.js";
@@ -23,8 +22,7 @@ const elements = {
   categoryCount: document.querySelector("#categoryCount"),
   repoSortButtons: document.querySelectorAll("[data-repo-sort]"),
   directoryModeButtons: document.querySelectorAll("[data-directory-mode]"),
-  repoSortGroup: document.querySelector("#repoSortGroup"),
-  repoInspector: document.querySelector("#repoInspector")
+  repoSortGroup: document.querySelector("#repoSortGroup")
 };
 
 const track = (name, properties) => window.image2Analytics?.track(name, properties);
@@ -36,7 +34,6 @@ const state = {
   activeSort: "CURATED",
   searchQuery: "",
   activeSourceOnly: false,
-  selectedSlug: repositories[0].slug,
   repositoryStatsUpdatedAt: null
 };
 const validDirectoryModes = new Set(["SKILL", "WEB"]);
@@ -85,14 +82,6 @@ restoreDirectoryStateFromUrl();
 
 function getCategoryLabel(category) {
   return categoryLabels[category]?.[state.currentLanguage] || category;
-}
-
-function getCategoryVisual(category) {
-  return categoryVisuals[category]?.[state.currentLanguage] || (state.currentLanguage === "en" ? "Make work\nclearer" : "让工作\n更清晰");
-}
-
-function getSkillVisual(item) {
-  return skillVisuals[item.slug]?.[state.currentLanguage] || getCategoryVisual(item.category);
 }
 
 function getSkillOfficialPage(item) {
@@ -194,40 +183,6 @@ function getFilteredWebsites() {
   });
 }
 
-function copyToClipboard(button, value) {
-  const span = button.querySelector("span");
-  const originalLabel = span ? span.textContent : "";
-  const doneLabel = state.currentLanguage === "en" ? "Copied!" : "已复制";
-  const failLabel = state.currentLanguage === "en" ? "Failed" : "复制失败";
-  const succeed = () => {
-    button.classList.add("is-copied");
-    if (span) span.textContent = doneLabel;
-    window.setTimeout(() => {
-      button.classList.remove("is-copied");
-      if (span) span.textContent = originalLabel;
-    }, 1800);
-  };
-  const fail = () => { if (span) span.textContent = failLabel; };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(value).then(succeed).catch(fail);
-  } else {
-    const textarea = document.createElement("textarea");
-    textarea.value = value;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    document.body.appendChild(textarea);
-    textarea.select();
-    try { document.execCommand("copy"); succeed(); } catch { fail(); }
-    textarea.remove();
-  }
-}
-
-function copyCloneCommand(button) {
-  const slug = button.dataset.copyInvoke;
-  const repoName = slug.split("/").pop();
-  copyToClipboard(button, `git clone https://github.com/${slug}.git ~/.codex/skills/${repoName}`);
-}
-
 const renderer = createSkillsRenderer({
   elements,
   data: { categoryGroups, designReferenceGroups, designReferenceWebsites },
@@ -241,13 +196,12 @@ const renderer = createSkillsRenderer({
     getCategoryLabel,
     getSkillBrowserLabel,
     getSkillCoverMarkup,
-    getSkillVisual,
     formatNumber,
     formatDate,
     buildSkillDetailHref,
     getWebsitePreviewMarkup
   },
-  actions: { track, copyCloneCommand, syncDirectoryStateToUrl }
+  actions: { track, syncDirectoryStateToUrl }
 });
 
 const repositoryStatsCacheKey = "ondesign-skill-repository-stats-v1";

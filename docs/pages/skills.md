@@ -1,6 +1,6 @@
 # Skills Page Requirements
 
-Last updated: 2026-11-09
+Last updated: 2026-11-29
 
 ## Page identity
 
@@ -61,7 +61,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 1. Persistent shared knowledge-directory navigation (whose 设计 Skills group is highlighted as the current destination and introduces the page), followed by filter controls
 2. Lightweight sorting controls
 3. Resource list / visual cards, revealed in progressive batches with an explicit load-more action in Skill mode
-4. Focused inspector / flipped detail when useful
+4. One Skill's detail on `skill-detail.html`; a Web card opens the site itself
 5. Direct action: visit, copy prompt, inspect source availability, etc.
 6. Persistent bottom-centered floating search for Skill / Web resource discovery
 
@@ -87,6 +87,9 @@ Category wording can be refined, but three rules hold: the structure stays intui
 - Website entries with a recording preview lead the Web wall, because a moving preview shows what a site actually does; the curated order still decides everything else, and the curated design-system group follows the website list.
 - Skill card descriptions clamp to two lines; the remaining detail stays on the skill detail page rather than pushing the cover wall taller.
 - Cards should prioritize the actual resource and its visual evidence over decorative chrome.
+- Skill card anatomy: cover, then the category as quiet text, the name with the curated mark, a two-line description and the source domain on one line. No fake browser bar, order numbers or overlays on the cover. The title link is stretched over the whole card, which opens the Skill detail page.
+- Web card anatomy: preview, then purpose (and a 有源代码 / Source code mark when applicable), name, domain, a description clamped to three lines and one "适合 / Best for" line. The title link is stretched over the whole card and opens the site in a new tab.
+- Every Web preview sits on a generated title tile (site name and domain). It shows while a recording without a poster loads and replaces the preview if the media fails, so a card never shows an empty strip or placeholder copy.
 - Video previews play muted and loop while visible, and pause outside the viewport. Respect reduced-motion preferences by keeping automatic playback off; pointer hover or keyboard focus can explicitly preview the video.
 - WEB video previews keep their source aspect ratio and use the available card width without a fixed preview height or crop. The preview area is produced by the preview itself, so an entry without an official screenshot gets a generated tile with its own ratio instead of an empty strip. The desktop WEB list gives previews two broad columns; narrow screens use one column.
 - A flipped card state should reveal additional useful content rather than repeat the front.

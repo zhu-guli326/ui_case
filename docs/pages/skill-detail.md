@@ -1,6 +1,6 @@
 # Skill Detail Page Requirements
 
-Last updated: 2026-09-01
+Last updated: 2026-11-29
 
 ## Page identity
 
@@ -32,15 +32,20 @@ A user opening a Skill detail should be able to answer:
 
 ## Information structure
 
-1. Skill identity
-2. Short purpose / use case
-3. Key capabilities or usage notes
-4. Source / official link / action
-5. Return to Skills directory
+1. Back to the Skills directory
+2. Skill identity: category, name, one-line description and tags
+3. Two actions: copy the install command (the only primary button) and open the source, labelled "在 GitHub 查看 / View on GitHub" or "打开官方页面 / Open official page" depending on the destination
+4. Preview: the Skill's detail media, else its directory cover, else an outcome tile; the one-line outcome from `skillVisuals` sits under the preview
+5. Two-step usage: install (command with copy) and describe your task (prompt starter with copy)
+6. Source note (the site does not run or audit repository code)
+7. A compact facts column: repository, GitHub stars, last update, category, best for. Below 900px it moves above the preview
 
 ## Interaction rules
 
 - Keep the page focused on one item.
+- All copy renders through one `render(language)` registered with `image2I18n.registerPage`, so the global language switch updates the page, the document title and the back link in place.
+- Do not add a tab bar, a floating install button, a second quick-start panel or generic capability boxes that only restate the tags.
+- The page uses the global `--ds-*` tokens only; no page-local `:root` palette.
 - Avoid rebuilding the entire Skills directory inside the detail page.
 - Do not duplicate global navigation.
 - Chinese and English content should remain equivalent where translations exist.

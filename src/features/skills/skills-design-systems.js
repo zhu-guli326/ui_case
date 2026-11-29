@@ -52,21 +52,22 @@ function visibleSystems() {
   });
 }
 
-function cardMarkup(item, index, groupLabel) {
+function cardMarkup(item, groupLabel) {
   const lang = LANG();
   const description = lang === "en" ? item.en : item.zh;
   const focus = lang === "en" ? item.focusEn : item.focusZh;
   return `
     <article class="web-reference-card">
-      <a class="web-reference-visual" href="${esc(item.url)}" target="_blank" rel="noreferrer" data-design-reference="${esc(item.domain)}" aria-label="${esc(item.name)}">
+      <div class="web-reference-visual" aria-hidden="true">
+        <span class="web-reference-fallback"><strong>${esc(item.name)}</strong><small>${esc(item.domain)}</small></span>
         ${item.previewImage ? `<img src="${esc(item.previewImage)}" alt="${esc(item.name)} ${lang === "en" ? "official website preview" : "官网预览"}" loading="lazy" decoding="async">` : `<div class="web-reference-system-preview"><strong>${esc(item.sample)}</strong><span>${esc(item.name)}</span></div>`}
-        <span class="web-reference-top"><span>${esc(groupLabel)}</span><b>${String(index + 1).padStart(2, "0")}</b></span>
-      </a>
+      </div>
       <div class="web-reference-body">
-        <a class="web-reference-title" href="${esc(item.url)}" target="_blank" rel="noreferrer" data-design-reference="${esc(item.domain)}"><span>${esc(item.name)}</span><i aria-hidden="true">↗</i></a>
-        <p class="web-reference-domain">${esc(item.domain)}${item.sourceCode ? `<span class="web-source-badge">${lang === "en" ? "Source code" : "有源代码"}</span>` : ""}</p>
+        <p class="web-reference-meta"><span>${esc(groupLabel)}</span>${item.sourceCode ? `<span class="web-source-badge">${lang === "en" ? "Source code" : "有源代码"}</span>` : ""}</p>
+        <h3 class="web-reference-title"><a href="${esc(item.url)}" target="_blank" rel="noreferrer" data-design-reference="${esc(item.domain)}">${esc(item.name)}</a><i aria-hidden="true">↗</i></h3>
+        <p class="web-reference-domain">${esc(item.domain)}</p>
         <p class="web-reference-description">${esc(description)}</p>
-        <footer><span>${lang === "en" ? "Best for" : "适合用于"}</span><strong>${esc(focus)}</strong></footer>
+        <p class="web-reference-focus"><span>${lang === "en" ? "Best for" : "适合"}</span>${esc(focus)}</p>
       </div>
     </article>`;
 }
@@ -136,7 +137,7 @@ function render() {
         <p>${lang === "en" ? "Curated from the Awesome Design Systems list indexed by Awesome." : "参考 Awesome 收录的 Awesome Design Systems 清单，精选成熟且可直接查规范的设计系统。"} <a href="${SOURCE_URL}" target="_blank" rel="noreferrer">${lang === "en" ? "Source" : "来源"} ↗</a></p>
         <b>${String(items.length).padStart(2, "0")}</b>
       </header>
-      <div class="web-reference-grid">${items.map((item, index) => cardMarkup(item, index, groupLabel)).join("")}</div>`;
+      <div class="web-reference-grid">${items.map((item) => cardMarkup(item, groupLabel)).join("")}</div>`;
     // The group follows the website list, which leads with its video previews.
     repoList.append(section);
   }
