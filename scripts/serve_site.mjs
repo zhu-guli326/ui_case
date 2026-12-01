@@ -19,6 +19,10 @@ const server = http.createServer((request, response) => {
     response.writeHead(400, { "Content-Type":"text/plain; charset=utf-8" }).end("Bad request");
     return;
   }
+  if (pathname.startsWith("/api/")) {
+    runApiFunction(pathname, request, response);
+    return;
+  }
   if (pathname.endsWith("/")) pathname += "index.html";
   const target = path.resolve(root, `.${pathname}`);
   if (target !== root && !target.startsWith(`${root}${path.sep}`)) {
@@ -34,6 +38,33 @@ const server = http.createServer((request, response) => {
     });
   });
 });
+
+// Local stand-in for Vercel functions: /api/<name> runs the default export of
+// api/<name>.js with a parsed JSON body and the res.status().json() helpers.
+async function runApiFunction(pathname, request, response) {
+  const name = pathname.slice("/api/".length);
+  const file = path.join(root, "api", `${name}.js`);
+  const sendJson = (status, value) => {
+    if (response.headersSent) return;
+    response.writeHead(status, { "Content-Type":"application/json; charset=utf-8" }).end(JSON.stringify(value));
+  };
+  if (!/^[a-z0-9-]+$/.test(name) || !fs.existsSync(file)) return sendJson(404, { error: "not_found" });
+  let raw = "";
+  for await (const chunk of request) {
+    raw += chunk;
+    if (raw.length > 200_000) return sendJson(413, { error: "too_large" });
+  }
+  try { request.body = raw ? JSON.parse(raw) : undefined; } catch { return sendJson(400, { error: "invalid_json" }); }
+  response.status = (code) => { response.statusCode = code; return response; };
+  response.json = (value) => { response.setHeader("Content-Type", "application/json; charset=utf-8"); response.end(JSON.stringify(value)); return response; };
+  try {
+    const module = await import(`${new URL(`file://${file}`).href}?t=${fs.statSync(file).mtimeMs}`);
+    await module.default(request, response);
+  } catch (error) {
+    console.error(`/api/${name} failed:`, error);
+    sendJson(500, { error: "function_failed" });
+  }
+}
 
 server.on("error", (error) => {
   if (error.code === "EADDRINUSE") {

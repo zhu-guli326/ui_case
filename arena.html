@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script src="./src/core/analytics/google-analytics.js"></script>
+  <script src="./src/core/analytics/clarity.js"></script>
+  <meta name="description" content="ONDesign 设计竞技场：一句话描述界面，同时看到 Material 3、Ant Design 和 shadcn/ui 三个版本，选一个继续优化。">
+  <title>设计竞技场 · ONDesign</title>
+  <link rel="stylesheet" href="./src/core/app-shell/site-shell.css">
+  <link rel="stylesheet" href="./src/features/arena/arena.css">
+  <script src="./src/core/app-shell/app-shell.js"></script>
+  <script type="module" src="./src/features/arena/arena.js"></script>
+</head>
+<body class="arena-body"><image2-site-header data-site-header></image2-site-header>
+<main class="arena-page">
+  <header class="arena-hero">
+    <p class="arena-kicker">DESIGN ARENA</p>
+    <h1 data-text="title">一句话描述界面，三套设计系统同时出图</h1>
+    <p class="arena-lead" data-text="lead">同一个需求，分别用 Google Material 3、Ant Design 和 shadcn/ui 生成。挑一个最接近的，说说要改什么，三个版本会基于它一起更新。</p>
+  </header>
+
+  <form class="arena-composer" data-composer>
+    <label class="arena-label" for="arenaPrompt" data-text="promptLabel">你想设计什么界面？</label>
+    <textarea id="arenaPrompt" rows="3" maxlength="1500" data-prompt placeholder="例如：独立咖啡店的会员积分首页，显示积分、下一杯奖励进度和优惠券。"></textarea>
+    <div class="arena-composer-foot">
+      <div class="arena-examples" data-examples></div>
+      <button class="arena-primary" type="submit" data-submit><span data-text="generate">生成三版</span></button>
+    </div>
+    <p class="arena-note"><span data-text="note">你输入的内容会发送给 DeepSeek 的模型生成设计。</span> <a href="./privacy.html#arena" data-text="noteLink">隐私说明</a></p>
+  </form>
+
+  <section class="arena-stage" data-stage hidden aria-labelledby="arenaRoundTitle">
+    <div class="arena-stage-head">
+      <div>
+        <h2 id="arenaRoundTitle" data-round-title></h2>
+        <p class="arena-round-brief" data-round-brief></p>
+      </div>
+      <nav class="arena-rounds" data-rounds data-zh-label="轮次" data-en-label="Rounds" aria-label="轮次"></nav>
+    </div>
+    <div class="arena-grid" data-grid></div>
+
+    <form class="arena-refine" data-refine hidden>
+      <label class="arena-label" for="arenaFeedback" data-refine-label></label>
+      <textarea id="arenaFeedback" rows="2" maxlength="1500" data-feedback></textarea>
+      <div class="arena-composer-foot">
+        <button class="arena-secondary" type="button" data-new><span data-text="startOver">换个新需求</span></button>
+        <button class="arena-primary" type="submit" data-refine-submit><span data-text="regenerate">基于它重新生成三版</span></button>
+      </div>
+    </form>
+  </section>
+
+  <dialog class="arena-dialog" data-dialog>
+    <div class="arena-dialog-head">
+      <strong data-dialog-title></strong>
+      <div class="arena-dialog-sizes" role="group" data-zh-label="预览宽度" data-en-label="Preview width" aria-label="预览宽度">
+        <button type="button" data-size="390" aria-pressed="false">390</button>
+        <button type="button" data-size="768" aria-pressed="false">768</button>
+        <button type="button" data-size="1280" aria-pressed="true">1280</button>
+      </div>
+      <button class="arena-secondary" type="button" data-close><span data-text="close">关闭</span></button>
+    </div>
+    <div class="arena-dialog-body"><iframe data-dialog-frame sandbox="" title="预览"></iframe></div>
+  </dialog>
+</main>
+  <footer class="site-footer" data-site-footer>
+    <div class="site-footer-inner">
+      <p><strong>ONDesign</strong><span>AI × UI design learning studio</span></p>
+      <nav aria-label="页脚导航"><a href="./learn.html" data-i18n="footer.learn">学习路径</a><a href="./vocabulary.html" data-i18n="footer.vocabulary">UI 词典</a><a href="./library.html" data-i18n="footer.library">案例库</a><a href="https://github.com/zhu-guli326/image2_UI_skill" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+      <small>© 2026 ONDesign. Content and examples are for learning purposes.</small>
+    </div>
+  </footer>
+</body></html>

@@ -151,6 +151,13 @@ The route-to-requirement mapping is not repeated here; resolve it through `docs/
 - JS: `src/features/home/home.js`.
 - Do not create alternate Home styles or runtimes.
 
+### Design arena
+
+- Public URL: `arena.html`.
+- CSS: `src/features/arena/arena.css`; JS: `src/features/arena/arena.js`.
+- Server: `api/design-arena.js` (Vercel function, DeepSeek; needs `DEEPSEEK_API_KEY`, never committed). `scripts/serve_site.mjs` runs `/api/*` locally.
+- Design-system summaries for Material 3, Ant Design and shadcn/ui live in `DESIGN_SYSTEMS` in the server function.
+
 ### Info pages
 
 - `about.html`, `contact.html`, `privacy.html` share `src/features/info/info.css`.
