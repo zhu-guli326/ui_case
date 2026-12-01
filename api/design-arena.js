@@ -45,6 +45,46 @@ Type: Inter or Geist (load Inter from Google Fonts). text-sm 14px for most UI, t
 Size and shape: radius 0.5rem (8px) for controls, 0.75rem (12px) for cards; buttons 36px tall (h-9) with 16px padding; inputs 36px tall with a 1px border; shadow-sm on cards; generous whitespace with 16px / 24px padding.
 Components: Card (header with title and muted description, content, footer); Button variants default (black), secondary (zinc), outline, ghost, link; Input, Label, Select, Switch, Checkbox; Tabs as a muted pill track with a white active tab; Badge; Table with muted header text and hairline rows; Avatar; Separator; dropdown and command-palette look; lucide-style outline icons drawn with simple inline SVG.`,
   },
+  apple: {
+    name: "Apple Human Interface Guidelines (iOS)",
+    spec: `Apple Human Interface Guidelines, iOS light appearance.
+Color: system blue #007AFF as the tint, system green #34C759, system red #FF3B30, system orange #FF9500; label #000000, secondary label rgba(60,60,67,0.6), tertiary label rgba(60,60,67,0.3); grouped background #F2F2F7 with white #FFFFFF grouped cells; separator rgba(60,60,67,0.29); system gray 6 #F2F2F7 fills.
+Type: the system font (-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif). Large title 34/41 bold, title 1 28/34, title 2 22/28, title 3 20/25, headline 17/22 semibold, body 17/22, callout 16/21, subheadline 15/20, footnote 13/18, caption 12/16.
+Shape and size: inset grouped lists with 10–12px corner radius and 44px minimum rows, hairline separators inset from the leading edge; cards 12–16px radius; buttons as filled or tinted capsules or rounded rectangles 44–50px tall; 16px side margins.
+Components: navigation bar with a large title that sits on the background; inset grouped table views with chevrons and secondary values on the right; segmented control (gray track, white raised selected segment); switches (green when on); tab bar 49px tall with icon over label, tinted when selected; translucent materials suggested with a light blur-like white; SF Symbols-like icons drawn with simple inline SVG.`,
+  },
+  fluent: {
+    name: "Microsoft Fluent 2",
+    spec: `Microsoft Fluent 2 (web, light theme).
+Color: brand #0F6CBD (hover #115EA3, pressed #0F548C), brand background tint #EBF3FC; neutral foreground #242424, secondary #424242, tertiary #616161; neutral background #FFFFFF with canvas #FAFAFA and subtle #F5F5F5; stroke #D1D1D1 (accessible stroke #616161); success #107C10, warning #F7630C, danger #C50F1F.
+Type: "Segoe UI", "Segoe UI Web", -apple-system, "PingFang SC", sans-serif. Caption 12/16, body 14/20, body strong 14/20 semibold, subtitle 20/28 semibold, title 3 24/32 semibold, title 2 28/36, large title 40/52.
+Shape and size: corner radius 4px for controls (2px small, 8px for cards and dialogs, 12px for large surfaces); control height 32px (24px small, 40px large); 4px spacing ramp (4, 8, 12, 16, 20, 24); layered depth with soft shadows (shadow 4: 0 2px 4px rgba(0,0,0,0.14), 0 0 2px rgba(0,0,0,0.12)).
+Components: primary (brand filled), default (white with stroke), subtle and transparent buttons; command bar; nav drawer with a brand-colored selection indicator; cards; data grid with light row hover; input with a bottom accent stroke that turns brand on focus; tabs with a brand underline; persona avatars; badges; Fluent-style outline icons drawn with simple inline SVG.`,
+  },
+  carbon: {
+    name: "IBM Carbon",
+    spec: `IBM Carbon Design System (White theme).
+Color: interactive / primary button #0F62FE (hover #0050E6), text primary #161616, text secondary #525252, helper #6F6F6F; background #FFFFFF, layer-01 #F4F4F4, layer-02 #FFFFFF; border-subtle #E0E0E0, border-strong #8D8D8D; support error #DA1E28, success #24A148, warning #F1C21B, info #0043CE; focus outline 2px #0F62FE.
+Type: IBM Plex Sans (load from Google Fonts), IBM Plex Mono for code. Productive type set: body-01 14/20, body-02 16/24, heading-01 14/18 semibold, heading-03 20/28, heading-05 32/40 regular, display headings light weight 42–60px; letter spacing 0.16px on small text.
+Shape and size: square corners (radius 0) on buttons, inputs, tiles and modals; 2x grid with 8px base (spacing 8, 16, 24, 32, 48); buttons 48px tall with the label left-aligned and an icon on the right, full-bleed in forms; inputs 40px tall on a #F4F4F4 field with a bottom border.
+Components: UI shell header (black #161616 bar with white text), side nav, tiles (flat #F4F4F4 or white on gray), data table with a #E0E0E0 header and zebra or hairline rows, tags as small pills, notifications with a colored left border, tabs with a bottom line; Carbon-style outline icons drawn with simple inline SVG.`,
+  },
+  chakra: {
+    name: "Chakra UI",
+    spec: `Chakra UI (default theme, light mode).
+Color: blue.500 #3182CE as the main color scheme (blue.600 #2B6CB0 hover), teal.500 #319795 and purple.500 #805AD5 as accents; gray.800 #1A202C text, gray.600 #4A5568 secondary, gray.500 #718096 muted, gray.200 #E2E8F0 borders, gray.50 #F7FAFC page background; green.500 #38A169, red.500 #E53E3E, orange.400 #F6AD55.
+Type: Inter or the system font stack; headings bold with sizes 4xl 36px, 2xl 24px, xl 20px, lg 18px; body md 16px, sm 14px, xs 12px; line height 1.5.
+Shape and size: radius md 6px (sm 2px, lg 8px, xl 12px, full for pills and avatars); buttons 40px tall (32px sm, 48px lg) with semibold labels; spacing scale of 4px (2 = 8px, 4 = 16px, 6 = 24px); shadows sm / md / lg (md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06)).
+Components: solid, outline, ghost and link buttons in the color scheme; Card / Box surfaces with md shadow and lg radius; Stat with label, number and help text with arrow; Badge (subtle tinted); Tabs (line or soft-rounded); Avatar; Progress bars; Input with gray.200 border and blue focus ring; simple outline icons drawn with inline SVG.`,
+  },
+  elementplus: {
+    name: "Element Plus",
+    spec: `Element Plus (default theme).
+Color: primary #409EFF (light-3 #79BBFF, dark-2 #337ECC), success #67C23A, warning #E6A23C, danger #F56C6C, info #909399; text primary #303133, regular #606266, secondary #909399, placeholder #A8ABB2; border #DCDFE6, border lighter #EBEEF5; fill #F5F7FA; page background #F2F3F5; white surfaces.
+Type: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif. Base 14px; titles 20px / 18px / 16px; small 13px and 12px.
+Shape and size: radius 4px (small 2px, round 20px for round buttons, circle for icon buttons); component height 32px (large 40px, small 24px); light shadow 0 0 12px rgba(0,0,0,0.12) on popovers and cards that are set to always show shadow.
+Components: admin layout with an el-menu side bar (often dark #304156 or white) and a header with breadcrumb; el-card with a header divided by a border; buttons primary / success / plain / text / link; el-table with #F5F7FA header row and stripe option; el-form with right-aligned labels; el-tag (light tinted); el-pagination; el-steps; el-tabs (card or border-card); simple outline icons drawn with inline SVG.`,
+  },
 };
 
 const SYSTEM_PROMPT = `You are a senior product designer and front-end engineer working in the ONDesign design arena.
@@ -145,7 +185,7 @@ export default async function handler(req, res) {
         // at once (and temperature only applies in non-thinking mode).
         thinking: { type: "disabled" },
         temperature: 0.7,
-        max_tokens: 8000,
+        max_tokens: 16000,
         stream: true,
       }),
     });

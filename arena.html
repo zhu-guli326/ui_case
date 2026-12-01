@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="light">
   <script src="./src/core/analytics/google-analytics.js"></script>
   <script src="./src/core/analytics/clarity.js"></script>
-  <meta name="description" content="ONDesign 设计竞技场：一句话描述界面，同时看到 Material 3、Ant Design 和 shadcn/ui 三个版本，选一个继续优化。">
+  <meta name="description" content="ONDesign 设计竞技场：选择 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统，一句话描述界面，并排对比，选一个继续优化。">
   <title>设计竞技场 · ONDesign</title>
   <link rel="stylesheet" href="./src/core/app-shell/site-shell.css">
   <link rel="stylesheet" href="./src/features/arena/arena.css">
@@ -16,16 +16,21 @@
 <main class="arena-page">
   <header class="arena-hero">
     <p class="arena-kicker">DESIGN ARENA</p>
-    <h1 data-text="title">一句话描述界面，三套设计系统同时出图</h1>
-    <p class="arena-lead" data-text="lead">同一个需求，分别用 Google Material 3、Ant Design 和 shadcn/ui 生成。挑一个最接近的，说说要改什么，三个版本会基于它一起更新。</p>
+    <h1 data-text="title">一句话描述界面，多套设计系统同时出图</h1>
+    <p class="arena-lead" data-text="lead">先选 1 到 3 个设计系统，再描述界面，同一个需求会分别按每个系统的风格生成。挑一个最接近的，说说要改什么，所有版本会基于它一起更新。</p>
   </header>
 
   <form class="arena-composer" data-composer>
+    <fieldset class="arena-systems-field">
+      <legend class="arena-label" data-text="systemsLabel">选择要对比的设计系统</legend>
+      <div class="arena-systems" data-systems></div>
+      <p class="arena-systems-hint" data-systems-hint aria-live="polite"></p>
+    </fieldset>
     <label class="arena-label" for="arenaPrompt" data-text="promptLabel">你想设计什么界面？</label>
     <textarea id="arenaPrompt" rows="3" maxlength="1500" data-prompt placeholder="例如：独立咖啡店的会员积分首页，显示积分、下一杯奖励进度和优惠券。"></textarea>
     <div class="arena-composer-foot">
       <div class="arena-examples" data-examples></div>
-      <button class="arena-primary" type="submit" data-submit><span data-text="generate">生成三版</span></button>
+      <button class="arena-primary" type="submit" data-submit><span>生成 3 版</span></button>
     </div>
     <p class="arena-note"><span data-text="note">你输入的内容会发送给 DeepSeek 的模型生成设计。</span> <a href="./privacy.html#arena" data-text="noteLink">隐私说明</a></p>
   </form>

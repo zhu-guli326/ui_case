@@ -8,23 +8,37 @@ const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
 const MAX_ROUNDS = 9;
 const PAINT_MS = 700;
+const SYSTEMS_KEY = "ondesign-arena-systems";
+const MAX_SYSTEMS = 3;
+// The ids match DESIGN_SYSTEMS in api/design-arena.js.
 const SYSTEMS = [
-  { id: "material3", name: "Material 3", org: "Google" },
-  { id: "antd", name: "Ant Design", org: "Ant Group" },
-  { id: "shadcn", name: "shadcn/ui", org: "shadcn" },
+  { id: "material3", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
+  { id: "antd", name: "Ant Design", org: "Ant Group", swatches: ["#1677FF", "#52C41A", "#FAAD14", "#F5F5F5"], zh: "企业级后台：紧凑、信息密度高、蓝色主色", en: "Enterprise apps: compact, dense, blue primary" },
+  { id: "shadcn", name: "shadcn/ui", org: "shadcn", swatches: ["#09090B", "#71717A", "#E4E4E7", "#FFFFFF"], zh: "黑白极简：细边框卡片、克制的颜色", en: "Monochrome minimal: hairline cards, restrained color" },
+  { id: "apple", name: "Apple HIG", org: "Apple", swatches: ["#007AFF", "#34C759", "#FF9500", "#F2F2F7"], zh: "iOS 原生风格：大标题、分组列表、系统蓝", en: "Native iOS: large titles, grouped lists, system blue" },
+  { id: "fluent", name: "Fluent 2", org: "Microsoft", swatches: ["#0F6CBD", "#EBF3FC", "#242424", "#FAFAFA"], zh: "Segoe 字体、柔和层次、品牌蓝", en: "Segoe type, soft depth, brand blue" },
+  { id: "carbon", name: "Carbon", org: "IBM", swatches: ["#0F62FE", "#161616", "#F4F4F4", "#DA1E28"], zh: "直角、IBM Plex 字体、严谨网格", en: "Square corners, IBM Plex, a strict grid" },
+  { id: "chakra", name: "Chakra UI", org: "Chakra", swatches: ["#3182CE", "#319795", "#805AD5", "#1A202C"], zh: "友好的圆角、清晰的间距与阴影", en: "Friendly radii, clear spacing and shadows" },
+  { id: "elementplus", name: "Element Plus", org: "Element", swatches: ["#409EFF", "#67C23A", "#E6A23C", "#F56C6C"], zh: "中后台常用：表单、表格、蓝色主色", en: "Admin staple: forms, tables, blue primary" },
 ];
-const systemName = (id) => SYSTEMS.find((system) => system.id === id)?.name || id;
+const DEFAULT_SYSTEMS = ["material3", "antd", "shadcn"];
+const systemById = (id) => SYSTEMS.find((system) => system.id === id);
+const systemName = (id) => systemById(id)?.name || id;
+const roundSystems = (round) => (round.systems?.length ? round.systems : DEFAULT_SYSTEMS).map(systemById).filter(Boolean);
 
 const copy = {
   zh: {
     pageTitle: "设计竞技场 · ONDesign",
-    description: "ONDesign 设计竞技场：一句话描述界面，同时看到 Material 3、Ant Design 和 shadcn/ui 三个版本，选一个继续优化。",
-    title: "一句话描述界面，三套设计系统同时出图",
-    lead: "同一个需求，分别用 Google Material 3、Ant Design 和 shadcn/ui 生成。挑一个最接近的，说说要改什么，三个版本会基于它一起更新。",
+    description: "ONDesign 设计竞技场：选择 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统，一句话描述界面，并排对比，选一个继续优化。",
+    title: "一句话描述界面，多套设计系统同时出图",
+    lead: "先选 1 到 3 个设计系统，再描述界面，同一个需求会分别按每个系统的风格生成。挑一个最接近的，说说要改什么，所有版本会基于它一起更新。",
+    systemsLabel: "选择要对比的设计系统",
+    systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
+    systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
     promptLabel: "你想设计什么界面？",
     placeholder: "例如：独立咖啡店的会员积分首页，显示积分、下一杯奖励进度和优惠券。",
     examples: ["咖啡店会员积分首页", "团队项目管理看板", "个人作品集首页", "健身打卡 App 今日页"],
-    generate: "生成三版",
+    generate: (n) => `生成 ${n} 版`,
     generating: "生成中…",
     note: "你输入的内容会发送给 DeepSeek 的模型生成设计。",
     noteLink: "隐私说明",
@@ -42,7 +56,7 @@ const copy = {
     refineLabel: (name) => `你选了 ${name}。还想改什么？`,
     refinePlaceholder: "例如：更温暖一点，把优惠券放到第一屏，按钮再大一些。",
     pickFirst: "先在上面选一个最接近的版本。",
-    regenerate: "基于它重新生成三版",
+    regenerate: "基于它重新生成",
     startOver: "换个新需求",
     close: "关闭",
     maxRounds: "已经到最后一轮了。可以下载喜欢的版本，或者换个新需求。",
@@ -60,13 +74,16 @@ const copy = {
   },
   en: {
     pageTitle: "Design arena · ONDesign",
-    description: "ONDesign design arena: describe a screen once and see it in Material 3, Ant Design and shadcn/ui, then pick one and keep refining.",
-    title: "Describe a screen. See it in three design systems.",
-    lead: "One request, generated in Google Material 3, Ant Design and shadcn/ui. Pick the closest, say what to change, and all three update from your pick.",
+    description: "ONDesign design arena: choose design systems such as Material 3, Ant Design, shadcn/ui, Apple, Fluent and Carbon, describe a screen, compare side by side, then pick one and keep refining.",
+    title: "Describe a screen. See it in several design systems.",
+    lead: "Choose one to three design systems, then describe a screen and get it in each one's style. Pick the closest, say what to change, and every version updates from your pick.",
+    systemsLabel: "Choose the design systems to compare",
+    systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
+    systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
     promptLabel: "What screen do you want to design?",
     placeholder: "For example: the home screen of a coffee shop loyalty app, with points, progress to the next free drink and coupons.",
     examples: ["Coffee shop loyalty home", "Team project dashboard", "Personal portfolio home", "Fitness app today screen"],
-    generate: "Generate three",
+    generate: (n) => `Generate ${n}`,
     generating: "Generating…",
     note: "What you type is sent to DeepSeek's model to generate the designs.",
     noteLink: "Privacy",
@@ -84,7 +101,7 @@ const copy = {
     refineLabel: (name) => `You picked ${name}. What should change?`,
     refinePlaceholder: "For example: warmer, coupons on the first screen, bigger buttons.",
     pickFirst: "First pick the closest version above.",
-    regenerate: "Regenerate three from it",
+    regenerate: "Regenerate from it",
     startOver: "New request",
     close: "Close",
     maxRounds: "That was the last round. Download the version you like, or start a new request.",
@@ -109,6 +126,7 @@ const t = () => copy[language];
 
 // rounds[i] = { prompt, feedback: [], base: html|null, baseSystem, picked: systemId|null,
 //               results: { [systemId]: { status, html, error } } }
+let selectedSystems = readSelectedSystems();
 let rounds = readSession();
 let view = Math.max(0, rounds.length - 1);
 const controllers = new Map();
@@ -122,11 +140,25 @@ function readSession() {
     saved.forEach((round) => Object.values(round.results || {}).forEach((result) => {
       if (result.status === "streaming" || result.status === "waiting") result.status = result.html ? "cut" : "error";
     }));
+    saved.forEach((round, index) => { round.id ??= `restored-${index}`; });
     return saved;
   } catch {
     return [];
   }
 }
+function readSelectedSystems() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SYSTEMS_KEY) || "null");
+    const valid = Array.isArray(saved) ? saved.filter((id) => systemById(id)).slice(0, MAX_SYSTEMS) : [];
+    return valid.length ? valid : [...DEFAULT_SYSTEMS];
+  } catch {
+    return [...DEFAULT_SYSTEMS];
+  }
+}
+function saveSelectedSystems() {
+  try { sessionStorage.setItem(SYSTEMS_KEY, JSON.stringify(selectedSystems)); } catch {}
+}
+
 function saveSession() {
   try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(rounds)); } catch {}
 }
@@ -174,12 +206,14 @@ function renderStage() {
     ? rounds.map((item, index) => `<button type="button" data-view="${index}" aria-pressed="${index === view}">${escapeHtml(text.round(index + 1))}${item.picked ? ` · ${escapeHtml(systemName(item.picked))}` : ""}</button>`).join("")
     : "";
   const grid = $("[data-grid]");
-  if (grid.dataset.round !== String(view)) {
-    grid.innerHTML = SYSTEMS.map(columnMarkup).join("");
-    grid.dataset.round = String(view);
-    SYSTEMS.forEach((system) => paintFrame(system.id, true));
+  const systems = roundSystems(round);
+  if (grid.dataset.round !== String(round.id)) {
+    grid.innerHTML = systems.map(columnMarkup).join("");
+    grid.dataset.round = String(round.id);
+    grid.style.setProperty("--arena-cols", String(systems.length));
+    systems.forEach((system) => paintFrame(system.id, true));
   }
-  SYSTEMS.forEach((system) => renderColumn(system.id));
+  systems.forEach((system) => renderColumn(system.id));
   renderRefine();
 }
 
@@ -239,7 +273,7 @@ function renderRefine() {
   $("[data-feedback]").disabled = !round?.picked || busy || atLimit;
   $("[data-refine-submit]").disabled = !round?.picked || busy || atLimit;
   $("[data-submit]").disabled = busy;
-  $("[data-submit] span").textContent = busy ? text.generating : text.generate;
+  $("[data-submit] span").textContent = busy ? text.generating : text.generate(selectedSystems.length);
 }
 
 function renderStatic(nextLanguage) {
@@ -254,9 +288,43 @@ function renderStatic(nextLanguage) {
   });
   document.querySelectorAll("[data-zh-label][data-en-label]").forEach((node) => node.setAttribute("aria-label", language === "en" ? node.dataset.enLabel : node.dataset.zhLabel));
   $("[data-prompt]").placeholder = text.placeholder;
+  renderPicker();
   $("[data-examples]").innerHTML = text.examples.map((example) => `<button type="button" class="arena-chip" data-example="${escapeHtml(example)}">${escapeHtml(example)}</button>`).join("");
   renderStage();
   renderRefine();
+}
+
+function renderPicker() {
+  const text = t();
+  const full = selectedSystems.length >= MAX_SYSTEMS;
+  $("[data-systems]").innerHTML = SYSTEMS.map((system) => {
+    const on = selectedSystems.includes(system.id);
+    const blocked = !on && full;
+    return `<button type="button" class="arena-system" data-system="${system.id}" aria-pressed="${on}"${blocked ? ` aria-disabled="true" title="${escapeHtml(text.systemsLimit)}"` : ""}>
+      <span class="arena-system-swatches" aria-hidden="true">${system.swatches.map((color) => `<i style="background:${color}"></i>`).join("")}</span>
+      <span class="arena-system-name"><strong>${escapeHtml(system.name)}</strong><small>${escapeHtml(system.org)}</small></span>
+      <span class="arena-system-desc">${escapeHtml(system[language])}</span>
+      <span class="arena-system-check" aria-hidden="true">${on ? "✓" : ""}</span>
+    </button>`;
+  }).join("");
+  $("[data-systems-hint]").textContent = text.systemsHint(selectedSystems.length);
+  renderRefine();
+}
+
+function toggleSystem(id) {
+  if (selectedSystems.includes(id)) {
+    if (selectedSystems.length === 1) return;
+    selectedSystems = selectedSystems.filter((item) => item !== id);
+  } else {
+    if (selectedSystems.length >= MAX_SYSTEMS) {
+      $("[data-systems-hint]").textContent = t().systemsLimit;
+      return;
+    }
+    // Keep the catalog order so columns always appear in the same sequence.
+    selectedSystems = SYSTEMS.map((system) => system.id).filter((item) => item === id || selectedSystems.includes(item));
+  }
+  saveSelectedSystems();
+  renderPicker();
 }
 
 // ---- Generation ------------------------------------------------------------
@@ -314,12 +382,13 @@ async function generate(roundIndex, systemId) {
 }
 
 function startRound(round) {
-  rounds.push({ ...round, picked: null, results: Object.fromEntries(SYSTEMS.map((system) => [system.id, { status: "waiting", html: "" }])) });
+  const systems = round.systems.map(systemById);
+  rounds.push({ ...round, id: `${Date.now()}-${rounds.length}`, picked: null, results: Object.fromEntries(systems.map((system) => [system.id, { status: "waiting", html: "" }])) });
   view = rounds.length - 1;
   saveSession();
   renderStage();
   $("[data-stage]").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  SYSTEMS.forEach((system) => generate(view, system.id));
+  systems.forEach((system) => generate(view, system.id));
 }
 
 // ---- Events ----------------------------------------------------------------
@@ -329,7 +398,7 @@ $("[data-composer]").addEventListener("submit", (event) => {
   if (!prompt || isBusy()) return;
   controllers.forEach((controller) => controller.abort());
   rounds = [];
-  startRound({ prompt, feedback: [], base: null, baseSystem: null });
+  startRound({ prompt, systems: [...selectedSystems], feedback: [], base: null, baseSystem: null });
 });
 
 $("[data-refine]").addEventListener("submit", (event) => {
@@ -338,12 +407,16 @@ $("[data-refine]").addEventListener("submit", (event) => {
   const feedback = $("[data-feedback]").value.trim();
   if (!last?.picked || !feedback || isBusy() || rounds.length >= MAX_ROUNDS) return;
   $("[data-feedback]").value = "";
-  startRound({ prompt: last.prompt, feedback: [...last.feedback, feedback], base: last.results[last.picked].html, baseSystem: last.picked });
+  startRound({ prompt: last.prompt, systems: roundSystems(last).map((system) => system.id), feedback: [...last.feedback, feedback], base: last.results[last.picked].html, baseSystem: last.picked });
 });
 
 document.addEventListener("click", async (event) => {
   const target = event.target.closest("button");
   if (!target) return;
+  if (target.dataset.system) {
+    toggleSystem(target.dataset.system);
+    return;
+  }
   if (target.dataset.example) {
     $("[data-prompt]").value = target.dataset.example;
     $("[data-prompt]").focus();
