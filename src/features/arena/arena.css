@@ -188,7 +188,7 @@
 .arena-tool[hidden] { display: none; }
 
 /* ---- Composer ------------------------------------------------------------- */
-.arena-dock { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--ds-space-2); width: min(820px, 100%); margin: 0 auto; }
+.arena-dock { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--ds-space-2); width: min(820px, 100%); margin: 0 auto; }
 .arena-app[data-state="chat"] .arena-dock {
   position: sticky;
   bottom: 0;
@@ -314,7 +314,7 @@
 .arena-system[aria-pressed="true"] .arena-system-check { border-color: var(--ds-color-bg-dark); background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); }
 .arena-systems-hint { margin: 0; color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); }
 
-.arena-send { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); cursor: pointer; }
+.arena-send { display: grid; margin-left: auto; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); cursor: pointer; }
 .arena-send:disabled { background: var(--ds-color-border); cursor: not-allowed; }
 .arena-send svg { width: 18px; height: 18px; stroke-width: 2.2; }
 .arena-send-stop { display: none; fill: currentColor !important; stroke: none !important; }
@@ -323,7 +323,7 @@
 
 .arena-note { margin: 0; color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); text-align: center; }
 .arena-note a { color: var(--ds-color-text-secondary); white-space: nowrap; }
-.arena-toast { position: fixed; bottom: var(--ds-space-24); left: 50%; z-index: var(--ds-z-toast); margin: 0; padding: var(--ds-space-2) var(--ds-space-4); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); font-size: var(--ds-font-size-sm); transform: translateX(-50%); box-shadow: var(--ds-shadow-md); }
+.arena-toast { position: absolute; bottom: calc(100% + var(--ds-space-2)); left: 50%; max-width: calc(100% - 32px); text-align: center; z-index: var(--ds-z-toast); margin: 0; padding: var(--ds-space-2) var(--ds-space-4); border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); font-size: var(--ds-font-size-sm); transform: translateX(-50%); box-shadow: var(--ds-shadow-md); }
 .arena-toast[hidden] { display: none; }
 
 /* ---- Suggestions ---------------------------------------------------------- */

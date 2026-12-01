@@ -8,20 +8,17 @@
 // single self-contained HTML document, streamed to the browser as plain text
 // while it is generated.
 //
-// Needs DEEPSEEK_API_KEY in the deployment environment (never in the code or the
-// browser). DEEPSEEK_MODEL optionally overrides the model (default deepseek-flash,
-// DeepSeek-V4.1-Flash; deepseek-v4-pro is the other current model);
-// DEEPSEEK_BASE_URL overrides the API host (default https://api.deepseek.com).
+// DeepSeek access, guards and streaming live in api/_lib/deepseek.js.
+import { createRateLimiter, guard, readImage, streamCompletion } from "./_lib/deepseek.js";
+
+export { setFetchForTesting } from "./_lib/deepseek.js";
+
 export const config = { maxDuration: 300 };
 
 const MAX_PROMPT_CHARS = 1500;
 const MAX_FEEDBACK = 8;
 const MAX_BASE_CHARS = 60000;
-// The page downscales screenshots to a JPEG of about 200–600 KB before sending;
-// this cap keeps the request under Vercel's 4.5 MB body limit.
-const MAX_IMAGE_CHARS = 3_500_000;
-const IMAGE_PATTERN = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/;
-const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 30 };
+const rateLimited = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 30 });
 
 // Compact, public-guideline summaries. They describe the visual language the
 // model must follow; they are not the systems' own code or assets.
@@ -105,30 +102,13 @@ Output rules:
 - Keep it focused: one screen, at most about 350 lines.
 - Follow the design system's colors, type, shapes and components exactly; it should be recognizable as that system at a glance.`;
 
-const hits = new Map();
-function rateLimited(key) {
-  const now = Date.now();
-  const recent = (hits.get(key) || []).filter((time) => now - time < RATE_LIMIT.windowMs);
-  recent.push(now);
-  hits.set(key, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > RATE_LIMIT.max;
-}
-const clientKey = (req) => String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
-function sameOrigin(req) {
-  const origin = req.headers.origin;
-  if (!origin) return true;
-  try { return new URL(origin).host === req.headers.host; } catch { return false; }
-}
-
 // Returns { systemId, messages } for DeepSeek, or a string error code.
 export function buildRequest(body) {
   const systemId = body?.system;
   const system = DESIGN_SYSTEMS[systemId];
   if (!system) return "unknown_system";
-  const image = typeof body.image === "string" && body.image ? body.image : "";
-  if (image.length > MAX_IMAGE_CHARS) return "image_too_large";
-  if (image && !IMAGE_PATTERN.test(image)) return "bad_image";
+  const image = readImage(body.image);
+  if (image.startsWith("!")) return image.slice(1);
   const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
   if (!prompt && !image) return "missing_prompt";
   if (prompt.length > MAX_PROMPT_CHARS) return "prompt_too_long";
@@ -169,86 +149,15 @@ export function cleanHtml(text) {
   return html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/```/g, "");
 }
 
-let fetchImpl = (...args) => fetch(...args);
-export function setFetchForTesting(fn) { fetchImpl = fn; }
-
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "method_not_allowed" });
-  }
-  if (!sameOrigin(req)) return res.status(403).json({ error: "forbidden_origin" });
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: "not_configured" });
-  if (rateLimited(clientKey(req))) return res.status(429).json({ error: "rate_limited" });
-
-  const body = typeof req.body === "string" ? safeJson(req.body) : req.body;
+  const body = guard(req, res, rateLimited);
+  if (!body) return undefined;
   const request = buildRequest(body);
   if (typeof request === "string") return res.status(400).json({ error: request });
-
-  let upstream;
-  try {
-    upstream = await fetchImpl(`${(process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "")}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
-        messages: request.messages,
-        // Thinking is on by default; turning it off makes the HTML start streaming
-        // at once (and temperature only applies in non-thinking mode).
-        thinking: { type: "disabled" },
-        temperature: 0.7,
-        max_tokens: 16000,
-        stream: true,
-      }),
-    });
-  } catch (error) {
-    console.error("design-arena: DeepSeek unreachable:", error?.message);
-    return res.status(502).json({ error: "upstream_unreachable" });
-  }
-  if (!upstream.ok || !upstream.body) {
-    const detail = await upstream.text().catch(() => "");
-    console.error(`design-arena: DeepSeek ${upstream.status}:`, detail.slice(0, 300));
-    const code = upstream.status === 401 || upstream.status === 403 ? "invalid_key"
-      : upstream.status === 402 ? "out_of_credit"
-      : upstream.status === 429 ? "busy"
-      : "upstream_error";
-    return res.status(upstream.status === 429 ? 429 : 502).json({ error: code });
-  }
-
-  // Relay the generated text as it arrives. DeepSeek streams OpenAI-style SSE:
-  // "data: {json}" lines whose choices[0].delta.content holds the next text,
-  // ending with "data: [DONE]".
-  res.statusCode = 200;
-  res.setHeader("Content-Type", "text/plain; charset=utf-8");
-  res.setHeader("X-Accel-Buffering", "no");
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let finishReason = null;
-  try {
-    for await (const chunk of upstream.body) {
-      buffer += decoder.decode(chunk, { stream: true });
-      const lines = buffer.split("\n");
-      buffer = lines.pop();
-      for (const line of lines) {
-        const data = line.startsWith("data:") ? line.slice(5).trim() : "";
-        if (!data || data === "[DONE]") continue;
-        const event = safeJson(data);
-        const choice = event?.choices?.[0];
-        if (choice?.delta?.content) res.write(choice.delta.content);
-        if (choice?.finish_reason) finishReason = choice.finish_reason;
-      }
-    }
-  } catch (error) {
-    console.error("design-arena: stream interrupted:", error?.message);
-    finishReason = "interrupted";
-  }
-  // A trailer the page reads to tell a finished design from a cut-off one.
-  res.end(`\n<!--arena:${finishReason === "stop" ? "done" : finishReason || "done"}-->`);
-  return undefined;
-}
-
-function safeJson(value) {
-  try { return JSON.parse(value); } catch { return null; }
+  return streamCompletion(res, {
+    label: "design-arena",
+    tag: "arena",
+    messages: request.messages,
+    options: { temperature: 0.7, max_tokens: 16000 },
+  });
 }

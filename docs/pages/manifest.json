@@ -11,7 +11,8 @@
     "about.html": "docs/pages/about.md",
     "contact.html": "docs/pages/contact.md",
     "privacy.html": "docs/pages/privacy.md",
-    "arena.html": "docs/pages/arena.md"
+    "arena.html": "docs/pages/arena.md",
+    "taste.html": "docs/pages/taste.md"
   },
   "redirects": {
     "index.html": "learn.html"

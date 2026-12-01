@@ -159,6 +159,17 @@ The route-to-requirement mapping is not repeated here; resolve it through `docs/
 - Design-system summaries for all 8 systems live in `DESIGN_SYSTEMS` in the server function; the page's `SYSTEMS` catalog must use the same ids.
 - Chat-style layout (sidebar, thread, docked composer). Screenshots go to the model as image input; the page downscales them before sending.
 
+### Taste coach
+
+- Public URL: `taste.html`.
+- CSS: `src/features/taste/taste.css`; JS: `src/features/taste/taste.js`.
+- Server: `api/design-critique.js` (review JSON + follow-up answers, DeepSeek with image input). Issues may only link existing UI Dictionary term ids, which the function imports from `src/features/vocabulary/data/index.js`.
+
+### Shared AI helpers
+
+- `api/_lib/deepseek.js` owns DeepSeek access for every `/api/*` function: guards, rate limit, image validation and streaming. Do not copy these into a function.
+- `src/core/media/screenshot.js` owns screenshot downscaling and paste/drop helpers for the AI pages.
+
 ### Info pages
 
 - `about.html`, `contact.html`, `privacy.html` share `src/features/info/info.css`.

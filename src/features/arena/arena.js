@@ -6,6 +6,8 @@
 // tab's sessionStorage and are listed in the sidebar. Designs render in
 // sandboxed iframes without scripts.
 
+import { screenshotToDataUrl, imageFromPaste, imageFromDrop } from "../../core/media/screenshot.js";
+
 const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
 const SYSTEMS_KEY = "ondesign-arena-systems";
@@ -13,9 +15,6 @@ const MAX_SYSTEMS = 3;
 const MAX_FEEDBACK = 8; // matches MAX_FEEDBACK in api/design-arena.js
 const MAX_CONVERSATIONS = 8;
 const PAINT_MS = 700;
-const IMAGE_MAX_BYTES = 15 * 1024 * 1024;
-const IMAGE_MAX_SIDE = 1600;
-const IMAGE_MAX_CHARS = 3_400_000; // under the server's 3.5M cap
 const MARK = "./assets/branding/ondesign-mark.png";
 
 // The ids match DESIGN_SYSTEMS in api/design-arena.js.
@@ -470,37 +469,12 @@ function autoresize() {
 }
 
 // ---- Screenshots -----------------------------------------------------------
-// Screenshots are redrawn on a canvas as a JPEG no wider or taller than 1600px,
-// which keeps text readable for the model and the request small.
 async function loadImage(file) {
-  if (!file?.type?.startsWith("image/")) return toast(t().imageUnreadable);
-  if (file.size > IMAGE_MAX_BYTES) return toast(t().imageTooBig);
-  let bitmap;
   try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    return toast(t().imageUnreadable);
+    pendingImage = await screenshotToDataUrl(file);
+  } catch (error) {
+    return toast(error.message === "too_large" ? t().imageTooBig : t().imageUnreadable);
   }
-  let side = IMAGE_MAX_SIDE;
-  let quality = 0.85;
-  let dataUrl = "";
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const context = canvas.getContext("2d");
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    dataUrl = canvas.toDataURL("image/jpeg", quality);
-    if (dataUrl.length <= IMAGE_MAX_CHARS) break;
-    side = Math.round(side * 0.75);
-    quality = 0.75;
-  }
-  bitmap.close?.();
-  if (dataUrl.length > IMAGE_MAX_CHARS) return toast(t().imageTooBig);
-  pendingImage = dataUrl;
   renderComposer();
   $("[data-prompt]").focus();
   return undefined;
@@ -629,7 +603,7 @@ prompt.addEventListener("keydown", (event) => {
   }
 });
 prompt.addEventListener("paste", (event) => {
-  const file = [...(event.clipboardData?.items || [])].find((item) => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
+  const file = imageFromPaste(event);
   if (file) {
     event.preventDefault();
     loadImage(file);
@@ -652,7 +626,7 @@ composer.addEventListener("dragleave", (event) => {
 composer.addEventListener("drop", (event) => {
   event.preventDefault();
   composer.classList.remove("is-dragging");
-  const file = [...(event.dataTransfer?.files || [])].find((item) => item.type.startsWith("image/"));
+  const file = imageFromDrop(event);
   if (file) loadImage(file);
 });
 

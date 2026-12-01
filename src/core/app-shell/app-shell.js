@@ -26,6 +26,7 @@
     "nav.library": { zh: "知识库", en: "Library" },
     "nav.explore": { zh: "探索", en: "Explore" },
     "nav.arena": { zh: "设计竞技场", en: "Design arena" },
+    "nav.taste": { zh: "品味教练", en: "Taste coach" },
     "nav.caseLibrary": { zh: "案例库", en: "Case Library" },
     "nav.caseLibraryHint": { zh: "浏览可点击 UI 案例", en: "Browse clickable UI cases" },
     "nav.uiVocabulary": { zh: "UI 词库", en: "UI Vocabulary" },
@@ -105,6 +106,7 @@
     return [
       { href: "./learn.html", key: "nav.explore" },
       { href: "./arena.html", key: "nav.arena" },
+      { href: "./taste.html", key: "nav.taste" },
     ];
   }
 

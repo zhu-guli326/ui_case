@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script src="./src/core/analytics/google-analytics.js"></script>
+  <script src="./src/core/analytics/clarity.js"></script>
+  <meta name="description" content="ONDesign 品味教练：上传一张界面截图，AI 设计评审从层级、间距、排版、配色、对齐和一致性六个维度打分，指出最值得改的地方，并给出练眼力的小练习。">
+  <title>品味教练 · ONDesign</title>
+  <link rel="stylesheet" href="./src/core/app-shell/site-shell.css">
+  <link rel="stylesheet" href="./src/features/taste/taste.css">
+  <script src="./src/core/app-shell/app-shell.js"></script>
+  <script type="module" src="./src/features/taste/taste.js"></script>
+</head>
+<body class="taste-body"><image2-site-header data-site-header></image2-site-header>
+<main class="taste-app" data-app data-state="empty">
+  <section class="taste-welcome">
+    <p class="taste-kicker">TASTE COACH</p>
+    <h1 data-text="title">把截图交给 AI 设计评审，练出好品味</h1>
+    <p class="taste-lead" data-text="lead">上传一张界面截图，教练会像资深设计师一样逐项点评：哪里好、哪里不对、为什么、怎么改。看得多了，你自己也能一眼看出来。</p>
+    <ul class="taste-dimension-list" data-dimension-list aria-hidden="true"></ul>
+  </section>
+
+  <div class="taste-thread-head">
+    <strong data-text="coach">品味教练</strong>
+    <button class="taste-new" type="button" data-new>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-text="newReview">新评审</span>
+    </button>
+  </div>
+  <div class="taste-thread" data-thread aria-live="polite"></div>
+
+  <div class="taste-dock">
+    <form class="taste-composer" data-composer>
+      <div class="taste-attachment" data-attachment hidden>
+        <img alt="" data-attachment-image>
+        <button type="button" data-remove-image data-zh-label="移除截图" data-en-label="Remove screenshot" aria-label="移除截图">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <button class="taste-drop" type="button" data-attach-large>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+        <strong data-text="dropTitle">上传、粘贴或拖入一张界面截图</strong>
+        <span data-text="dropNote">PNG、JPG 或 WebP，App、网页、后台都可以</span>
+      </button>
+      <label class="taste-visually-hidden" for="tastePrompt" data-text="promptLabel">补充说明或提问</label>
+      <textarea id="tastePrompt" rows="1" maxlength="1500" data-prompt></textarea>
+      <div class="taste-composer-bar">
+        <button class="taste-icon-button" type="button" data-attach data-zh-label="上传截图" data-en-label="Upload a screenshot" aria-label="上传截图">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>
+        </button>
+        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-file hidden>
+        <span class="taste-composer-hint" data-composer-hint></span>
+        <button class="taste-send" type="submit" data-submit>
+          <svg class="taste-send-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          <svg class="taste-send-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+          <span class="taste-visually-hidden" data-submit-label></span>
+        </button>
+      </div>
+      <p class="taste-drop-hint" data-text="dropHint">松开即可上传截图</p>
+    </form>
+    <p class="taste-note"><span data-text="note">截图和你输入的文字会发送给 DeepSeek 的模型生成点评。</span> <a href="./privacy.html#taste" data-text="noteLink">隐私说明</a></p>
+    <p class="taste-toast" data-toast role="status" hidden></p>
+  </div>
+
+  <section class="taste-samples" aria-labelledby="tasteSamplesTitle">
+    <p class="taste-samples-title" id="tasteSamplesTitle" data-text="samplesTitle">没有截图？先用案例库里的界面试试</p>
+    <div class="taste-sample-row" data-samples></div>
+  </section>
+</main>
+
+<dialog class="taste-dialog" data-dialog>
+  <button class="taste-icon-button" type="button" data-close data-zh-label="关闭" data-en-label="Close" aria-label="关闭">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <img alt="" data-dialog-image>
+</dialog>
+</body></html>
