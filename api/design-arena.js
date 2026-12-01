@@ -1,10 +1,12 @@
 // ONDesign design arena (Vercel serverless function, POST /api/design-arena).
 //
 // One request generates ONE design in ONE design system; the arena page sends
-// three requests in parallel (Material 3, Ant Design, shadcn/ui) so each column
-// streams in on its own. The model is DeepSeek's OpenAI-compatible chat API; the
-// reply is a single self-contained HTML document, streamed to the browser as
-// plain text while it is generated.
+// one request per design system the visitor chose (up to three, in parallel)
+// so each card streams in on its own. The visitor may attach a screenshot,
+// which goes to the model as an image input. The model is DeepSeek's
+// OpenAI-compatible chat API (deepseek-flash reads images); the reply is a
+// single self-contained HTML document, streamed to the browser as plain text
+// while it is generated.
 //
 // Needs DEEPSEEK_API_KEY in the deployment environment (never in the code or the
 // browser). DEEPSEEK_MODEL optionally overrides the model (default deepseek-flash,
@@ -15,6 +17,10 @@ export const config = { maxDuration: 300 };
 const MAX_PROMPT_CHARS = 1500;
 const MAX_FEEDBACK = 8;
 const MAX_BASE_CHARS = 60000;
+// The page downscales screenshots to a JPEG of about 200–600 KB before sending;
+// this cap keeps the request under Vercel's 4.5 MB body limit.
+const MAX_IMAGE_CHARS = 3_500_000;
+const IMAGE_PATTERN = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/;
 const RATE_LIMIT = { windowMs: 10 * 60 * 1000, max: 30 };
 
 // Compact, public-guideline summaries. They describe the visual language the
@@ -120,8 +126,11 @@ export function buildRequest(body) {
   const systemId = body?.system;
   const system = DESIGN_SYSTEMS[systemId];
   if (!system) return "unknown_system";
+  const image = typeof body.image === "string" && body.image ? body.image : "";
+  if (image.length > MAX_IMAGE_CHARS) return "image_too_large";
+  if (image && !IMAGE_PATTERN.test(image)) return "bad_image";
   const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
-  if (!prompt) return "missing_prompt";
+  if (!prompt && !image) return "missing_prompt";
   if (prompt.length > MAX_PROMPT_CHARS) return "prompt_too_long";
   const feedback = Array.isArray(body.feedback) ? body.feedback.filter((item) => typeof item === "string" && item.trim()) : [];
   if (feedback.length > MAX_FEEDBACK) return "too_many_rounds";
@@ -130,17 +139,22 @@ export function buildRequest(body) {
   if (base.length > MAX_BASE_CHARS) return "base_too_long";
   const language = body.language === "en" ? "English" : "Simplified Chinese";
 
-  let task = `Design system: ${system.name}\n\n${system.spec}\n\nContent language: ${language}.\n\nThe screen to design:\n${prompt}`;
+  let task = `Design system: ${system.name}\n\n${system.spec}\n\nContent language: ${language}.\n\nThe screen to design:\n${prompt || "The screen shown in the attached screenshot."}`;
   if (feedback.length) task += `\n\nChanges the user asked for, oldest first (apply all of them, the latest wins on conflicts):\n${feedback.map((item, index) => `${index + 1}. ${item}`).join("\n")}`;
   if (base) {
     const baseSystem = DESIGN_SYSTEMS[body.baseSystem]?.name || "another design system";
     task += `\n\nThe user picked this design (made in ${baseSystem}) as the best so far. Keep its structure, sections and content, apply the changes above, and restyle it completely in ${system.name}:\n${base}`;
   }
+  if (image) {
+    task += base
+      ? "\n\nThe user attached a screenshot with their latest change request. Use it as a visual reference for that change only, drawn in the design system above."
+      : `\n\nThe user attached a screenshot. Use it as the reference for what the screen contains and how it is organised: sections, hierarchy, content and controls. Do not copy its visual style; redraw everything in ${system.name}.`;
+  }
   return {
     systemId,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: task },
+      { role: "user", content: image ? [{ type: "text", text: task }, { type: "image_url", image_url: { url: image } }] : task },
     ],
   };
 }

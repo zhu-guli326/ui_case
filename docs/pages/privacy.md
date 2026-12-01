@@ -28,7 +28,7 @@ A visitor should be able to understand what privacy-relevant services or data pr
 2. At a glance: no account, settings stay in the browser, analytics, advertising, design arena
 3. Browser storage table listing every localStorage / sessionStorage key the site writes and why
 4. Analytics: Google Analytics, Microsoft Clarity (heatmaps and session replays) and the site's own event endpoint with its random session ID
-5. Design arena: the request, change requests and the picked design's code go through the site's server to DeepSeek's model; the server does not store them; the session stays in the tab's sessionStorage; DeepSeek's own policy governs its handling; designs are not official Google, Ant Group or shadcn work
+5. Design arena: the request, change requests, uploaded screenshots (downscaled in the browser) and the picked design's code go through the site's server to DeepSeek's model; the server does not store them; conversations and the system choice stay in the tab's sessionStorage (`ondesign-arena-session`, `ondesign-arena-systems`); DeepSeek's own policy governs its handling; designs are not official work by Google, Ant Group, shadcn, Apple, Microsoft, IBM or the other systems' authors
 6. Google AdSense and cookies
 7. Third-party resources the browser loads (GitHub API, shields.io, jsDelivr, Unsplash) and outbound links
 8. Contact

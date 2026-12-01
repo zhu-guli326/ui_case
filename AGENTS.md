@@ -156,7 +156,8 @@ The route-to-requirement mapping is not repeated here; resolve it through `docs/
 - Public URL: `arena.html`.
 - CSS: `src/features/arena/arena.css`; JS: `src/features/arena/arena.js`.
 - Server: `api/design-arena.js` (Vercel function, DeepSeek; needs `DEEPSEEK_API_KEY`, never committed). `scripts/serve_site.mjs` runs `/api/*` locally.
-- Design-system summaries for Material 3, Ant Design and shadcn/ui live in `DESIGN_SYSTEMS` in the server function.
+- Design-system summaries for all 8 systems live in `DESIGN_SYSTEMS` in the server function; the page's `SYSTEMS` catalog must use the same ids.
+- Chat-style layout (sidebar, thread, docked composer). Screenshots go to the model as image input; the page downscales them before sending.
 
 ### Info pages
 

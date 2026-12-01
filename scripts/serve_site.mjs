@@ -52,7 +52,7 @@ async function runApiFunction(pathname, request, response) {
   let raw = "";
   for await (const chunk of request) {
     raw += chunk;
-    if (raw.length > 200_000) return sendJson(413, { error: "too_large" });
+    if (raw.length > 4_500_000) return sendJson(413, { error: "too_large" });
   }
   try { request.body = raw ? JSON.parse(raw) : undefined; } catch { return sendJson(400, { error: "invalid_json" }); }
   response.status = (code) => { response.statusCode = code; return response; };

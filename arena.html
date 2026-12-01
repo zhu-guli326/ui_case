@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="light">
   <script src="./src/core/analytics/google-analytics.js"></script>
   <script src="./src/core/analytics/clarity.js"></script>
-  <meta name="description" content="ONDesign 设计竞技场：选择 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统，一句话描述界面，并排对比，选一个继续优化。">
+  <meta name="description" content="ONDesign 设计竞技场：用一句话或一张截图描述界面，选 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统并排生成，挑一个继续对话修改。">
   <title>设计竞技场 · ONDesign</title>
   <link rel="stylesheet" href="./src/core/app-shell/site-shell.css">
   <link rel="stylesheet" href="./src/features/arena/arena.css">
@@ -13,66 +13,99 @@
   <script type="module" src="./src/features/arena/arena.js"></script>
 </head>
 <body class="arena-body"><image2-site-header data-site-header></image2-site-header>
-<main class="arena-page">
-  <header class="arena-hero">
-    <p class="arena-kicker">DESIGN ARENA</p>
-    <h1 data-text="title">一句话描述界面，多套设计系统同时出图</h1>
-    <p class="arena-lead" data-text="lead">先选 1 到 3 个设计系统，再描述界面，同一个需求会分别按每个系统的风格生成。挑一个最接近的，说说要改什么，所有版本会基于它一起更新。</p>
-  </header>
+<div class="arena-app" data-app data-state="empty">
+  <aside class="arena-sidebar" id="arenaSidebar" data-sidebar data-zh-label="设计记录" data-en-label="Design history" aria-label="设计记录">
+    <button class="arena-new" type="button" data-new>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-text="newChat">新设计</span>
+    </button>
+    <p class="arena-sidebar-label" data-text="history">最近</p>
+    <nav class="arena-history" data-history></nav>
+    <p class="arena-sidebar-empty" data-history-empty data-text="historyEmpty">你的设计会显示在这里，关闭标签页后清除。</p>
+  </aside>
+  <button class="arena-scrim" type="button" data-scrim tabindex="-1" aria-hidden="true"></button>
 
-  <form class="arena-composer" data-composer>
-    <fieldset class="arena-systems-field">
-      <legend class="arena-label" data-text="systemsLabel">选择要对比的设计系统</legend>
-      <div class="arena-systems" data-systems></div>
-      <p class="arena-systems-hint" data-systems-hint aria-live="polite"></p>
-    </fieldset>
-    <label class="arena-label" for="arenaPrompt" data-text="promptLabel">你想设计什么界面？</label>
-    <textarea id="arenaPrompt" rows="3" maxlength="1500" data-prompt placeholder="例如：独立咖啡店的会员积分首页，显示积分、下一杯奖励进度和优惠券。"></textarea>
-    <div class="arena-composer-foot">
-      <div class="arena-examples" data-examples></div>
-      <button class="arena-primary" type="submit" data-submit><span>生成 3 版</span></button>
+  <main class="arena-main">
+    <div class="arena-topbar">
+      <button class="arena-icon-button" type="button" data-sidebar-toggle aria-controls="arenaSidebar" aria-expanded="false" data-zh-label="打开设计记录" data-en-label="Open design history" aria-label="打开设计记录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <strong class="arena-topbar-title" data-topbar-title></strong>
+      <button class="arena-icon-button" type="button" data-new data-zh-label="新设计" data-en-label="New design" aria-label="新设计">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
     </div>
-    <p class="arena-note"><span data-text="note">你输入的内容会发送给 DeepSeek 的模型生成设计。</span> <a href="./privacy.html#arena" data-text="noteLink">隐私说明</a></p>
-  </form>
 
-  <section class="arena-stage" data-stage hidden aria-labelledby="arenaRoundTitle">
-    <div class="arena-stage-head">
-      <div>
-        <h2 id="arenaRoundTitle" data-round-title></h2>
-        <p class="arena-round-brief" data-round-brief></p>
-      </div>
-      <nav class="arena-rounds" data-rounds data-zh-label="轮次" data-en-label="Rounds" aria-label="轮次"></nav>
-    </div>
-    <div class="arena-grid" data-grid></div>
+    <section class="arena-welcome" data-welcome>
+      <p class="arena-kicker">DESIGN ARENA</p>
+      <h1 data-text="title">今天想设计什么界面？</h1>
+      <p class="arena-lead" data-text="lead">用一句话或一张截图描述界面，选 1 到 3 个设计系统并排生成。挑一个最接近的，接着说要改什么。</p>
+    </section>
 
-    <form class="arena-refine" data-refine hidden>
-      <label class="arena-label" for="arenaFeedback" data-refine-label></label>
-      <textarea id="arenaFeedback" rows="2" maxlength="1500" data-feedback></textarea>
-      <div class="arena-composer-foot">
-        <button class="arena-secondary" type="button" data-new><span data-text="startOver">换个新需求</span></button>
-        <button class="arena-primary" type="submit" data-refine-submit><span data-text="regenerate">基于它重新生成三版</span></button>
-      </div>
-    </form>
-  </section>
+    <div class="arena-thread" data-thread aria-live="polite"></div>
 
-  <dialog class="arena-dialog" data-dialog>
-    <div class="arena-dialog-head">
-      <strong data-dialog-title></strong>
-      <div class="arena-dialog-sizes" role="group" data-zh-label="预览宽度" data-en-label="Preview width" aria-label="预览宽度">
-        <button type="button" data-size="390" aria-pressed="false">390</button>
-        <button type="button" data-size="768" aria-pressed="false">768</button>
-        <button type="button" data-size="1280" aria-pressed="true">1280</button>
-      </div>
-      <button class="arena-secondary" type="button" data-close><span data-text="close">关闭</span></button>
+    <div class="arena-dock">
+      <form class="arena-composer" data-composer>
+        <div class="arena-context" data-context hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          <span data-context-text></span>
+          <button type="button" data-unpick data-zh-label="取消选择" data-en-label="Clear pick" aria-label="取消选择">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="arena-attachment" data-attachment hidden>
+          <img alt="" data-attachment-image>
+          <button type="button" data-remove-image data-zh-label="移除截图" data-en-label="Remove screenshot" aria-label="移除截图">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <label class="arena-visually-hidden" for="arenaPrompt" data-text="promptLabel">描述你想设计的界面</label>
+        <textarea id="arenaPrompt" rows="1" maxlength="1500" data-prompt></textarea>
+        <div class="arena-composer-bar">
+          <button class="arena-icon-button" type="button" data-attach data-zh-label="上传截图" data-en-label="Upload a screenshot" aria-label="上传截图">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.1 8.1a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>
+          </button>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-file hidden>
+          <div class="arena-systems-menu" data-systems-menu>
+            <button class="arena-systems-toggle" type="button" data-systems-toggle aria-expanded="false" aria-controls="arenaSystems">
+              <span class="arena-systems-dots" data-systems-dots aria-hidden="true"></span>
+              <span class="arena-systems-summary" data-systems-summary></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="arena-systems-pop" id="arenaSystems" data-systems-pop hidden>
+              <p class="arena-systems-title" data-text="systemsLabel">选择要对比的设计系统</p>
+              <div class="arena-systems" data-systems role="group"></div>
+              <p class="arena-systems-hint" data-systems-hint aria-live="polite"></p>
+            </div>
+          </div>
+          <button class="arena-send" type="submit" data-submit>
+            <svg class="arena-send-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            <svg class="arena-send-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            <span class="arena-visually-hidden" data-submit-label></span>
+          </button>
+        </div>
+        <p class="arena-drop-hint" data-text="dropHint">松开即可上传截图</p>
+      </form>
+      <p class="arena-note"><span data-text="note">你输入的文字和截图会发送给 DeepSeek 的模型生成设计。</span> <a href="./privacy.html#arena" data-text="noteLink">隐私说明</a></p>
+      <p class="arena-toast" data-toast role="status" hidden></p>
     </div>
-    <div class="arena-dialog-body"><iframe data-dialog-frame sandbox="" title="预览"></iframe></div>
-  </dialog>
-</main>
-  <footer class="site-footer" data-site-footer>
-    <div class="site-footer-inner">
-      <p><strong>ONDesign</strong><span>AI × UI design learning studio</span></p>
-      <nav aria-label="页脚导航"><a href="./learn.html" data-i18n="footer.learn">学习路径</a><a href="./vocabulary.html" data-i18n="footer.vocabulary">UI 词典</a><a href="./library.html" data-i18n="footer.library">案例库</a><a href="https://github.com/zhu-guli326/image2_UI_skill" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
-      <small>© 2026 ONDesign. Content and examples are for learning purposes.</small>
+
+    <div class="arena-suggestions" data-examples></div>
+  </main>
+</div>
+
+<dialog class="arena-dialog" data-dialog>
+  <div class="arena-dialog-head">
+    <strong data-dialog-title></strong>
+    <div class="arena-dialog-sizes" role="group" data-zh-label="预览宽度" data-en-label="Preview width" aria-label="预览宽度">
+      <button type="button" data-size="390" aria-pressed="false">390</button>
+      <button type="button" data-size="768" aria-pressed="false">768</button>
+      <button type="button" data-size="1280" aria-pressed="true">1280</button>
     </div>
-  </footer>
+    <button class="arena-icon-button" type="button" data-close data-zh-label="关闭" data-en-label="Close" aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="arena-dialog-body"><iframe data-dialog-frame sandbox="" title="预览"></iframe></div>
+</dialog>
 </body></html>

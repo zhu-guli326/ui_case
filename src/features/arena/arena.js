@@ -1,15 +1,23 @@
 // Design arena page (arena.html).
-// Owns the arena UI: one prompt → three designs streamed in parallel from
-// /api/design-arena (Material 3, Ant Design, shadcn/ui). The visitor picks one,
-// describes changes, and the next round regenerates all three from the pick.
-// Designs render in sandboxed iframes without scripts.
+// A chat-style arena: the visitor describes a screen (text, a screenshot, or
+// both), and each design system they chose (1–3) answers with one design,
+// streamed in parallel from /api/design-arena. Picking a card turns the next
+// message into a change request for that design. Conversations live in the
+// tab's sessionStorage and are listed in the sidebar. Designs render in
+// sandboxed iframes without scripts.
 
 const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
-const MAX_ROUNDS = 9;
-const PAINT_MS = 700;
 const SYSTEMS_KEY = "ondesign-arena-systems";
 const MAX_SYSTEMS = 3;
+const MAX_FEEDBACK = 8; // matches MAX_FEEDBACK in api/design-arena.js
+const MAX_CONVERSATIONS = 8;
+const PAINT_MS = 700;
+const IMAGE_MAX_BYTES = 15 * 1024 * 1024;
+const IMAGE_MAX_SIDE = 1600;
+const IMAGE_MAX_CHARS = 3_400_000; // under the server's 3.5M cap
+const MARK = "./assets/branding/ondesign-mark.png";
+
 // The ids match DESIGN_SYSTEMS in api/design-arena.js.
 const SYSTEMS = [
   { id: "material3", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
@@ -26,40 +34,63 @@ const systemById = (id) => SYSTEMS.find((system) => system.id === id);
 const systemName = (id) => systemById(id)?.name || id;
 const roundSystems = (round) => (round.systems?.length ? round.systems : DEFAULT_SYSTEMS).map(systemById).filter(Boolean);
 
+const ICONS = {
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  copyCode: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  retry: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
 const copy = {
   zh: {
     pageTitle: "设计竞技场 · ONDesign",
-    description: "ONDesign 设计竞技场：选择 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统，一句话描述界面，并排对比，选一个继续优化。",
-    title: "一句话描述界面，多套设计系统同时出图",
-    lead: "先选 1 到 3 个设计系统，再描述界面，同一个需求会分别按每个系统的风格生成。挑一个最接近的，说说要改什么，所有版本会基于它一起更新。",
+    description: "ONDesign 设计竞技场：用一句话或一张截图描述界面，选 Material 3、Ant Design、shadcn/ui、Apple、Fluent、Carbon 等设计系统并排生成，挑一个继续对话修改。",
+    title: "今天想设计什么界面？",
+    lead: "用一句话或一张截图描述界面，选 1 到 3 个设计系统并排生成。挑一个最接近的，接着说要改什么。",
+    arena: "设计竞技场",
+    newChat: "新设计",
+    history: "最近",
+    historyEmpty: "你的设计会显示在这里，关闭标签页后清除。",
+    promptLabel: "描述你想设计的界面",
+    placeholder: "描述一个界面，或粘贴、拖入一张截图…",
+    placeholderRefine: (name) => `告诉我这版 ${name} 要怎么改…`,
+    dropHint: "松开即可上传截图",
     systemsLabel: "选择要对比的设计系统",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
     systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
-    promptLabel: "你想设计什么界面？",
-    placeholder: "例如：独立咖啡店的会员积分首页，显示积分、下一杯奖励进度和优惠券。",
-    examples: ["咖啡店会员积分首页", "团队项目管理看板", "个人作品集首页", "健身打卡 App 今日页"],
-    generate: (n) => `生成 ${n} 版`,
-    generating: "生成中…",
-    note: "你输入的内容会发送给 DeepSeek 的模型生成设计。",
+    send: "发送",
+    stop: "停止生成",
+    note: "你输入的文字和截图会发送给 DeepSeek 的模型生成设计。",
     noteLink: "隐私说明",
+    examples: [
+      { title: "咖啡店会员首页", text: "独立咖啡店的会员积分 App 首页：显示我的积分、离下一杯免费还差几点、两张优惠券和扫码付款按钮。" },
+      { title: "团队项目看板", text: "小团队的项目管理看板：按“待办 / 进行中 / 已完成”分列的任务卡片，顶部有筛选和新建任务按钮。" },
+      { title: "个人作品集首页", text: "产品设计师的个人作品集首页：简短自我介绍、三个精选项目卡片和联系方式。" },
+      { title: "健身打卡今日页", text: "健身打卡 App 的今日页：今日运动目标进度环、本周打卡日历和推荐训练课程。" },
+    ],
+    imageOnly: "按这张截图设计这个界面。",
+    untitled: "截图设计",
+    working: (names) => `正在按 ${names} 生成…`,
+    answered: (names) => `按 ${names} 各生成了一版。选一个最接近的，再告诉我怎么改。`,
+    context: (name, n) => `修改第 ${n} 轮的 ${name}`,
     round: (n) => `第 ${n} 轮`,
-    roundBrief: (round) => round.feedback.length ? `基于你选的 ${systemName(round.baseSystem)} · ${round.feedback.at(-1)}` : round.prompt,
+    roundOf: (n, text) => `第 ${n} 轮 · ${text}`,
     status: { waiting: "等待开始", streaming: "正在生成", done: "完成", cut: "生成被截断", error: "生成失败" },
     chars: (n) => `已生成 ${n.toLocaleString()} 字符`,
-    pick: "选这个",
+    pick: "选这版继续改",
     picked: "已选中",
     expand: "放大预览",
     copyCode: "复制代码",
-    copied: "已复制",
+    copied: "已复制代码",
     download: "下载 HTML",
     retry: "重试",
-    refineLabel: (name) => `你选了 ${name}。还想改什么？`,
-    refinePlaceholder: "例如：更温暖一点，把优惠券放到第一屏，按钮再大一些。",
-    pickFirst: "先在上面选一个最接近的版本。",
-    regenerate: "基于它重新生成",
-    startOver: "换个新需求",
     close: "关闭",
-    maxRounds: "已经到最后一轮了。可以下载喜欢的版本，或者换个新需求。",
+    maxRounds: "这一版已经改了很多次了。可以下载喜欢的版本，或者开始新设计。",
+    imageTooBig: "图片太大了，请换一张 15 MB 以内的截图。",
+    imageUnreadable: "这张图片打不开，请换 PNG、JPG 或 WebP 格式。",
+    openHistory: "打开设计记录",
+    closeHistory: "关闭设计记录",
     errors: {
       not_configured: "设计竞技场还没有在这个网站上启用（服务器缺少 DeepSeek API key）。",
       invalid_key: "DeepSeek 拒绝了服务器上的 API key。请检查 key 是否正确、是否已被删除。",
@@ -67,44 +98,61 @@ const copy = {
       busy: "现在使用的人有点多，请稍后重试。",
       out_of_credit: "模型账户余额不足，暂时无法生成。",
       prompt_too_long: "描述太长了，请控制在 1500 字以内。",
-      too_many_rounds: "这一轮已经太多次修改了，请换个新需求。",
+      too_many_rounds: "这一版已经改了很多次了，请开始新设计。",
+      image_too_large: "截图太大了，请换一张小一点的。",
+      bad_image: "这张截图无法识别，请换 PNG、JPG 或 WebP 格式。",
       network: "连不上服务器，请检查网络后重试。",
       default: "这一版没有生成成功，请重试。",
     },
   },
   en: {
     pageTitle: "Design arena · ONDesign",
-    description: "ONDesign design arena: choose design systems such as Material 3, Ant Design, shadcn/ui, Apple, Fluent and Carbon, describe a screen, compare side by side, then pick one and keep refining.",
-    title: "Describe a screen. See it in several design systems.",
-    lead: "Choose one to three design systems, then describe a screen and get it in each one's style. Pick the closest, say what to change, and every version updates from your pick.",
+    description: "ONDesign design arena: describe a screen in a sentence or a screenshot, generate it side by side in design systems such as Material 3, Ant Design, shadcn/ui, Apple, Fluent and Carbon, then pick one and keep refining in a chat.",
+    title: "What do you want to design today?",
+    lead: "Describe a screen in a sentence or a screenshot and get it in one to three design systems side by side. Pick the closest one, then say what to change.",
+    arena: "Design arena",
+    newChat: "New design",
+    history: "Recent",
+    historyEmpty: "Your designs appear here and are cleared when you close the tab.",
+    promptLabel: "Describe the screen you want to design",
+    placeholder: "Describe a screen, or paste or drop a screenshot…",
+    placeholderRefine: (name) => `Tell me what to change in this ${name} version…`,
+    dropHint: "Drop to upload the screenshot",
     systemsLabel: "Choose the design systems to compare",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
     systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
-    promptLabel: "What screen do you want to design?",
-    placeholder: "For example: the home screen of a coffee shop loyalty app, with points, progress to the next free drink and coupons.",
-    examples: ["Coffee shop loyalty home", "Team project dashboard", "Personal portfolio home", "Fitness app today screen"],
-    generate: (n) => `Generate ${n}`,
-    generating: "Generating…",
-    note: "What you type is sent to DeepSeek's model to generate the designs.",
+    send: "Send",
+    stop: "Stop generating",
+    note: "Your text and screenshots are sent to DeepSeek's model to generate the designs.",
     noteLink: "Privacy",
+    examples: [
+      { title: "Coffee loyalty home", text: "Home screen of an independent coffee shop's loyalty app: my points, how many points until the next free drink, two coupons and a scan-to-pay button." },
+      { title: "Team project board", text: "A small team's project board: task cards in To do / In progress / Done columns, with filters and a New task button at the top." },
+      { title: "Portfolio home", text: "A product designer's portfolio home page: a short intro, three featured project cards and contact details." },
+      { title: "Fitness today screen", text: "Today screen of a fitness tracking app: a progress ring for today's goal, this week's check-in calendar and recommended workouts." },
+    ],
+    imageOnly: "Design the screen in this screenshot.",
+    untitled: "Screenshot design",
+    working: (names) => `Generating in ${names}…`,
+    answered: (names) => `Here is one version each in ${names}. Pick the closest one, then tell me what to change.`,
+    context: (name, n) => `Changing the ${name} version from round ${n}`,
     round: (n) => `Round ${n}`,
-    roundBrief: (round) => round.feedback.length ? `From your ${systemName(round.baseSystem)} pick · ${round.feedback.at(-1)}` : round.prompt,
+    roundOf: (n, text) => `Round ${n} · ${text}`,
     status: { waiting: "Waiting", streaming: "Generating", done: "Done", cut: "Cut off", error: "Failed" },
     chars: (n) => `${n.toLocaleString()} characters so far`,
-    pick: "Pick this",
+    pick: "Refine this one",
     picked: "Picked",
     expand: "Enlarge",
     copyCode: "Copy code",
-    copied: "Copied",
+    copied: "Code copied",
     download: "Download HTML",
     retry: "Try again",
-    refineLabel: (name) => `You picked ${name}. What should change?`,
-    refinePlaceholder: "For example: warmer, coupons on the first screen, bigger buttons.",
-    pickFirst: "First pick the closest version above.",
-    regenerate: "Regenerate from it",
-    startOver: "New request",
     close: "Close",
-    maxRounds: "That was the last round. Download the version you like, or start a new request.",
+    maxRounds: "This version has had a lot of changes. Download the one you like, or start a new design.",
+    imageTooBig: "That image is too large. Use a screenshot under 15 MB.",
+    imageUnreadable: "That image can't be opened. Use a PNG, JPG or WebP.",
+    openHistory: "Open design history",
+    closeHistory: "Close design history",
     errors: {
       not_configured: "The design arena is not switched on for this site yet (the server has no DeepSeek API key).",
       invalid_key: "DeepSeek rejected the server's API key. Check that the key is correct and hasn't been deleted.",
@@ -112,7 +160,9 @@ const copy = {
       busy: "A lot of people are generating right now. Try again shortly.",
       out_of_credit: "The model account is out of credit, so generation is paused.",
       prompt_too_long: "That description is too long. Keep it under 1,500 characters.",
-      too_many_rounds: "This request has had a lot of changes. Start a new request.",
+      too_many_rounds: "This version has had a lot of changes. Start a new design.",
+      image_too_large: "That screenshot is too large. Try a smaller one.",
+      bad_image: "That screenshot can't be read. Use a PNG, JPG or WebP.",
       network: "Can't reach the server. Check your connection and try again.",
       default: "This version didn't generate. Try again.",
     },
@@ -121,29 +171,52 @@ const copy = {
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 let language = "zh";
 const t = () => copy[language];
 
-// rounds[i] = { prompt, feedback: [], base: html|null, baseSystem, picked: systemId|null,
-//               results: { [systemId]: { status, html, error } } }
+// store = { conversations: [{ id, title, pick: { roundId, systemId } | null, rounds: [round] }], activeId }
+// round = { id, text, image, prompt, feedback: [], base, baseSystem, systems: [], results: { [systemId]: { status, html, error } } }
+let store = readStore();
 let selectedSystems = readSelectedSystems();
-let rounds = readSession();
-let view = Math.max(0, rounds.length - 1);
-const controllers = new Map();
+let pendingImage = null;
+const controllers = new Map(); // `${roundId}:${systemId}` → AbortController
 const paintTimers = new Map();
+const uid = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+const active = () => store.conversations.find((conversation) => conversation.id === store.activeId) || null;
+const isBusy = () => controllers.size > 0;
 
-function readSession() {
+// ---- Storage ---------------------------------------------------------------
+function readStore() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]");
-    if (!Array.isArray(saved)) return [];
-    // A reload interrupts any stream; mark unfinished columns so they can be retried.
-    saved.forEach((round) => Object.values(round.results || {}).forEach((result) => {
+    let saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+    // Earlier versions stored a bare array of rounds; keep them as one conversation.
+    if (Array.isArray(saved)) {
+      saved = saved.length ? { activeId: "restored", conversations: [{ id: "restored", title: saved[0].prompt || "", pick: null, rounds: saved.map((round, index) => ({ ...round, id: round.id || `restored-${index}`, text: round.feedback?.length ? round.feedback.at(-1) : round.prompt })) }] } : null;
+    }
+    if (!saved || !Array.isArray(saved.conversations)) return { conversations: [], activeId: null };
+    // A reload interrupts any stream; mark unfinished cards so they can be retried.
+    saved.conversations.forEach((conversation) => conversation.rounds.forEach((round) => Object.values(round.results || {}).forEach((result) => {
       if (result.status === "streaming" || result.status === "waiting") result.status = result.html ? "cut" : "error";
-    }));
-    saved.forEach((round, index) => { round.id ??= `restored-${index}`; });
+    })));
     return saved;
   } catch {
-    return [];
+    return { conversations: [], activeId: null };
+  }
+}
+function saveStore() {
+  // sessionStorage holds about 5 MB; drop the oldest conversations, then
+  // stored screenshots, until the session fits.
+  const trimmed = { ...store, conversations: [...store.conversations] };
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+      return;
+    } catch {
+      const oldest = trimmed.conversations.findLastIndex((conversation) => conversation.id !== store.activeId);
+      if (oldest >= 0) trimmed.conversations.splice(oldest, 1);
+      else trimmed.conversations = trimmed.conversations.map((conversation) => ({ ...conversation, rounds: conversation.rounds.map((round) => ({ ...round, image: null })) }));
+    }
   }
 }
 function readSelectedSystems() {
@@ -159,10 +232,6 @@ function saveSelectedSystems() {
   try { sessionStorage.setItem(SYSTEMS_KEY, JSON.stringify(selectedSystems)); } catch {}
 }
 
-function saveSession() {
-  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(rounds)); } catch {}
-}
-
 // Same cleanup as the server: keep the document, drop fences and scripts.
 function cleanHtml(text) {
   const marker = text.lastIndexOf("<!--arena:");
@@ -175,123 +244,145 @@ function cleanHtml(text) {
 }
 
 // ---- Rendering -------------------------------------------------------------
-function columnMarkup(system) {
-  return `<article class="arena-column" data-column="${system.id}">
-    <header class="arena-column-head">
-      <div><strong>${escapeHtml(system.name)}</strong><small>${escapeHtml(system.org)}</small></div>
+function cardMarkup(round, system) {
+  const key = `${round.id}:${system.id}`;
+  const text = t();
+  const tool = (name, attr) => `<button type="button" class="arena-tool" ${attr}="${key}" aria-label="${escapeHtml(text[name])}" title="${escapeHtml(text[name])}">${icon(name)}</button>`;
+  return `<article class="arena-card" data-card="${key}">
+    <header class="arena-card-head">
+      <span class="arena-card-dots" aria-hidden="true">${system.swatches.slice(0, 3).map((color) => `<i style="background:${color}"></i>`).join("")}</span>
+      <strong>${escapeHtml(system.name)}</strong>
       <span class="arena-status" data-status></span>
     </header>
     <div class="arena-frame"><iframe sandbox="" loading="lazy" title="${escapeHtml(system.name)}" data-frame></iframe><p class="arena-frame-message" data-message hidden></p></div>
-    <footer class="arena-column-foot">
-      <button class="arena-pick" type="button" data-pick="${system.id}"><span data-pick-label></span></button>
-      <div class="arena-tools">
-        <button type="button" data-expand="${system.id}"><span data-tool="expand"></span></button>
-        <button type="button" data-copy="${system.id}"><span data-tool="copyCode"></span></button>
-        <button type="button" data-download="${system.id}"><span data-tool="download"></span></button>
-        <button type="button" data-retry="${system.id}" hidden><span data-tool="retry"></span></button>
-      </div>
+    <footer class="arena-card-foot">
+      <button class="arena-pick" type="button" data-pick="${key}"><span data-pick-label></span></button>
+      <div class="arena-tools">${tool("expand", "data-expand")}${tool("copyCode", "data-copy")}${tool("download", "data-download")}${tool("retry", "data-retry")}</div>
     </footer>
   </article>`;
 }
 
-function renderStage() {
-  const stage = $("[data-stage]");
-  stage.hidden = rounds.length === 0;
-  if (!rounds.length) return;
-  const text = t();
-  const round = rounds[view];
-  $("[data-round-title]").textContent = text.round(view + 1);
-  $("[data-round-brief]").textContent = text.roundBrief(round);
-  $("[data-rounds]").innerHTML = rounds.length > 1
-    ? rounds.map((item, index) => `<button type="button" data-view="${index}" aria-pressed="${index === view}">${escapeHtml(text.round(index + 1))}${item.picked ? ` · ${escapeHtml(systemName(item.picked))}` : ""}</button>`).join("")
-    : "";
-  const grid = $("[data-grid]");
+function turnMarkup(round) {
   const systems = roundSystems(round);
-  if (grid.dataset.round !== String(round.id)) {
-    grid.innerHTML = systems.map(columnMarkup).join("");
-    grid.dataset.round = String(round.id);
-    grid.style.setProperty("--arena-cols", String(systems.length));
-    systems.forEach((system) => paintFrame(system.id, true));
-  }
-  systems.forEach((system) => renderColumn(system.id));
-  renderRefine();
+  return `<section class="arena-turn" id="turn-${round.id}" data-turn="${round.id}">
+    <div class="arena-user">
+      <div class="arena-bubble">${round.image ? `<img src="${escapeHtml(round.image)}" alt="">` : ""}${round.text ? `<p>${escapeHtml(round.text)}</p>` : ""}</div>
+    </div>
+    <div class="arena-reply">
+      <img class="arena-avatar" src="${MARK}" width="322" height="348" alt="">
+      <div class="arena-reply-body">
+        <p class="arena-reply-lead" data-lead></p>
+        <div class="arena-cards" style="--arena-cols: ${systems.length}">${systems.map((system) => cardMarkup(round, system)).join("")}</div>
+      </div>
+    </div>
+  </section>`;
 }
 
-function renderColumn(systemId) {
-  const column = $(`[data-column="${systemId}"]`);
-  if (!column) return;
+function renderThread() {
+  const conversation = active();
+  const rounds = conversation?.rounds || [];
+  $("[data-app]").dataset.state = rounds.length ? "chat" : "empty";
+  const thread = $("[data-thread]");
+  const key = `${conversation?.id || ""}|${rounds.map((round) => round.id).join(",")}|${language}`;
+  if (thread.dataset.key !== key) {
+    thread.innerHTML = rounds.map(turnMarkup).join("");
+    thread.dataset.key = key;
+    rounds.forEach((round) => roundSystems(round).forEach((system) => paintFrame(round, system.id, true)));
+  }
+  rounds.forEach((round) => {
+    roundSystems(round).forEach((system) => renderCard(round, system.id));
+    renderLead(round);
+  });
+}
+
+function renderLead(round) {
+  const node = $(`[data-turn="${round.id}"] [data-lead]`);
+  if (!node) return;
+  const names = roundSystems(round).map((system) => system.name).join(language === "en" ? ", " : "、");
+  const working = Object.values(round.results).some((result) => result.status === "streaming" || result.status === "waiting");
+  node.textContent = working ? t().working(names) : t().answered(names);
+}
+
+function renderCard(round, systemId) {
+  const card = $(`[data-card="${round.id}:${systemId}"]`);
+  if (!card) return;
   const text = t();
-  const round = rounds[view];
   const result = round.results[systemId] || { status: "waiting", html: "" };
-  const status = $("[data-status]", column);
+  const status = $("[data-status]", card);
   status.textContent = result.status === "streaming" && result.html ? text.chars(result.html.length) : text.status[result.status];
   status.dataset.state = result.status;
-  const message = $("[data-message]", column);
+  const message = $("[data-message]", card);
   message.hidden = result.status !== "error";
   message.textContent = result.status === "error" ? (text.errors[result.error] || text.errors.default) : "";
+  const pick = active()?.pick;
+  const picked = pick?.roundId === round.id && pick?.systemId === systemId;
   const ready = Boolean(result.html) && result.status !== "streaming";
-  const isLatest = view === rounds.length - 1;
-  column.classList.toggle("is-picked", round.picked === systemId);
-  const pick = $("[data-pick]", column);
-  pick.disabled = !ready || !isLatest;
-  pick.setAttribute("aria-pressed", String(round.picked === systemId));
-  $("[data-pick-label]", column).textContent = round.picked === systemId ? text.picked : text.pick;
-  column.querySelectorAll("[data-tool]").forEach((node) => { node.textContent = text[node.dataset.tool]; });
-  ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, column).disabled = !result.html; });
-  $("[data-retry]", column).hidden = !(isLatest && (result.status === "error" || result.status === "cut") && !["not_configured", "invalid_key"].includes(result.error));
+  card.classList.toggle("is-picked", picked);
+  const pickButton = $("[data-pick]", card);
+  pickButton.disabled = !ready;
+  pickButton.setAttribute("aria-pressed", String(picked));
+  $("[data-pick-label]", card).textContent = picked ? text.picked : text.pick;
+  ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, card).disabled = !result.html; });
+  $("[data-retry]", card).hidden = !((result.status === "error" || result.status === "cut") && !["not_configured", "invalid_key"].includes(result.error));
 }
 
-function paintFrame(systemId, force = false) {
-  const column = $(`[data-column="${systemId}"]`);
-  const result = rounds[view]?.results[systemId];
-  if (!column || !result) return;
-  const frame = $("[data-frame]", column);
+function paintFrame(round, systemId, force = false) {
+  const card = $(`[data-card="${round.id}:${systemId}"]`);
+  const result = round.results[systemId];
+  if (!card || !result) return;
+  const frame = $("[data-frame]", card);
   const html = cleanHtml(result.html || "");
   if (force || frame.dataset.length !== String(html.length)) {
     frame.srcdoc = html || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
     frame.dataset.length = String(html.length);
   }
 }
-
-function schedulePaint(systemId) {
-  if (paintTimers.has(systemId)) return;
-  paintTimers.set(systemId, window.setTimeout(() => {
-    paintTimers.delete(systemId);
-    paintFrame(systemId);
+function schedulePaint(round, systemId) {
+  const key = `${round.id}:${systemId}`;
+  if (paintTimers.has(key)) return;
+  paintTimers.set(key, window.setTimeout(() => {
+    paintTimers.delete(key);
+    paintFrame(round, systemId);
   }, PAINT_MS));
 }
 
-function renderRefine() {
+function renderHistory() {
   const text = t();
-  const round = rounds.at(-1);
-  const refine = $("[data-refine]");
-  const busy = isBusy();
-  refine.hidden = !round || view !== rounds.length - 1;
-  $("[data-refine-label]").textContent = round?.picked ? text.refineLabel(systemName(round.picked)) : text.pickFirst;
-  const atLimit = rounds.length >= MAX_ROUNDS;
-  $("[data-feedback]").placeholder = atLimit ? text.maxRounds : text.refinePlaceholder;
-  $("[data-feedback]").disabled = !round?.picked || busy || atLimit;
-  $("[data-refine-submit]").disabled = !round?.picked || busy || atLimit;
-  $("[data-submit]").disabled = busy;
-  $("[data-submit] span").textContent = busy ? text.generating : text.generate(selectedSystems.length);
+  const history = $("[data-history]");
+  $("[data-history-empty]").hidden = store.conversations.length > 0;
+  history.innerHTML = store.conversations.map((conversation) => {
+    const current = conversation.id === store.activeId;
+    const rounds = current && conversation.rounds.length > 1
+      ? `<ol class="arena-history-rounds">${conversation.rounds.map((round, index) => `<li><a href="#turn-${round.id}" data-jump="${round.id}">${escapeHtml(text.roundOf(index + 1, round.text || text.untitled))}</a></li>`).join("")}</ol>`
+      : "";
+    return `<div class="arena-history-item"><button type="button" data-conversation="${conversation.id}"${current ? ' aria-current="true"' : ""}>${escapeHtml(conversation.title || text.untitled)}</button>${rounds}</div>`;
+  }).join("");
+  $("[data-topbar-title]").textContent = active()?.title || text.arena;
 }
 
-function renderStatic(nextLanguage) {
-  language = nextLanguage === "en" ? "en" : "zh";
+function pickedRound() {
+  const conversation = active();
+  const pick = conversation?.pick;
+  const round = pick && conversation.rounds.find((item) => item.id === pick.roundId);
+  return round?.results[pick.systemId]?.html ? { conversation, round, systemId: pick.systemId, index: conversation.rounds.indexOf(round) } : null;
+}
+
+function renderComposer() {
   const text = t();
-  document.documentElement.lang = language === "en" ? "en" : "zh-CN";
-  document.title = text.pageTitle;
-  $('meta[name="description"]')?.setAttribute("content", text.description);
-  document.querySelectorAll("[data-text]").forEach((node) => {
-    const value = text[node.dataset.text];
-    if (typeof value === "string") node.textContent = value;
-  });
-  document.querySelectorAll("[data-zh-label][data-en-label]").forEach((node) => node.setAttribute("aria-label", language === "en" ? node.dataset.enLabel : node.dataset.zhLabel));
-  $("[data-prompt]").placeholder = text.placeholder;
-  renderPicker();
-  $("[data-examples]").innerHTML = text.examples.map((example) => `<button type="button" class="arena-chip" data-example="${escapeHtml(example)}">${escapeHtml(example)}</button>`).join("");
-  renderStage();
-  renderRefine();
+  const picked = pickedRound();
+  const atLimit = Boolean(picked && picked.round.feedback.length >= MAX_FEEDBACK);
+  const prompt = $("[data-prompt]");
+  prompt.placeholder = atLimit ? text.maxRounds : picked ? text.placeholderRefine(systemName(picked.systemId)) : text.placeholder;
+  $("[data-context]").hidden = !picked;
+  if (picked) $("[data-context-text]").textContent = text.context(systemName(picked.systemId), picked.index + 1);
+  $("[data-attachment]").hidden = !pendingImage;
+  if (pendingImage) $("[data-attachment-image]").src = pendingImage;
+  const busy = isBusy();
+  const submit = $("[data-submit]");
+  submit.dataset.mode = busy ? "stop" : "send";
+  submit.disabled = !busy && (atLimit || (!prompt.value.trim() && !pendingImage));
+  $("[data-submit-label]").textContent = busy ? text.stop : text.send;
+  submit.title = busy ? text.stop : text.send;
 }
 
 function renderPicker() {
@@ -308,7 +399,32 @@ function renderPicker() {
     </button>`;
   }).join("");
   $("[data-systems-hint]").textContent = text.systemsHint(selectedSystems.length);
-  renderRefine();
+  const chosen = selectedSystems.map(systemById);
+  $("[data-systems-dots]").innerHTML = chosen.map((system) => `<i style="background:${system.swatches[0]}"></i>`).join("");
+  $("[data-systems-summary]").textContent = chosen.map((system) => system.name).join(" · ");
+  $("[data-systems-toggle]").setAttribute("aria-label", `${text.systemsLabel}: ${chosen.map((system) => system.name).join(", ")}`);
+}
+
+function renderAll() {
+  renderHistory();
+  renderThread();
+  renderComposer();
+}
+
+function renderStatic(nextLanguage) {
+  language = nextLanguage === "en" ? "en" : "zh";
+  const text = t();
+  document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+  document.title = text.pageTitle;
+  $('meta[name="description"]')?.setAttribute("content", text.description);
+  document.querySelectorAll("[data-text]").forEach((node) => {
+    const value = text[node.dataset.text];
+    if (typeof value === "string") node.textContent = value;
+  });
+  document.querySelectorAll("[data-zh-label][data-en-label]").forEach((node) => node.setAttribute("aria-label", language === "en" ? node.dataset.enLabel : node.dataset.zhLabel));
+  $("[data-examples]").innerHTML = text.examples.map((example, index) => `<button type="button" class="arena-suggestion" data-example="${index}"><strong>${escapeHtml(example.title)}</strong><span>${escapeHtml(example.text)}</span></button>`).join("");
+  renderPicker();
+  renderAll();
 }
 
 function toggleSystem(id) {
@@ -320,24 +436,87 @@ function toggleSystem(id) {
       $("[data-systems-hint]").textContent = t().systemsLimit;
       return;
     }
-    // Keep the catalog order so columns always appear in the same sequence.
+    // Keep the catalog order so cards always appear in the same sequence.
     selectedSystems = SYSTEMS.map((system) => system.id).filter((item) => item === id || selectedSystems.includes(item));
   }
   saveSelectedSystems();
   renderPicker();
 }
 
-// ---- Generation ------------------------------------------------------------
-const isBusy = () => controllers.size > 0;
+function setSystemsOpen(open) {
+  $("[data-systems-pop]").hidden = !open;
+  $("[data-systems-toggle]").setAttribute("aria-expanded", String(open));
+}
+function setSidebarOpen(open) {
+  $("[data-app]").classList.toggle("is-sidebar-open", open);
+  const toggle = $("[data-sidebar-toggle]");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? t().closeHistory : t().openHistory);
+}
 
-async function generate(roundIndex, systemId) {
-  const round = rounds[roundIndex];
+let toastTimer = 0;
+function toast(message) {
+  const node = $("[data-toast]");
+  node.textContent = message;
+  node.hidden = false;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => { node.hidden = true; }, 4000);
+}
+
+function autoresize() {
+  const prompt = $("[data-prompt]");
+  prompt.style.height = "auto";
+  prompt.style.height = `${Math.min(prompt.scrollHeight, 220)}px`;
+}
+
+// ---- Screenshots -----------------------------------------------------------
+// Screenshots are redrawn on a canvas as a JPEG no wider or taller than 1600px,
+// which keeps text readable for the model and the request small.
+async function loadImage(file) {
+  if (!file?.type?.startsWith("image/")) return toast(t().imageUnreadable);
+  if (file.size > IMAGE_MAX_BYTES) return toast(t().imageTooBig);
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return toast(t().imageUnreadable);
+  }
+  let side = IMAGE_MAX_SIDE;
+  let quality = 0.85;
+  let dataUrl = "";
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    dataUrl = canvas.toDataURL("image/jpeg", quality);
+    if (dataUrl.length <= IMAGE_MAX_CHARS) break;
+    side = Math.round(side * 0.75);
+    quality = 0.75;
+  }
+  bitmap.close?.();
+  if (dataUrl.length > IMAGE_MAX_CHARS) return toast(t().imageTooBig);
+  pendingImage = dataUrl;
+  renderComposer();
+  $("[data-prompt]").focus();
+  return undefined;
+}
+
+// ---- Generation ------------------------------------------------------------
+async function generate(conversation, round, systemId) {
+  const key = `${round.id}:${systemId}`;
   const result = { status: "streaming", html: "", error: null };
   round.results[systemId] = result;
-  controllers.get(systemId)?.abort();
+  controllers.get(key)?.abort();
   const controller = new AbortController();
-  controllers.set(systemId, controller);
-  if (roundIndex === view) { renderColumn(systemId); renderRefine(); }
+  controllers.set(key, controller);
+  const visible = () => conversation.id === store.activeId;
+  if (visible()) { renderCard(round, systemId); renderLead(round); }
+  renderComposer();
   try {
     const response = await fetch(ENDPOINT, {
       method: "POST",
@@ -349,13 +528,14 @@ async function generate(roundIndex, systemId) {
         feedback: round.feedback,
         base: round.base || undefined,
         baseSystem: round.baseSystem || undefined,
+        image: round.image || undefined,
         language,
       }),
     });
     if (!response.ok || !response.body) {
       const data = await response.json().catch(() => ({}));
       result.status = "error";
-      result.error = data.error || (response.status === 404 ? "not_configured" : "default");
+      result.error = data.error || (response.status === 404 ? "not_configured" : response.status === 413 ? "image_too_large" : "default");
     } else {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -363,7 +543,7 @@ async function generate(roundIndex, systemId) {
         const { value, done } = await reader.read();
         if (done) break;
         result.html += decoder.decode(value, { stream: true });
-        if (roundIndex === view) { renderColumn(systemId); schedulePaint(systemId); }
+        if (visible()) { renderCard(round, systemId); schedulePaint(round, systemId); }
       }
       const trailer = result.html.match(/<!--arena:([a-z]+)-->\s*$/);
       result.html = cleanHtml(result.html);
@@ -374,126 +554,204 @@ async function generate(roundIndex, systemId) {
     result.error = error.name === "AbortError" ? "default" : "network";
     result.html = cleanHtml(result.html);
   }
-  controllers.delete(systemId);
-  saveSession();
-  if (roundIndex === view) { paintFrame(systemId, true); renderColumn(systemId); }
-  renderRefine();
-  window.image2Analytics?.track?.("arena_design", { system: systemId, status: result.status });
+  controllers.delete(key);
+  saveStore();
+  if (visible()) { paintFrame(round, systemId, true); renderCard(round, systemId); renderLead(round); }
+  renderComposer();
+  window.image2Analytics?.track?.("arena_design", { system: systemId, status: result.status, image: Boolean(round.image) });
 }
 
-function startRound(round) {
-  const systems = round.systems.map(systemById);
-  rounds.push({ ...round, id: `${Date.now()}-${rounds.length}`, picked: null, results: Object.fromEntries(systems.map((system) => [system.id, { status: "waiting", html: "" }])) });
-  view = rounds.length - 1;
-  saveSession();
-  renderStage();
-  $("[data-stage]").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  systems.forEach((system) => generate(view, system.id));
+function send() {
+  const text = t();
+  const prompt = $("[data-prompt]");
+  const message = prompt.value.trim();
+  if ((!message && !pendingImage) || isBusy()) return;
+  let conversation = active();
+  if (!conversation) {
+    conversation = { id: uid(), title: (message || text.untitled).slice(0, 48), pick: null, rounds: [] };
+    store.conversations.unshift(conversation);
+    store.conversations = store.conversations.slice(0, MAX_CONVERSATIONS);
+    store.activeId = conversation.id;
+  }
+  const picked = pickedRound();
+  if (picked && picked.round.feedback.length >= MAX_FEEDBACK) return;
+  const request = picked
+    ? { prompt: picked.round.prompt, feedback: [...picked.round.feedback, message || text.imageOnly], base: picked.round.results[picked.systemId].html, baseSystem: picked.systemId }
+    : { prompt: message || text.imageOnly, feedback: [], base: null, baseSystem: null };
+  const round = {
+    id: uid(),
+    text: message,
+    image: pendingImage,
+    ...request,
+    systems: [...selectedSystems],
+    results: Object.fromEntries(selectedSystems.map((id) => [id, { status: "waiting", html: "" }])),
+  };
+  conversation.rounds.push(round);
+  conversation.pick = null;
+  prompt.value = "";
+  pendingImage = null;
+  autoresize();
+  setSystemsOpen(false);
+  saveStore();
+  renderAll();
+  $(`[data-turn="${round.id}"]`)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
+  round.systems.forEach((systemId) => generate(conversation, round, systemId));
+}
+
+function startNew() {
+  store.activeId = null;
+  pendingImage = null;
+  $("[data-prompt]").value = "";
+  autoresize();
+  setSidebarOpen(false);
+  renderAll();
+  window.scrollTo({ top: 0 });
+  $("[data-prompt]").focus();
 }
 
 // ---- Events ----------------------------------------------------------------
 $("[data-composer]").addEventListener("submit", (event) => {
   event.preventDefault();
-  const prompt = $("[data-prompt]").value.trim();
-  if (!prompt || isBusy()) return;
-  controllers.forEach((controller) => controller.abort());
-  rounds = [];
-  startRound({ prompt, systems: [...selectedSystems], feedback: [], base: null, baseSystem: null });
+  if (isBusy()) {
+    controllers.forEach((controller) => controller.abort());
+    return;
+  }
+  send();
 });
 
-$("[data-refine]").addEventListener("submit", (event) => {
+const prompt = $("[data-prompt]");
+prompt.addEventListener("input", () => { autoresize(); renderComposer(); });
+prompt.addEventListener("keydown", (event) => {
+  // Enter sends, Shift+Enter adds a line; never send while an IME is composing.
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    $("[data-composer]").requestSubmit();
+  }
+});
+prompt.addEventListener("paste", (event) => {
+  const file = [...(event.clipboardData?.items || [])].find((item) => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
+  if (file) {
+    event.preventDefault();
+    loadImage(file);
+  }
+});
+$("[data-file]").addEventListener("change", (event) => {
+  const [file] = event.target.files;
+  if (file) loadImage(file);
+  event.target.value = "";
+});
+const composer = $("[data-composer]");
+composer.addEventListener("dragover", (event) => {
+  if (![...(event.dataTransfer?.types || [])].includes("Files")) return;
   event.preventDefault();
-  const last = rounds.at(-1);
-  const feedback = $("[data-feedback]").value.trim();
-  if (!last?.picked || !feedback || isBusy() || rounds.length >= MAX_ROUNDS) return;
-  $("[data-feedback]").value = "";
-  startRound({ prompt: last.prompt, systems: roundSystems(last).map((system) => system.id), feedback: [...last.feedback, feedback], base: last.results[last.picked].html, baseSystem: last.picked });
+  composer.classList.add("is-dragging");
+});
+composer.addEventListener("dragleave", (event) => {
+  if (!composer.contains(event.relatedTarget)) composer.classList.remove("is-dragging");
+});
+composer.addEventListener("drop", (event) => {
+  event.preventDefault();
+  composer.classList.remove("is-dragging");
+  const file = [...(event.dataTransfer?.files || [])].find((item) => item.type.startsWith("image/"));
+  if (file) loadImage(file);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (!$("[data-systems-pop]").hidden) { setSystemsOpen(false); $("[data-systems-toggle]").focus(); }
+  if ($("[data-app]").classList.contains("is-sidebar-open")) setSidebarOpen(false);
 });
 
 document.addEventListener("click", async (event) => {
-  const target = event.target.closest("button");
+  if (!event.target.closest("[data-systems-menu]")) setSystemsOpen(false);
+  const target = event.target.closest("button, a[data-jump]");
   if (!target) return;
-  if (target.dataset.system) {
-    toggleSystem(target.dataset.system);
-    return;
+  const data = target.dataset;
+  if (data.system) return toggleSystem(data.system);
+  if (target.matches("[data-systems-toggle]")) return setSystemsOpen($("[data-systems-pop]").hidden);
+  if (target.matches("[data-sidebar-toggle]")) return setSidebarOpen(!$("[data-app]").classList.contains("is-sidebar-open"));
+  if (target.matches("[data-scrim]")) return setSidebarOpen(false);
+  if (target.matches("[data-new]")) return startNew();
+  if (target.matches("[data-attach]")) return $("[data-file]").click();
+  if (target.matches("[data-remove-image]")) { pendingImage = null; renderComposer(); return prompt.focus(); }
+  if (data.example !== undefined) {
+    prompt.value = t().examples[Number(data.example)].text;
+    autoresize();
+    renderComposer();
+    return prompt.focus();
   }
-  if (target.dataset.example) {
-    $("[data-prompt]").value = target.dataset.example;
-    $("[data-prompt]").focus();
-    return;
+  if (data.conversation) {
+    store.activeId = data.conversation;
+    pendingImage = null;
+    setSidebarOpen(false);
+    renderAll();
+    return window.scrollTo({ top: document.documentElement.scrollHeight });
   }
-  if (target.dataset.view !== undefined) {
-    view = Number(target.dataset.view);
-    renderStage();
-    return;
+  if (data.jump) {
+    event.preventDefault();
+    setSidebarOpen(false);
+    return $(`[data-turn="${data.jump}"]`)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
   }
-  const round = rounds[view];
-  if (target.dataset.pick) {
-    round.picked = target.dataset.pick;
-    saveSession();
-    renderStage();
-    $("[data-feedback]").focus();
-    return;
+  if (target.matches("[data-unpick]")) {
+    if (active()) active().pick = null;
+    saveStore();
+    renderAll();
+    return prompt.focus();
   }
-  if (target.dataset.retry) return generate(view, target.dataset.retry);
-  const html = round?.results[target.dataset.copy || target.dataset.download || target.dataset.expand]?.html;
-  if (target.dataset.copy && html) {
+  if (data.size) return setDialogSize(Number(data.size));
+  if (target.matches("[data-close]")) return $("[data-dialog]").close();
+
+  const key = data.pick || data.retry || data.copy || data.download || data.expand;
+  if (!key) return undefined;
+  const [roundId, systemId] = key.split(":");
+  const conversation = active();
+  const round = conversation?.rounds.find((item) => item.id === roundId);
+  if (!round) return undefined;
+  const html = round.results[systemId]?.html;
+  if (data.pick) {
+    const same = conversation.pick?.roundId === roundId && conversation.pick?.systemId === systemId;
+    conversation.pick = same ? null : { roundId, systemId };
+    saveStore();
+    renderAll();
+    return prompt.focus();
+  }
+  if (data.retry) return isBusy() ? undefined : generate(conversation, round, systemId);
+  if (data.copy && html) {
     try { await navigator.clipboard.writeText(html); } catch {
-      const field = document.createElement("textarea");
-      field.value = html;
-      field.style.position = "fixed";
-      field.style.opacity = "0";
+      const field = Object.assign(document.createElement("textarea"), { value: html });
+      field.style.cssText = "position:fixed;opacity:0";
       document.body.append(field);
       field.select();
       document.execCommand("copy");
       field.remove();
     }
-    const label = target.querySelector("span");
-    label.textContent = t().copied;
-    window.setTimeout(() => { label.textContent = t().copyCode; }, 1600);
-    return;
+    return toast(t().copied);
   }
-  if (target.dataset.download && html) {
+  if (data.download && html) {
     const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-    const link = Object.assign(document.createElement("a"), { href: url, download: `ondesign-${target.dataset.download}-round-${view + 1}.html` });
+    const index = conversation.rounds.indexOf(round) + 1;
+    const link = Object.assign(document.createElement("a"), { href: url, download: `ondesign-${systemId}-round-${index}.html` });
     document.body.append(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    return;
+    return undefined;
   }
-  if (target.dataset.expand && html) return openDialog(target.dataset.expand, html);
-  if (target.dataset.size) return setDialogSize(Number(target.dataset.size));
-  if (target.matches("[data-close]")) $("[data-dialog]").close();
-  if (target.matches("[data-new]")) {
-    controllers.forEach((controller) => controller.abort());
-    rounds = [];
-    saveSession();
-    renderStage();
-    $("[data-prompt]").focus();
-  }
+  if (data.expand && html) return openDialog(`${systemName(systemId)} · ${t().round(conversation.rounds.indexOf(round) + 1)}`, systemName(systemId), html);
   return undefined;
 });
 
-function openDialog(systemId, html) {
-  const dialog = $("[data-dialog]");
-  $("[data-dialog-title]").textContent = `${systemName(systemId)} · ${t().round(view + 1)}`;
+function openDialog(title, frameTitle, html) {
+  $("[data-dialog-title]").textContent = title;
   $("[data-dialog-frame]").srcdoc = html;
-  $("[data-dialog-frame]").title = systemName(systemId);
+  $("[data-dialog-frame]").title = frameTitle;
   setDialogSize(window.innerWidth < 800 ? 390 : 1280);
-  dialog.showModal();
+  $("[data-dialog]").showModal();
 }
 function setDialogSize(width) {
   $("[data-dialog-frame]").style.width = `${width}px`;
   document.querySelectorAll("[data-size]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.size) === width)));
 }
-
-$("[data-prompt]").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) $("[data-composer]").requestSubmit();
-});
-$("[data-feedback]").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) $("[data-refine]").requestSubmit();
-});
 
 if (window.image2I18n?.registerPage) window.image2I18n.registerPage(renderStatic);
 else renderStatic(new URLSearchParams(location.search).get("lang"));
