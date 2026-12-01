@@ -48,6 +48,7 @@ const copy = {
     maxRounds: "已经到最后一轮了。可以下载喜欢的版本，或者换个新需求。",
     errors: {
       not_configured: "设计竞技场还没有在这个网站上启用（服务器缺少 DeepSeek API key）。",
+      invalid_key: "DeepSeek 拒绝了服务器上的 API key。请检查 key 是否正确、是否已被删除。",
       rate_limited: "生成得太频繁了，请等几分钟再试。",
       busy: "现在使用的人有点多，请稍后重试。",
       out_of_credit: "模型账户余额不足，暂时无法生成。",
@@ -89,6 +90,7 @@ const copy = {
     maxRounds: "That was the last round. Download the version you like, or start a new request.",
     errors: {
       not_configured: "The design arena is not switched on for this site yet (the server has no DeepSeek API key).",
+      invalid_key: "DeepSeek rejected the server's API key. Check that the key is correct and hasn't been deleted.",
       rate_limited: "Too many generations in a short time. Wait a few minutes and try again.",
       busy: "A lot of people are generating right now. Try again shortly.",
       out_of_credit: "The model account is out of credit, so generation is paused.",
@@ -202,7 +204,7 @@ function renderColumn(systemId) {
   $("[data-pick-label]", column).textContent = round.picked === systemId ? text.picked : text.pick;
   column.querySelectorAll("[data-tool]").forEach((node) => { node.textContent = text[node.dataset.tool]; });
   ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, column).disabled = !result.html; });
-  $("[data-retry]", column).hidden = !(isLatest && (result.status === "error" || result.status === "cut") && result.error !== "not_configured");
+  $("[data-retry]", column).hidden = !(isLatest && (result.status === "error" || result.status === "cut") && !["not_configured", "invalid_key"].includes(result.error));
 }
 
 function paintFrame(systemId, force = false) {

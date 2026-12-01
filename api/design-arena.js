@@ -152,7 +152,7 @@ export default async function handler(req, res) {
   if (!upstream.ok || !upstream.body) {
     const detail = await upstream.text().catch(() => "");
     console.error(`design-arena: DeepSeek ${upstream.status}:`, detail.slice(0, 300));
-    const code = upstream.status === 401 || upstream.status === 403 ? "not_configured"
+    const code = upstream.status === 401 || upstream.status === 403 ? "invalid_key"
       : upstream.status === 402 ? "out_of_credit"
       : upstream.status === 429 ? "busy"
       : "upstream_error";

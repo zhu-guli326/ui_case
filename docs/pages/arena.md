@@ -49,7 +49,7 @@ A visitor should be able to:
 - A trailer comment `<!--arena:done|length|…-->` tells the page whether a design finished or was cut off; the page removes it from the HTML.
 - The session (all rounds and designs) lives in the tab's `sessionStorage` (`ondesign-arena-session`); a reload marks interrupted columns as cut off or failed so they can be retried.
 - Cmd/Ctrl+Enter submits either composer.
-- Without the server function or API key the columns explain that the arena is not switched on.
+- Without the server function or API key the columns explain that the arena is not switched on; when DeepSeek rejects the key (401/403) they say the key was rejected. Neither offers a retry.
 - Respect `prefers-reduced-motion`: scrolling to the stage is instant.
 
 ## Server contract
