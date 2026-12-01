@@ -7,7 +7,8 @@
 // plain text while it is generated.
 //
 // Needs DEEPSEEK_API_KEY in the deployment environment (never in the code or the
-// browser). DEEPSEEK_MODEL optionally overrides the model (default deepseek-chat);
+// browser). DEEPSEEK_MODEL optionally overrides the model (default deepseek-flash,
+// DeepSeek-V4.1-Flash; deepseek-v4-pro is the other current model);
 // DEEPSEEK_BASE_URL overrides the API host (default https://api.deepseek.com).
 export const config = { maxDuration: 300 };
 
@@ -138,8 +139,11 @@ export default async function handler(req, res) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
+        model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
         messages: request.messages,
+        // Thinking is on by default; turning it off makes the HTML start streaming
+        // at once (and temperature only applies in non-thinking mode).
+        thinking: { type: "disabled" },
         temperature: 0.7,
         max_tokens: 8000,
         stream: true,

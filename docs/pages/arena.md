@@ -54,7 +54,7 @@ A visitor should be able to:
 
 ## Server contract
 
-- DeepSeek OpenAI-compatible chat completions at `${DEEPSEEK_BASE_URL || "https://api.deepseek.com"}/chat/completions`, model `DEEPSEEK_MODEL || "deepseek-chat"`, `stream: true`, `max_tokens: 8000`, `temperature: 0.7`.
+- DeepSeek OpenAI-compatible chat completions at `${DEEPSEEK_BASE_URL || "https://api.deepseek.com"}/chat/completions`, model `DEEPSEEK_MODEL || "deepseek-flash"` (DeepSeek-V4.1-Flash), `thinking: { type: "disabled" }` so the HTML streams immediately, `stream: true`, `max_tokens: 8000`, `temperature: 0.7`.
 - `DEEPSEEK_API_KEY` must be set in the deployment environment; it never appears in code, the repository or the browser.
 - The request names one design system; the server adds that system's public-guideline summary (colors, type, shape, components) to the prompt.
 - Guards: POST only, same origin, prompt and each feedback up to 1,500 characters, up to 8 feedback entries, picked design up to 60,000 characters, and a best-effort per-visitor limit of 30 requests per 10 minutes (per function instance — add a platform rate-limit rule for real protection).
