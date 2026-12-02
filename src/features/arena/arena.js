@@ -81,6 +81,7 @@ const copy = {
     deviceWeb: "网页",
     deviceMobile: "手机",
     switchedWeb: "你要的是网页，已切换为网页设计",
+    switchLabel: "切换要查看的版本",
     switchedMobile: "你要的是手机界面，已切换为手机设计",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
     systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
@@ -154,6 +155,7 @@ const copy = {
     deviceWeb: "Web",
     deviceMobile: "Phone",
     switchedWeb: "You asked for a web page, so this is designed for the web",
+    switchLabel: "Choose the version to view",
     switchedMobile: "You asked for a phone screen, so this is designed for phones",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
     systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
@@ -346,6 +348,16 @@ function cardMarkup(round, system) {
   </article>`;
 }
 
+// Web rounds show one big preview at a time; this row of small live
+// thumbnails switches between the versions (also with ← / →).
+const shownSystem = (round) => (roundSystems(round).some((system) => system.id === round.view) ? round.view : roundSystems(round)[0]?.id);
+function switcherMarkup(round, systems) {
+  return `<div class="arena-switcher" role="tablist" aria-label="${escapeHtml(t().switchLabel)}">${systems.map((system) => `<button type="button" role="tab" class="arena-switch" data-switch="${round.id}:${system.id}">
+      <span class="arena-thumb"><iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true" title="" data-thumb></iframe></span>
+      <span class="arena-switch-label"><span class="arena-card-dots" aria-hidden="true">${system.swatches.slice(0, 3).map((color) => `<i style="background:${color}"></i>`).join("")}</span><strong>${escapeHtml(system.name)}</strong><small data-switch-status></small></span>
+    </button>`).join("")}</div>`;
+}
+
 function turnMarkup(round) {
   const systems = roundSystems(round);
   return `<section class="arena-turn" id="turn-${round.id}" data-turn="${round.id}">
@@ -356,6 +368,7 @@ function turnMarkup(round) {
       <img class="arena-avatar" src="${MARK}" width="322" height="348" alt="">
       <div class="arena-reply-body">
         <p class="arena-reply-lead" data-lead></p>
+        ${round.device === "web" ? switcherMarkup(round, systems) : ""}
         <div class="arena-cards" data-device="${round.device === "web" ? "web" : "mobile"}" style="--arena-cols: ${systems.length}">${systems.map((system) => cardMarkup(round, system)).join("")}</div>
       </div>
     </div>
@@ -407,6 +420,7 @@ function renderCard(round, systemId) {
   if (!card) return;
   const text = t();
   const result = round.results[systemId] || { status: "waiting", html: "" };
+  renderSwitch(round, systemId, card, result);
   const status = $("[data-status]", card);
   status.textContent = result.status === "streaming" && result.html ? text.chars(result.html.length) : text.status[result.status];
   status.dataset.state = result.status;
@@ -437,6 +451,32 @@ function renderCard(round, systemId) {
 // swapped in once loaded, with the visitor's scroll position carried over, so a
 // preview never flashes blank or jumps to the top while a design streams in.
 // The frames allow same-origin access (for the scroll position) but no scripts.
+function renderSwitch(round, systemId, card, result) {
+  const tab = $(`[data-switch="${round.id}:${systemId}"]`);
+  if (!tab) return;
+  const shown = shownSystem(round) === systemId;
+  card.classList.toggle("is-shown", shown);
+  tab.setAttribute("aria-selected", String(shown));
+  tab.tabIndex = shown ? 0 : -1;
+  $("[data-switch-status]", tab).textContent = t().status[result.status];
+  $("[data-switch-status]", tab).dataset.state = result.status;
+  // Thumbnails repaint only when a version finishes or changes color.
+  const thumb = $("[data-thumb]", tab);
+  const signature = `${result.status}:${result.html?.length || 0}:${result.color || ""}`;
+  if (result.status !== "streaming" && thumb.dataset.painted !== signature) {
+    thumb.dataset.painted = signature;
+    thumb.onload = () => freezeFrame(thumb);
+    thumb.srcdoc = cleanHtml(designHtml(result, systemId)) || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
+  }
+}
+
+function showSystem(round, systemId, focus = false) {
+  round.view = systemId;
+  saveStore();
+  roundSystems(round).forEach((system) => renderCard(round, system.id));
+  if (focus) $(`[data-switch="${round.id}:${systemId}"]`)?.focus();
+}
+
 function paintFrame(round, systemId, force = false) {
   const card = $(`[data-card="${round.id}:${systemId}"]`);
   const result = round.results[systemId];
@@ -785,6 +825,17 @@ composer.addEventListener("drop", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  const tab = event.target.closest?.("[data-switch]");
+  if (tab && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+    const [roundId, systemId] = tab.dataset.switch.split(":");
+    const round = active()?.rounds.find((item) => item.id === roundId);
+    if (!round) return;
+    const ids = roundSystems(round).map((system) => system.id);
+    const next = ids[(ids.indexOf(systemId) + (event.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    event.preventDefault();
+    showSystem(round, next, true);
+    return;
+  }
   if (event.key !== "Escape") return;
   if (!$("[data-systems-pop]").hidden) { setSystemsOpen(false); $("[data-systems-toggle]").focus(); }
   if ($("[data-app]").classList.contains("is-sidebar-open")) setSidebarOpen(false);
@@ -830,7 +881,7 @@ document.addEventListener("click", async (event) => {
   if (data.size) return setDialogSize(Number(data.size));
   if (target.matches("[data-close]")) return $("[data-dialog]").close();
 
-  const key = data.pick || data.retry || data.copy || data.download || data.expand || data.colorKey;
+  const key = data.pick || data.retry || data.copy || data.download || data.expand || data.colorKey || data.switch;
   if (!key) return undefined;
   const [roundId, systemId] = key.split(":");
   const conversation = active();
@@ -838,6 +889,7 @@ document.addEventListener("click", async (event) => {
   if (!round) return undefined;
   const html = designHtml(round.results[systemId], systemId);
   if (data.colorKey) return setColor(conversation, round, systemId, data.color || null);
+  if (data.switch) return showSystem(round, systemId);
   if (data.pick) {
     const same = conversation.pick?.roundId === roundId && conversation.pick?.systemId === systemId;
     conversation.pick = same ? null : { roundId, systemId };

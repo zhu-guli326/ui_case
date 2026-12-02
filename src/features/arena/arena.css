@@ -138,6 +138,20 @@
    row, so the scaled preview stays readable (about 80–95% of real size). */
 .arena-cards[data-device="web"] { grid-template-columns: minmax(0, 1fr); max-width: none; gap: var(--ds-space-6); }
 .arena-cards[data-device="web"] .arena-frame { height: min(72vh, 680px); }
+/* Web rounds: one big preview, switched with the thumbnail row above it. */
+.arena-cards[data-device="web"] .arena-card:not(.is-shown) { display: none; }
+.arena-switcher { display: flex; gap: var(--ds-space-3); overflow-x: auto; scrollbar-width: none; }
+.arena-switcher::-webkit-scrollbar { display: none; }
+.arena-switch { display: grid; flex: 0 0 auto; gap: var(--ds-space-2); padding: var(--ds-space-2); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); background: var(--ds-color-bg-container); color: var(--ds-color-text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.arena-switch:hover { border-color: var(--ds-color-border-strong); }
+.arena-switch[aria-selected="true"] { border-color: var(--ds-color-text); box-shadow: 0 0 0 1px var(--ds-color-text); }
+.arena-thumb { position: relative; display: block; width: 192px; height: 120px; overflow: hidden; border-radius: var(--ds-radius-md); background: var(--ds-color-bg-subtle); }
+.arena-thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; background: #fff; transform: scale(.15); transform-origin: 0 0; pointer-events: none; }
+.arena-switch-label { display: flex; align-items: center; gap: var(--ds-space-2); min-width: 0; font-size: var(--ds-font-size-sm); }
+.arena-switch-label strong { font-weight: var(--ds-font-weight-medium); white-space: nowrap; }
+.arena-switch-label small { margin-left: auto; color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); white-space: nowrap; }
+.arena-switch-label small[data-state="streaming"] { color: var(--ds-color-info); }
+.arena-switch-label small[data-state="error"] { color: var(--ds-color-danger); }
 .arena-card {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
@@ -415,6 +429,8 @@
   .arena-cards,
   .arena-cards[style] { display: flex; max-width: none; margin-right: calc(-1 * var(--ds-page-gutter-mobile)); padding-right: var(--ds-page-gutter-mobile); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .arena-cards::-webkit-scrollbar { display: none; }
+  .arena-thumb { width: 136px; height: 85px; }
+  .arena-thumb iframe { transform: scale(.10625); }
   .arena-cards[data-device="web"] { display: grid; margin-right: 0; padding-right: 0; overflow: visible; }
   .arena-cards[data-device="web"] .arena-card { flex: none; }
   .arena-card { flex: 0 0 min(86%, 420px); scroll-snap-align: start; }
@@ -443,6 +459,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arena-card,
+  .arena-switch,
   .arena-swatch,
   .arena-composer,
   .arena-sidebar { transition: none; }
