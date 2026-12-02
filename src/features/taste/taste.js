@@ -346,7 +346,8 @@ function reviewMarkup(turn, isLatest) {
       <div class="taste-issue-tags"><span class="taste-severity">${escapeHtml(text.severity[item.severity])}</span>${item.dimension ? `<span class="taste-tag">${escapeHtml(text.dims[item.dimension])}</span>` : ""}</div>
       <h4>${escapeHtml(item.title)}</h4>
       ${item.where ? `<p class="taste-where">${escapeHtml(item.where)}</p>` : ""}
-      <dl>${item.why ? `<dt>${escapeHtml(text.why)}</dt><dd>${escapeHtml(item.why)}</dd>` : ""}${item.fix ? `<dt>${escapeHtml(text.fix)}</dt><dd>${escapeHtml(item.fix)}</dd>` : ""}</dl>
+      ${item.why ? `<p class="taste-why"><span>${escapeHtml(text.why)}</span>${escapeHtml(item.why)}</p>` : ""}
+      ${item.fix ? `<p class="taste-fix"><span>${escapeHtml(text.fix)}</span>${escapeHtml(item.fix)}</p>` : ""}
       ${term(item.term)}
     </li>`).join("")}</ol></section>` : ""}
     ${review.exercise.steps.length ? `<section class="taste-section taste-exercise"><h3>${escapeHtml(text.exercise)}${review.exercise.title ? ` · ${escapeHtml(review.exercise.title)}` : ""}</h3><ol>${review.exercise.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol></section>` : ""}

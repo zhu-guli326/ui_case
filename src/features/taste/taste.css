@@ -116,19 +116,25 @@
 .taste-strengths li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--ds-color-primary-active); font-weight: var(--ds-font-weight-bold); }
 
 .taste-issues { display: grid; gap: var(--ds-space-3); margin: 0; padding: 0; list-style: none; counter-reset: issue; }
-.taste-issue { --sev: var(--ds-color-warning); display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4); border: 1px solid var(--ds-color-border-subtle); border-left: 3px solid var(--sev); border-radius: var(--ds-radius-lg); background: var(--ds-color-bg-subtle); }
+/* Issue cards: plain white with a number; severity is a small colored dot. */
+.taste-issue { --sev: var(--ds-color-warning); position: relative; display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-4) 56px; border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-xl); background: var(--ds-color-bg-container); counter-increment: issue; }
+.taste-issue::before { content: counter(issue); position: absolute; top: var(--ds-space-4); left: var(--ds-space-4); display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: var(--ds-color-bg-muted); color: var(--ds-color-text); font-size: var(--ds-font-size-sm); font-weight: var(--ds-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .taste-issue[data-severity="high"] { --sev: var(--ds-color-danger); }
-.taste-issue[data-severity="low"] { --sev: var(--ds-color-info); }
-.taste-issue-tags { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+.taste-issue[data-severity="low"] { --sev: var(--ds-color-text-tertiary); }
+.taste-issue-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); }
 .taste-severity,
-.taste-tag { padding: 1px var(--ds-space-2); border-radius: var(--ds-radius-pill); font-size: var(--ds-font-size-xs); }
-.taste-severity { background: color-mix(in srgb, var(--sev) 14%, transparent); color: var(--ds-color-text); font-weight: var(--ds-font-weight-medium); }
-.taste-tag { background: var(--ds-color-bg-container); color: var(--ds-color-text-secondary); box-shadow: inset 0 0 0 1px var(--ds-color-border-subtle); }
+.taste-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-xs); }
+.taste-severity::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sev); }
+.taste-tag::before { content: "·"; margin-right: 2px; color: var(--ds-color-text-tertiary); }
 .taste-issue h4 { margin: 0; font-size: var(--ds-font-size-body-lg); font-weight: var(--ds-font-weight-semibold); line-height: var(--ds-line-height-body); }
 .taste-where { margin: 0; color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-sm); }
-.taste-issue dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-3); margin: 0; }
-.taste-issue dt { color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-sm); line-height: var(--ds-line-height-body); white-space: nowrap; }
-.taste-issue dd { margin: 0; font-size: var(--ds-font-size-sm); line-height: var(--ds-line-height-body); }
+.taste-why,
+.taste-fix { margin: 0; font-size: var(--ds-font-size-sm); line-height: var(--ds-line-height-body); }
+.taste-why span,
+.taste-fix span { margin-right: var(--ds-space-3); color: var(--ds-color-text-tertiary); }
+/* The fix is what to act on: a soft neutral panel. */
+.taste-fix { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-color-bg-subtle); }
+.taste-fix span { color: var(--ds-color-text-secondary); font-weight: var(--ds-font-weight-medium); }
 .taste-term { justify-self: start; color: var(--ds-color-primary-active); font-size: var(--ds-font-size-sm); font-weight: var(--ds-font-weight-medium); text-decoration: none; }
 .taste-term:hover { text-decoration: underline; }
 
@@ -242,7 +248,8 @@
   .taste-score { width: 72px; height: 72px; }
   .taste-score strong { font-size: 22px; }
   .taste-dims { grid-template-columns: minmax(0, 1fr); }
-  .taste-issue dl { grid-template-columns: minmax(0, 1fr); }
+  .taste-issue { padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-4) 50px; }
+  .taste-issue::before { left: var(--ds-space-3); }
   .taste-sample img { height: 110px; }
   .taste-composer-hint { display: none; }
 }

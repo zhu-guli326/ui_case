@@ -7,6 +7,7 @@
 // sandboxed iframes without scripts.
 
 import { screenshotToDataUrl, imageFromPaste, imageFromDrop } from "../../core/media/screenshot.js";
+import { recolor, canRecolor } from "./recolor.js";
 
 const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
@@ -29,8 +30,13 @@ const SYSTEMS = [
   { id: "elementplus", name: "Element Plus", org: "Element", swatches: ["#409EFF", "#67C23A", "#E6A23C", "#F56C6C"], zh: "中后台常用：表单、表格、蓝色主色", en: "Admin staple: forms, tables, blue primary" },
 ];
 const DEFAULT_SYSTEMS = ["material3", "antd", "shadcn"];
+// Main-color switch under each finished card; null keeps the system's own color.
+const PALETTE = [null, "#2563EB", "#16A34A", "#0D9488", "#EA580C", "#DB2777", "#7C3AED"];
 const systemById = (id) => SYSTEMS.find((system) => system.id === id);
 const systemName = (id) => systemById(id)?.name || id;
+// The HTML a card shows, downloads and passes on: instantly recolored when the
+// visitor picked a main color (unless that color was generated in already).
+const designHtml = (result, systemId) => (result?.color && !result.colorBaked ? recolor(result.html, systemById(systemId)?.swatches[0] || "", result.color) : result?.html || "");
 const roundSystems = (round) => (round.systems?.length ? round.systems : DEFAULT_SYSTEMS).map(systemById).filter(Boolean);
 
 const ICONS = {
@@ -78,6 +84,10 @@ const copy = {
     status: { waiting: "等待开始", streaming: "正在生成", done: "完成", cut: "生成被截断", error: "生成失败" },
     chars: (n) => `已生成 ${n.toLocaleString()} 字符`,
     pick: "选这版继续改",
+    colorLabel: "主色",
+    colorNames: ["原色", "蓝", "绿", "青", "橙", "玫红", "紫"],
+    colorRegenerate: "黑白风格没有主色可换，会按这个颜色重新生成这一版",
+    colorChange: (color) => `把主色换成 ${color}，其余保持不变。`,
     picked: "已选中",
     expand: "放大预览",
     copyCode: "复制代码",
@@ -141,6 +151,10 @@ const copy = {
     status: { waiting: "Waiting", streaming: "Generating", done: "Done", cut: "Cut off", error: "Failed" },
     chars: (n) => `${n.toLocaleString()} characters so far`,
     pick: "Refine this one",
+    colorLabel: "Main color",
+    colorNames: ["Original", "Blue", "Green", "Teal", "Orange", "Pink", "Purple"],
+    colorRegenerate: "This black-and-white style has no main color to swap, so this version is regenerated in that color",
+    colorChange: (color) => `Change the main color to ${color} and keep everything else.`,
     picked: "Picked",
     expand: "Enlarge",
     copyCode: "Copy code",
@@ -262,7 +276,15 @@ function cardMarkup(round, system) {
       <strong>${escapeHtml(system.name)}</strong>
       <span class="arena-status" data-status></span>
     </header>
-    <div class="arena-frame"><iframe sandbox="" loading="lazy" title="${escapeHtml(system.name)}" data-frame></iframe><p class="arena-frame-message" data-message hidden></p></div>
+    <div class="arena-frame">
+      <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" class="is-front" data-frame></iframe>
+      <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" tabindex="-1" aria-hidden="true" data-frame></iframe>
+      <p class="arena-frame-message" data-message hidden></p>
+    </div>
+    <div class="arena-colors" data-colors hidden>
+      <span>${escapeHtml(text.colorLabel)}</span>
+      ${PALETTE.map((color, index) => `<button type="button" class="arena-swatch" data-color-key="${key}" data-color="${color || ""}" style="--swatch: ${color || system.swatches[0]}" aria-label="${escapeHtml(`${text.colorLabel}: ${text.colorNames[index]}`)}" title="${escapeHtml(canRecolor(system.swatches[0]) || !color ? text.colorNames[index] : text.colorRegenerate)}"></button>`).join("")}
+    </div>
     <footer class="arena-card-foot">
       <button class="arena-pick" type="button" data-pick="${key}"><span data-pick-label></span></button>
       <div class="arena-tools">${tool("expand", "data-expand")}${tool("copyCode", "data-copy")}${tool("download", "data-download")}${tool("retry", "data-retry")}</div>
@@ -331,19 +353,38 @@ function renderCard(round, systemId) {
   pickButton.setAttribute("aria-pressed", String(picked));
   $("[data-pick-label]", card).textContent = picked ? text.picked : text.pick;
   ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, card).disabled = !result.html; });
+  $("[data-colors]", card).hidden = !(result.status === "done" || result.status === "cut");
+  card.querySelectorAll("[data-color]").forEach((swatch) => swatch.setAttribute("aria-pressed", String((swatch.dataset.color || null) === (result.color || null))));
   $("[data-retry]", card).hidden = !(result.status === "error" || result.status === "cut");
 }
 
+// Two stacked frames per card: the next version loads in the hidden one and is
+// swapped in once loaded, with the visitor's scroll position carried over, so a
+// preview never flashes blank or jumps to the top while a design streams in.
+// The frames allow same-origin access (for the scroll position) but no scripts.
 function paintFrame(round, systemId, force = false) {
   const card = $(`[data-card="${round.id}:${systemId}"]`);
   const result = round.results[systemId];
   if (!card || !result) return;
-  const frame = $("[data-frame]", card);
-  const html = cleanHtml(result.html || "");
-  if (force || frame.dataset.length !== String(html.length)) {
-    frame.srcdoc = html || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
-    frame.dataset.length = String(html.length);
-  }
+  const html = cleanHtml(designHtml(result, systemId));
+  const signature = `${html.length}:${result.color || ""}`;
+  if (!force && card.dataset.painted === signature) return;
+  card.dataset.painted = signature;
+  const [first, second] = card.querySelectorAll("[data-frame]");
+  const front = first.classList.contains("is-front") ? first : second;
+  const back = front === first ? second : first;
+  let scrollY = 0;
+  try { scrollY = front.contentWindow?.scrollY || 0; } catch {}
+  back.onload = () => {
+    try { back.contentWindow.scrollTo(0, scrollY); } catch {}
+    back.classList.add("is-front");
+    back.removeAttribute("aria-hidden");
+    back.removeAttribute("tabindex");
+    front.classList.remove("is-front");
+    front.setAttribute("aria-hidden", "true");
+    front.setAttribute("tabindex", "-1");
+  };
+  back.srcdoc = html || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
 }
 function schedulePaint(round, systemId) {
   const key = `${round.id}:${systemId}`;
@@ -490,9 +531,12 @@ async function loadImage(file) {
 }
 
 // ---- Generation ------------------------------------------------------------
-async function generate(conversation, round, systemId) {
+// `change` regenerates one card from its current design with one more change
+// request (used to bake a main color into black-and-white systems).
+async function generate(conversation, round, systemId, change = null) {
   const key = `${round.id}:${systemId}`;
-  const result = { status: "streaming", html: "", error: null };
+  const previous = round.results[systemId];
+  const result = { status: "streaming", html: "", error: null, color: change ? change.color : null, colorBaked: Boolean(change) };
   round.results[systemId] = result;
   controllers.get(key)?.abort();
   const controller = new AbortController();
@@ -508,9 +552,9 @@ async function generate(conversation, round, systemId) {
       body: JSON.stringify({
         system: systemId,
         prompt: round.prompt,
-        feedback: round.feedback,
-        base: round.base || undefined,
-        baseSystem: round.baseSystem || undefined,
+        feedback: change ? [...round.feedback, change.text].slice(-8) : round.feedback,
+        base: change ? previous.html : round.base || undefined,
+        baseSystem: change ? systemId : round.baseSystem || undefined,
         image: round.image || undefined,
         language,
       }),
@@ -545,6 +589,11 @@ async function generate(conversation, round, systemId) {
   window.image2Analytics?.track?.("arena_design", { system: systemId, status: result.status, image: Boolean(round.image) });
 }
 
+// A picked color travels with the next change request, so every system uses it.
+function withColor(message, result) {
+  return result?.color ? `${message} ${t().colorChange(result.color)}` : message;
+}
+
 function send() {
   const text = t();
   const prompt = $("[data-prompt]");
@@ -560,7 +609,7 @@ function send() {
   const picked = pickedRound();
   if (picked && picked.round.feedback.length >= MAX_FEEDBACK) return;
   const request = picked
-    ? { prompt: picked.round.prompt, feedback: [...picked.round.feedback, message || text.imageOnly], base: picked.round.results[picked.systemId].html, baseSystem: picked.systemId }
+    ? { prompt: picked.round.prompt, feedback: [...picked.round.feedback, withColor(message || text.imageOnly, picked.round.results[picked.systemId])], base: designHtml(picked.round.results[picked.systemId], picked.systemId), baseSystem: picked.systemId }
     : { prompt: message || text.imageOnly, feedback: [], base: null, baseSystem: null };
   const round = {
     id: uid(),
@@ -685,13 +734,14 @@ document.addEventListener("click", async (event) => {
   if (data.size) return setDialogSize(Number(data.size));
   if (target.matches("[data-close]")) return $("[data-dialog]").close();
 
-  const key = data.pick || data.retry || data.copy || data.download || data.expand;
+  const key = data.pick || data.retry || data.copy || data.download || data.expand || data.colorKey;
   if (!key) return undefined;
   const [roundId, systemId] = key.split(":");
   const conversation = active();
   const round = conversation?.rounds.find((item) => item.id === roundId);
   if (!round) return undefined;
-  const html = round.results[systemId]?.html;
+  const html = designHtml(round.results[systemId], systemId);
+  if (data.colorKey) return setColor(conversation, round, systemId, data.color || null);
   if (data.pick) {
     const same = conversation.pick?.roundId === roundId && conversation.pick?.systemId === systemId;
     conversation.pick = same ? null : { roundId, systemId };
@@ -724,6 +774,22 @@ document.addEventListener("click", async (event) => {
   if (data.expand && html) return openDialog(`${systemName(systemId)} · ${t().round(conversation.rounds.indexOf(round) + 1)}`, systemName(systemId), html);
   return undefined;
 });
+
+function setColor(conversation, round, systemId, color) {
+  const result = round.results[systemId];
+  if (!result?.html || isBusy()) return;
+  if (canRecolor(systemById(systemId)?.swatches[0] || "")) {
+    result.color = color;
+    result.colorBaked = false;
+    saveStore();
+    paintFrame(round, systemId);
+    renderCard(round, systemId);
+    return;
+  }
+  // No main color to shift (black-and-white systems): regenerate this card.
+  if (!color || color === result.color) return;
+  generate(conversation, round, systemId, { color, text: t().colorChange(color) });
+}
 
 function openDialog(title, frameTitle, html) {
   $("[data-dialog-title]").textContent = title;

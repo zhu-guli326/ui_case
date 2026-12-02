@@ -136,7 +136,7 @@
 .arena-cards[style*="--arena-cols: 2"] { max-width: 1040px; }
 .arena-card {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--ds-color-border);
@@ -159,10 +159,19 @@
 .arena-status[data-state="error"] { background: color-mix(in srgb, var(--ds-color-danger) 12%, transparent); color: var(--ds-color-danger); }
 
 .arena-frame { position: relative; height: 520px; border-block: 1px solid var(--ds-color-border-subtle); background: var(--ds-color-bg-subtle); }
-.arena-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.arena-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+/* Two buffered frames: only the loaded one is shown (see paintFrame). */
+.arena-frame iframe:not(.is-front) { visibility: hidden; }
 .arena-frame-message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--ds-space-6); background: var(--ds-color-bg-subtle); color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-body); line-height: var(--ds-line-height-body); text-align: center; }
 .arena-frame-message[hidden] { display: none; }
 
+.arena-colors { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-4) 0; }
+.arena-colors[hidden] { display: none; }
+.arena-colors span { margin-right: var(--ds-space-1); color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); }
+.arena-swatch { width: 22px; height: 22px; padding: 0; border: 2px solid var(--ds-color-bg-container); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--ds-color-border); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.arena-swatch:first-of-type { background: conic-gradient(var(--swatch) 0 50%, var(--ds-color-bg-muted) 0); }
+.arena-swatch:hover { transform: scale(1.12); }
+.arena-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ds-color-text); }
 .arena-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-3); }
 .arena-pick {
   min-height: var(--ds-control-height-md);
@@ -408,6 +417,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arena-card,
+  .arena-swatch,
   .arena-composer,
   .arena-sidebar { transition: none; }
 }

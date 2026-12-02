@@ -30,6 +30,7 @@ A visitor should be able to:
 - While a review streams, a checklist of six review steps advances with the received length.
 - Follow-up (`mode: "ask"`): the latest review's screenshot, context and JSON plus the earlier questions and answers of that review (up to 12 messages) are sent with the new question; the answer streams in as short text (paragraphs, lists, bold) rendered from escaped text.
 - Issue links go to `vocabulary.html?term=<id>`; term names come from the UI Dictionary data, loaded only when a review is shown.
+- Issue cards are plain white with a number; severity is a small colored dot and the fix sits in a soft neutral panel.
 - Copy the review as plain text; enlarge the screenshot in a dialog.
 - Composer: Enter sends, Shift+Enter adds a line, never while an IME is composing; the send button stops a running reply. With a screenshot attached, sending starts a review (the text becomes context); without one, the text is a question about the latest review.
 - Bilingual UI through the global language switch; reviews and answers are written in the current language.
