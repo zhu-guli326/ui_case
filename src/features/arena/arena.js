@@ -101,6 +101,7 @@ const copy = {
       image_too_large: "截图太大了，请换一张小一点的。",
       bad_image: "这张截图无法识别，请换 PNG、JPG 或 WebP 格式。",
       network: "连不上服务器，请检查网络后重试。",
+      no_api: (status) => `请求没有到达本站的 AI 服务器（HTTP ${status}）。如果开着 VPN、代理或广告拦截插件，请关掉后重试；在自己电脑上运行时请用 npm run dev 启动。`,
       default: "这一版没有生成成功，请重试。",
     },
   },
@@ -163,6 +164,7 @@ const copy = {
       image_too_large: "That screenshot is too large. Try a smaller one.",
       bad_image: "That screenshot can't be read. Use a PNG, JPG or WebP.",
       network: "Can't reach the server. Check your connection and try again.",
+      no_api: (status) => `The request didn't reach this site's AI server (HTTP ${status}). If a VPN, proxy or ad blocker is on, turn it off and try again; to run it on your own computer, start it with npm run dev.`,
       default: "This version didn't generate. Try again.",
     },
   },
@@ -242,6 +244,13 @@ function cleanHtml(text) {
   return html.replace(/<script\b[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/```/g, "");
 }
 
+// A server error code, or no_api when something else (a 404 page, a proxy)
+// answered; the HTTP status is shown so the cause can be traced.
+function errorText(result) {
+  const message = t().errors[result.error] || t().errors.default;
+  return typeof message === "function" ? message(result.httpStatus || "?") : message;
+}
+
 // ---- Rendering -------------------------------------------------------------
 function cardMarkup(round, system) {
   const key = `${round.id}:${system.id}`;
@@ -312,7 +321,7 @@ function renderCard(round, systemId) {
   status.dataset.state = result.status;
   const message = $("[data-message]", card);
   message.hidden = result.status !== "error";
-  message.textContent = result.status === "error" ? (text.errors[result.error] || text.errors.default) : "";
+  message.textContent = result.status === "error" ? errorText(result) : "";
   const pick = active()?.pick;
   const picked = pick?.roundId === round.id && pick?.systemId === systemId;
   const ready = Boolean(result.html) && result.status !== "streaming";
@@ -509,7 +518,8 @@ async function generate(conversation, round, systemId) {
     if (!response.ok || !response.body) {
       const data = await response.json().catch(() => ({}));
       result.status = "error";
-      result.error = data.error || (response.status === 404 ? "not_configured" : response.status === 413 ? "image_too_large" : "default");
+      result.error = data.error || (response.status === 413 ? "image_too_large" : "no_api");
+      result.httpStatus = response.status;
     } else {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();

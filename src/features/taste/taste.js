@@ -72,6 +72,7 @@ const copy = {
       bad_image: "这张截图无法识别，请换 PNG、JPG 或 WebP 格式。",
       parse: "这次的点评格式不完整，请重试。",
       network: "连不上服务器，请检查网络后重试。",
+      no_api: (status) => `请求没有到达本站的 AI 服务器（HTTP ${status}）。如果开着 VPN、代理或广告拦截插件，请关掉后重试；在自己电脑上运行时请用 npm run dev 启动。`,
       default: "这次没有生成成功，请重试。",
     },
   },
@@ -129,6 +130,7 @@ const copy = {
       bad_image: "That screenshot can't be read. Use a PNG, JPG or WebP.",
       parse: "The review came back incomplete. Try again.",
       network: "Can't reach the server. Check your connection and try again.",
+      no_api: (status) => `The request didn't reach this site's AI server (HTTP ${status}). If a VPN, proxy or ad blocker is on, turn it off and try again; to run it on your own computer, start it with npm run dev.`,
       default: "That didn't work. Try again.",
     },
   },
@@ -305,7 +307,7 @@ function progressMarkup(turn) {
 
 function errorMarkup(turn) {
   const text = t();
-  return `<div class="taste-error"><p>${escapeHtml(text.errors[turn.error] || text.errors.default)}</p><button type="button" class="taste-chip" data-retry="${turn.id}">${escapeHtml(text.retry)}</button></div>`;
+  return `<div class="taste-error"><p>${escapeHtml(typeof (text.errors[turn.error] || text.errors.default) === "function" ? text.errors[turn.error](turn.httpStatus || "?") : text.errors[turn.error] || text.errors.default)}</p><button type="button" class="taste-chip" data-retry="${turn.id}">${escapeHtml(text.retry)}</button></div>`;
 }
 
 function scoreTone(value, max) {
@@ -468,7 +470,8 @@ async function run(turn, attempt = 1) {
     if (!response.ok || !response.body) {
       const data = await response.json().catch(() => ({}));
       turn.status = "error";
-      turn.error = data.error || (response.status === 404 ? "not_configured" : response.status === 413 ? "image_too_large" : "default");
+      turn.error = data.error || (response.status === 413 ? "image_too_large" : "no_api");
+      turn.httpStatus = response.status;
     } else {
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
