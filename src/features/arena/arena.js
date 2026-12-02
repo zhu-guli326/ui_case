@@ -299,12 +299,33 @@ function cleanHtml(text) {
   const end = html.toLowerCase().lastIndexOf("</html>");
   if (end >= 0) html = html.slice(0, end + 7);
   // Also drop meta refresh and <base>, which could make a preview load another page.
-  return html.replace(/<script\b[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
+  // Inline scripts stay: they make the design interactive inside the sandbox.
+  return html.replace(/<script\b[^>]*\bsrc\s*=[^>]*>[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
 }
 
-// Previews are static: links and forms must not navigate the frame (a click
-// on a relative link used to load the arena page itself inside a card).
-// The frames are same-origin, so the page can cancel those events directly.
+// Every displayed design gets this guard: a strict CSP (no network, images
+// only from Unsplash, Google Fonts only) and a small script that cancels
+// navigation (links scroll within the page at most), blocks form submits and
+// reports the scroll position so a repaint can restore it. The frames run
+// scripts with an opaque origin ("allow-scripts" without "allow-same-origin"),
+// so a design can never reach this page, its storage or the visitor's data.
+const PREVIEW_GUARD = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src https://images.unsplash.com data: blob:; media-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<script>(()=>{document.addEventListener("click",(e)=>{const a=e.target.closest&&e.target.closest("a[href],area[href]");if(!a)return;e.preventDefault();const h=a.getAttribute("href")||"";if(h.length>1&&h[0]==="#"){const t=document.getElementById(decodeURIComponent(h.slice(1)));if(t)t.scrollIntoView({behavior:"smooth"});}},true);document.addEventListener("submit",(e)=>e.preventDefault(),true);let y=-1;addEventListener("scroll",()=>{if(Math.abs(scrollY-y)>2){y=scrollY;parent.postMessage({arena:"scroll",y},"*");}},{passive:true});addEventListener("message",(e)=>{if(e.source===parent&&e.data&&e.data.arena==="restore")scrollTo(0,e.data.y);});})();</script>`;
+function guarded(html) {
+  if (!html) return html;
+  const head = html.match(/<head[^>]*>/i);
+  if (head) return html.replace(head[0], `${head[0]}${PREVIEW_GUARD}`);
+  const root = html.match(/<html[^>]*>/i);
+  return root ? html.replace(root[0], `${root[0]}<head>${PREVIEW_GUARD}</head>`) : PREVIEW_GUARD + html;
+}
+// The frame that sent a scroll report keeps the position for the next repaint.
+addEventListener("message", (event) => {
+  if (event.data?.arena !== "scroll") return;
+  const frame = [...document.querySelectorAll("iframe[data-frame]")].find((item) => item.contentWindow === event.source);
+  if (frame) frame.dataset.scrollY = String(Math.max(0, Number(event.data.y) || 0));
+});
+
+// Thumbnails stay script-free and same-origin; links in them are cancelled here.
 function freezeFrame(frame) {
   try {
     const doc = frame.contentDocument;
@@ -334,8 +355,8 @@ function cardMarkup(round, system) {
       <span class="arena-status" data-status></span>
     </header>
     <div class="arena-frame" data-device="${round.device === "web" ? "web" : "mobile"}">
-      <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" class="is-front" data-frame></iframe>
-      <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" tabindex="-1" aria-hidden="true" data-frame></iframe>
+      <iframe sandbox="allow-scripts" title="${escapeHtml(system.name)}" class="is-front" data-frame></iframe>
+      <iframe sandbox="allow-scripts" title="${escapeHtml(system.name)}" tabindex="-1" aria-hidden="true" data-frame></iframe>
       <p class="arena-frame-message" data-message hidden></p>
     </div>
     <div class="arena-colors" data-colors hidden>
@@ -455,10 +476,6 @@ function renderCard(round, systemId) {
   $("[data-retry]", card).hidden = !(result.status === "error" || result.status === "cut");
 }
 
-// Two stacked frames per card: the next version loads in the hidden one and is
-// swapped in once loaded, with the visitor's scroll position carried over, so a
-// preview never flashes blank or jumps to the top while a design streams in.
-// The frames allow same-origin access (for the scroll position) but no scripts.
 function renderSwitch(round, systemId, card, result) {
   const shown = shownSystem(round) === systemId;
   card.classList.toggle("is-shown", shown);
@@ -485,6 +502,10 @@ function showSystem(round, systemId, focus = false) {
   if (focus) $(`[data-switch="${round.id}:${systemId}"]`)?.focus();
 }
 
+// Two stacked frames per card: the next version loads in the hidden one and is
+// swapped in once loaded, with the scroll position (reported by the preview
+// guard) restored, so a preview never flashes blank or jumps to the top while
+// a design streams in.
 function paintFrame(round, systemId, force = false) {
   const card = $(`[data-card="${round.id}:${systemId}"]`);
   const result = round.results[systemId];
@@ -496,11 +517,10 @@ function paintFrame(round, systemId, force = false) {
   const [first, second] = card.querySelectorAll("[data-frame]");
   const front = first.classList.contains("is-front") ? first : second;
   const back = front === first ? second : first;
-  let scrollY = 0;
-  try { scrollY = front.contentWindow?.scrollY || 0; } catch {}
+  const scrollY = Number(front.dataset.scrollY || 0);
   back.onload = () => {
-    freezeFrame(back);
-    try { back.contentWindow.scrollTo(0, scrollY); } catch {}
+    back.dataset.scrollY = String(scrollY);
+    if (scrollY) back.contentWindow?.postMessage({ arena: "restore", y: scrollY }, "*");
     back.classList.add("is-front");
     back.removeAttribute("aria-hidden");
     back.removeAttribute("tabindex");
@@ -508,7 +528,7 @@ function paintFrame(round, systemId, force = false) {
     front.setAttribute("aria-hidden", "true");
     front.setAttribute("tabindex", "-1");
   };
-  back.srcdoc = html || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
+  back.srcdoc = guarded(html) || "<!doctype html><html><body style=\"margin:0;background:#fafafa\"></body></html>";
 }
 function schedulePaint(round, systemId) {
   const key = `${round.id}:${systemId}`;
@@ -999,8 +1019,7 @@ document.addEventListener("change", (event) => onCustomColor(event, true));
 
 function openDialog(title, frameTitle, html, roundDevice) {
   $("[data-dialog-title]").textContent = title;
-  $("[data-dialog-frame]").onload = (event) => freezeFrame(event.target);
-  $("[data-dialog-frame]").srcdoc = cleanHtml(html);
+  $("[data-dialog-frame]").srcdoc = guarded(cleanHtml(html));
   $("[data-dialog-frame]").title = frameTitle;
   setDialogSize(roundDevice === "web" ? 1280 : roundDevice === "mobile" ? 390 : window.innerWidth < 800 ? 390 : 1280);
   $("[data-dialog]").showModal();

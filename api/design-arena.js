@@ -176,7 +176,8 @@ You produce ONE complete, self-contained HTML document for the screen the user d
 
 Output rules:
 - Reply with the HTML document only: start with <!doctype html> and end with </html>. No markdown fences, no explanation.
-- All CSS goes in one <style> element. Do not include any <script>; the preview runs without JavaScript, so use CSS for hover and focus states.
+- All CSS goes in one <style> element.
+- Make the screen interactive like a real prototype: add ONE small inline <script> at the end of <body> (plain JavaScript, about 80 lines at most) so controls work: tabs and segmented controls switch, switches and checkboxes toggle, menus, dropdowns, modals and drawers open and close, accordions expand, carousels move, forms show validation, and every button gives visible feedback (for actions with no real target, such as 下载简历 / Download CV, show a small toast like 「简历下载已开始（演示）」). Prefer native controls (checkbox switches, <details>) where they are enough. No external scripts, no network requests (fetch, XHR, WebSocket), no alert/confirm/prompt, no storage APIs, no timers that run forever.
 - You may load only Google Fonts with a <link> tag, and photos from the list below. No other external files.
 - Where a real photo makes the screen better (avatars, food, products, places, hero images), use <img> from the photo list below, choosing ones whose description fits; set width/height or aspect-ratio, object-fit: cover and a meaningful alt. Change the w= value to the size you need. Never invent other image URLs. Draw icons, charts and illustrations with inline SVG or CSS.
 - Give every button and link visible :hover, :active (pressed) and :focus-visible states, so the design feels clickable even without JavaScript.
@@ -230,14 +231,16 @@ export function buildRequest(body) {
   };
 }
 
-// Strip anything before <!doctype / <html and drop script elements, as defense
-// in depth: the page also renders designs in a sandboxed iframe without scripts.
+// Strip anything before <!doctype / <html and drop external scripts, meta refresh
+// and <base>, as defense in depth for the sandboxed previews.
 export function cleanHtml(text) {
   const start = text.search(/<!doctype html|<html/i);
   let html = start >= 0 ? text.slice(start) : text;
   const end = html.toLowerCase().lastIndexOf("</html>");
   if (end >= 0) html = html.slice(0, end + "</html>".length);
-  return html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
+  // Inline scripts stay (previews run them in an isolated sandbox with a strict
+  // CSP); external scripts never load.
+  return html.replace(/<script\b[^>]*\bsrc\s*=[^>]*>[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
 }
 
 export default async function handler(req, res) {
