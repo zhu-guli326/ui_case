@@ -12,7 +12,7 @@ Last updated: 2026-12-01
 
 ## Page goal
 
-Let a visitor see how the same screen looks in several design systems (Material 3, Ant Design, shadcn/ui, Apple HIG, Fluent 2, Carbon, Chakra UI, Element Plus), choose the direction that fits, and converge on a design by chatting, ending with HTML they can copy or download.
+Let a visitor see how the same screen looks in several of 18 design systems (from Material 3, Apple HIG and Ant Design to TDesign, Arco, Semi, WeUI, Vant, HarmonyOS, Polaris, Primer, Atlassian and Bootstrap), choose the direction that fits, and converge on a design by chatting, ending with HTML they can copy or download.
 
 ## Core user task
 
@@ -27,7 +27,7 @@ A visitor should be able to:
 ## Core functions
 
 - Composer (rounded, ChatGPT-like): auto-growing text field; Enter sends, Shift+Enter adds a line, never while an IME is composing; attach button for a screenshot with a thumbnail and remove button; design-system menu; round send button that turns into a stop button while designs generate.
-- Design-system menu: a pill showing the chosen systems' colors and names opens a popover with the 8 systems (`material3`, `antd`, `shadcn`, `apple`, `fluent`, `carbon`, `chakra`, `elementplus`) as toggle cards with swatches, maker and a one-line description. At least 1 and at most 3; a 4th pick is refused with a hint. Selection keeps catalog order and is saved in `sessionStorage` (`ondesign-arena-systems`). Each message uses the systems chosen when it is sent.
+- Design-system menu: a pill showing the chosen systems' colors and names opens a popover with the 18 systems in three groups: International (`material3`, `apple`, `fluent`, `carbon`, `shadcn`, `chakra`, `polaris`, `primer`, `atlassian`, `bootstrap`), China (`antd`, `elementplus`, `arco`, `tdesign`, `semi`) and Mobile (`weui`, `vant`, `harmonyos`) as toggle cards with swatches, maker and a one-line description. At least 1 and at most 3; a 4th pick is refused with a hint. Selection keeps catalog order and is saved in `sessionStorage` (`ondesign-arena-systems`). Each message uses the systems chosen when it is sent.
 - Screenshots are redrawn in the browser as a JPEG at most 1,600 px on the long side (smaller if needed to stay under about 3.4 MB as base64) and sent as an image input; files over 15 MB or that can't be decoded are refused with a message.
 - Thread: the visitor's message on the right (screenshot thumbnail and text); the reply under an ONDesign avatar with one line of text and one card per system. Cards stream in parallel and show status (waiting, generating with a live character count, done, cut off, failed), retry for a failed or cut-off card, and icon tools for enlarge (390 / 768 / 1280 px), copy code and download HTML.
 - Web / Phone switch in the composer (default Web, saved in `sessionStorage` as `ondesign-arena-device`, stored with each round). The request sends `device`; the server tells the model to design a 1280px desktop website (top nav or sidebar, multi-column, still adapting to 390px; Apple HIG in its web/macOS look) or a 390px phone app screen. Web rounds are previewed at a real 1280px width scaled down to the card (re-fit with a ResizeObserver), and enlarge opens at 1280; phone rounds render at the card's width and enlarge at 390.
@@ -48,7 +48,8 @@ A visitor should be able to:
 ## Interaction rules
 
 - Generated designs render only in `iframe sandbox=""` (no scripts, no same-origin access). The server and the page both strip `<script>` elements; the model is told to use CSS only.
-- The model may load Google Fonts and nothing else external; imagery is CSS or inline SVG.
+- The model may load Google Fonts and real photos from the checked Unsplash list in `api/_lib/photos.js` (topic, URL and description per photo; free under the Unsplash License, hotlinked from images.unsplash.com). It must not invent other image URLs; icons, charts and illustrations are inline SVG or CSS. Add photos only after checking that the link loads and shows what the description says.
+- Every button and link gets visible :hover, :active and :focus-visible states. Previews are static (no scripts), so clicking a button shows its pressed state but does not navigate or open anything.
 - Preview frames repaint about every 0.7 s while text streams, and once when a card finishes.
 - A trailer comment `<!--arena:done|length|…-->` tells the page whether a design finished or was cut off; the page removes it from the HTML.
 - Conversations (messages, screenshots, designs, the pick) live in the tab's `sessionStorage` (`ondesign-arena-session`, `{ conversations, activeId }`; the older array-of-rounds format is read as one conversation). When storage is full, the oldest other conversations are dropped first, then stored screenshots. A reload marks interrupted cards as cut off or failed so they can be retried.

@@ -22,16 +22,28 @@ const PAINT_MS = 700;
 const MARK = "./assets/branding/ondesign-mark.png";
 
 // The ids match DESIGN_SYSTEMS in api/design-arena.js.
+// group: "global" | "china" | "mobile" (headings in the picker).
 const SYSTEMS = [
-  { id: "material3", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
-  { id: "antd", name: "Ant Design", org: "Ant Group", swatches: ["#1677FF", "#52C41A", "#FAAD14", "#F5F5F5"], zh: "企业级后台：紧凑、信息密度高、蓝色主色", en: "Enterprise apps: compact, dense, blue primary" },
-  { id: "shadcn", name: "shadcn/ui", org: "shadcn", swatches: ["#09090B", "#71717A", "#E4E4E7", "#FFFFFF"], zh: "黑白极简：细边框卡片、克制的颜色", en: "Monochrome minimal: hairline cards, restrained color" },
-  { id: "apple", name: "Apple HIG", org: "Apple", swatches: ["#007AFF", "#34C759", "#FF9500", "#F2F2F7"], zh: "iOS 原生风格：大标题、分组列表、系统蓝", en: "Native iOS: large titles, grouped lists, system blue" },
-  { id: "fluent", name: "Fluent 2", org: "Microsoft", swatches: ["#0F6CBD", "#EBF3FC", "#242424", "#FAFAFA"], zh: "Segoe 字体、柔和层次、品牌蓝", en: "Segoe type, soft depth, brand blue" },
-  { id: "carbon", name: "Carbon", org: "IBM", swatches: ["#0F62FE", "#161616", "#F4F4F4", "#DA1E28"], zh: "直角、IBM Plex 字体、严谨网格", en: "Square corners, IBM Plex, a strict grid" },
-  { id: "chakra", name: "Chakra UI", org: "Chakra", swatches: ["#3182CE", "#319795", "#805AD5", "#1A202C"], zh: "友好的圆角、清晰的间距与阴影", en: "Friendly radii, clear spacing and shadows" },
-  { id: "elementplus", name: "Element Plus", org: "Element", swatches: ["#409EFF", "#67C23A", "#E6A23C", "#F56C6C"], zh: "中后台常用：表单、表格、蓝色主色", en: "Admin staple: forms, tables, blue primary" },
+  { id: "material3", group: "global", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
+  { id: "apple", group: "global", name: "Apple HIG", org: "Apple", swatches: ["#007AFF", "#34C759", "#FF9500", "#F2F2F7"], zh: "苹果原生风格：大标题、分组列表、系统蓝", en: "Apple native: large titles, grouped lists, system blue" },
+  { id: "fluent", group: "global", name: "Fluent 2", org: "Microsoft", swatches: ["#0F6CBD", "#EBF3FC", "#242424", "#FAFAFA"], zh: "Segoe 字体、柔和层次、品牌蓝", en: "Segoe type, soft depth, brand blue" },
+  { id: "carbon", group: "global", name: "Carbon", org: "IBM", swatches: ["#0F62FE", "#161616", "#F4F4F4", "#DA1E28"], zh: "直角、IBM Plex 字体、严谨网格", en: "Square corners, IBM Plex, a strict grid" },
+  { id: "shadcn", group: "global", name: "shadcn/ui", org: "shadcn", swatches: ["#09090B", "#71717A", "#E4E4E7", "#FFFFFF"], zh: "黑白极简：细边框卡片、克制的颜色", en: "Monochrome minimal: hairline cards, restrained color" },
+  { id: "chakra", group: "global", name: "Chakra UI", org: "Chakra", swatches: ["#3182CE", "#319795", "#805AD5", "#1A202C"], zh: "友好的圆角、清晰的间距与阴影", en: "Friendly radii, clear spacing and shadows" },
+  { id: "polaris", group: "global", name: "Polaris", org: "Shopify", swatches: ["#303030", "#29845A", "#F1F1F1", "#005BD3"], zh: "电商后台：黑色主按钮、立体卡片、状态徽章", en: "Commerce admin: black buttons, bevelled cards, status badges" },
+  { id: "primer", group: "global", name: "Primer", org: "GitHub", swatches: ["#1F883D", "#0969DA", "#8250DF", "#F6F8FA"], zh: "开发者风格：细边框盒子、绿色主按钮、标签", en: "Developer style: bordered boxes, green primary, labels" },
+  { id: "atlassian", group: "global", name: "Atlassian", org: "Atlassian", swatches: ["#0C66E4", "#22A06B", "#6E5DC6", "#F7F8F9"], zh: "协作工具：看板卡片、状态标签、蓝色主色", en: "Team tools: board cards, lozenges, bold blue" },
+  { id: "bootstrap", group: "global", name: "Bootstrap 5", org: "Bootstrap", swatches: ["#0D6EFD", "#198754", "#DC3545", "#F8F9FA"], zh: "经典网页：导航栏、栅格、卡片和表单", en: "Classic web: navbar, grid, cards and forms" },
+  { id: "antd", group: "china", name: "Ant Design", org: "Ant Group", swatches: ["#1677FF", "#52C41A", "#FAAD14", "#F5F5F5"], zh: "企业级后台：紧凑、信息密度高、蓝色主色", en: "Enterprise apps: compact, dense, blue primary" },
+  { id: "elementplus", group: "china", name: "Element Plus", org: "Element", swatches: ["#409EFF", "#67C23A", "#E6A23C", "#F56C6C"], zh: "中后台常用：表单、表格、蓝色主色", en: "Admin staple: forms, tables, blue primary" },
+  { id: "arco", group: "china", name: "Arco Design", org: "ByteDance", swatches: ["#165DFF", "#00B42A", "#FF7D00", "#F2F3F5"], zh: "字节系后台：简洁蓝、浅灰填充、4px 圆角", en: "ByteDance admin: clean blue, grey fills, 4px radius" },
+  { id: "tdesign", group: "china", name: "TDesign", org: "Tencent", swatches: ["#0052D9", "#2BA471", "#E37318", "#F3F3F3"], zh: "腾讯企业风格：深蓝品牌色、规整的中后台", en: "Tencent enterprise: deep brand blue, orderly admin" },
+  { id: "semi", group: "china", name: "Semi Design", org: "Douyin", swatches: ["#0064FA", "#3BB346", "#FC8800", "#F7F8FA"], zh: "抖音系：浅色填充按钮、柔和阴影、圆润卡片", en: "Douyin style: light-fill buttons, soft shadows, round cards" },
+  { id: "weui", group: "mobile", name: "WeUI", org: "WeChat", swatches: ["#07C160", "#576B95", "#FA5151", "#EDEDED"], zh: "微信风格：绿色主按钮、分组列表、灰色底", en: "WeChat style: green buttons, grouped cells, grey page" },
+  { id: "vant", group: "mobile", name: "Vant", org: "Youzan", swatches: ["#1989FA", "#EE0A24", "#07C160", "#F7F8FA"], zh: "移动电商：商品卡、红色价格、圆形按钮", en: "Mobile commerce: goods cards, red prices, round buttons" },
+  { id: "harmonyos", group: "mobile", name: "HarmonyOS", org: "Huawei", swatches: ["#0A59F7", "#41BA41", "#ED6F21", "#F1F3F5"], zh: "鸿蒙风格：大圆角卡片、胶囊按钮、服务卡片", en: "HarmonyOS: large rounded cards, capsule buttons, widgets" },
 ];
+const GROUPS = ["global", "china", "mobile"];
 const DEFAULT_SYSTEMS = ["material3", "antd", "shadcn"];
 // Main-color switch under each finished card; null keeps the system's own color.
 const PALETTE = [null, "#2563EB", "#16A34A", "#0D9488", "#EA580C", "#DB2777", "#7C3AED"];
@@ -65,6 +77,7 @@ const copy = {
     placeholderRefine: (name) => `告诉我这版 ${name} 要怎么改…`,
     dropHint: "松开即可上传截图",
     systemsLabel: "选择要对比的设计系统",
+    groups: { global: "国际", china: "国内", mobile: "移动端" },
     deviceWeb: "网页",
     deviceMobile: "手机",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
@@ -134,6 +147,7 @@ const copy = {
     placeholderRefine: (name) => `Tell me what to change in this ${name} version…`,
     dropHint: "Drop to upload the screenshot",
     systemsLabel: "Choose the design systems to compare",
+    groups: { global: "International", china: "China", mobile: "Mobile" },
     deviceWeb: "Web",
     deviceMobile: "Phone",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
@@ -468,7 +482,7 @@ function renderComposer() {
 function renderPicker() {
   const text = t();
   const full = selectedSystems.length >= MAX_SYSTEMS;
-  $("[data-systems]").innerHTML = SYSTEMS.map((system) => {
+  const card = (system) => {
     const on = selectedSystems.includes(system.id);
     const blocked = !on && full;
     return `<button type="button" class="arena-system" data-system="${system.id}" aria-pressed="${on}"${blocked ? ` aria-disabled="true" title="${escapeHtml(text.systemsLimit)}"` : ""}>
@@ -477,7 +491,8 @@ function renderPicker() {
       <span class="arena-system-desc">${escapeHtml(system[language])}</span>
       <span class="arena-system-check" aria-hidden="true">${on ? "✓" : ""}</span>
     </button>`;
-  }).join("");
+  };
+  $("[data-systems]").innerHTML = GROUPS.map((group) => `<p class="arena-systems-group">${escapeHtml(text.groups[group])}</p>${SYSTEMS.filter((system) => system.group === group).map(card).join("")}`).join("");
   $("[data-systems-hint]").textContent = text.systemsHint(selectedSystems.length);
   const chosen = selectedSystems.map(systemById);
   $("[data-systems-dots]").innerHTML = chosen.map((system) => `<i style="background:${system.swatches[0]}"></i>`).join("");

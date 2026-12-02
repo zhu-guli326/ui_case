@@ -10,6 +10,7 @@
 //
 // DeepSeek access, guards and streaming live in api/_lib/deepseek.js.
 import { createRateLimiter, guard, readImage, streamCompletion } from "./_lib/deepseek.js";
+import { PHOTO_PROMPT } from "./_lib/photos.js";
 
 export { setFetchForTesting } from "./_lib/deepseek.js";
 
@@ -88,6 +89,86 @@ Type: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft
 Shape and size: radius 4px (small 2px, round 20px for round buttons, circle for icon buttons); component height 32px (large 40px, small 24px); light shadow 0 0 12px rgba(0,0,0,0.12) on popovers and cards that are set to always show shadow.
 Components: admin layout with an el-menu side bar (often dark #304156 or white) and a header with breadcrumb; el-card with a header divided by a border; buttons primary / success / plain / text / link; el-table with #F5F7FA header row and stripe option; el-form with right-aligned labels; el-tag (light tinted); el-pagination; el-steps; el-tabs (card or border-card); simple outline icons drawn with inline SVG.`,
   },
+  arco: {
+    name: "Arco Design (ByteDance)",
+    spec: `Arco Design (default light theme).
+Color: primary arcoblue-6 #165DFF (hover #4080FF, active #0E42D2, light #E8F3FF), success #00B42A, warning #FF7D00, danger #F53F3F, link #165DFF; text #1D2129 (title), #4E5969 (body), #86909C (secondary), #C9CDD4 (disabled); border #E5E6EB; fill #F2F3F5 / #F7F8FA; white containers.
+Type: Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif. Base 14px / 22px; titles 20px / 16px weight 500; small 12px.
+Shape and size: radius 2px small, 4px default (buttons, inputs), 8px cards and modals; control heights 32px (24 mini, 28 small, 36 large); 4px spacing grid; light shadow 0 4px 10px rgba(0,0,0,0.1) on popups.
+Components: layout with a white side menu and a header; cards with a bordered title row; primary / secondary (light grey fill) / outline / text buttons; tables with #F2F3F5 header; tags with light fills; statistics; steps; tabs with a blue line; form items with labels on the left; Arco-style line icons drawn with inline SVG.`,
+  },
+  tdesign: {
+    name: "TDesign (Tencent)",
+    spec: `TDesign (Tencent, default light theme).
+Color: brand #0052D9 (hover #366EF4, active #003CAB, light #F2F3FF), success #2BA471, warning #E37318, error #D54941; text rgba(0,0,0,0.9) primary, rgba(0,0,0,0.6) secondary, rgba(0,0,0,0.4) placeholder; border #DCDCDC, component stroke #E7E7E7; page background #F3F3F3; containers #FFFFFF; gray fills #F3F3F3 / #EEEEEE.
+Type: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif. Body 14px / 22px; titles 20px / 28px and 16px / 24px weight 600; small 12px / 20px.
+Shape and size: radius 3px small, 6px default (buttons, inputs, cards), 9px large, 12px extra large; control heights 32px (24 small, 40 large); 4px base spacing (8, 12, 16, 24); shadows 0 3px 14px 2px rgba(0,0,0,0.05) on floating layers.
+Components: enterprise layout with a dark or white side navigation and a top header; cards; primary / outline / dashed / text / variant base buttons; tables with zebra or bordered rows; tags (light, outline); steps; tabs with a sliding brand bar; dialogs; TDesign-style line icons drawn with inline SVG.`,
+  },
+  semi: {
+    name: "Semi Design (Douyin)",
+    spec: `Semi Design (Douyin / ByteDance, default light theme).
+Color: primary #0064FA (hover #0062D6, light rgba(0,100,250,0.1)), secondary #0095EE, tertiary #6B7075, success #3BB346, warning #FC8800, danger #F93920; text #1C1F23 (0), rgba(28,31,35,0.8) (1), rgba(28,31,35,0.62) (2), rgba(28,31,35,0.35) (3); border rgba(28,31,35,0.08); fill rgba(46,50,56,0.05) / 0.09 / 0.13; background #FFFFFF, page #F7F8FA.
+Type: Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif. Body 14px / 20px; headings 32 / 28 / 24 / 20 / 18 / 16px weight 600; small 12px.
+Shape and size: radius 3px extra small, 6px small (buttons, inputs), 12px medium (cards), 16px large; control heights 32px (24 small, 40 large); 4px spacing grid; soft shadows 0 0 1px rgba(0,0,0,0.3), 0 4px 14px rgba(0,0,0,0.1) on popovers.
+Components: Semi layout with a collapsible side Nav and header; cards with shadow on hover; solid / light (tinted fill) / borderless buttons; tables; tags (light fills); banners; tabs (line, card, button); avatars; Semi-style line icons drawn with inline SVG.`,
+  },
+  weui: {
+    name: "WeUI (WeChat)",
+    spec: `WeUI, the WeChat design language (light mode).
+Color: brand green #07C160 (active #06AD56), link blue #576B95, warning red #FA5151, orange #FA9D3B; text rgba(0,0,0,0.9) primary, rgba(0,0,0,0.55) secondary, rgba(0,0,0,0.3) placeholder; page background #EDEDED, grouped cells #FFFFFF, separator rgba(0,0,0,0.1); button default background #F2F2F2.
+Type: system font (-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif). Body 17px; secondary 14px; small 12px; navigation title 17px weight 500.
+Shape and size: buttons 48px tall with 8px radius and 17px weight 500 labels, usually full width with 16px side margins (primary green, default grey, warn red text); cells 56px rows in white groups on the grey page with hairline separators inset 16px; group titles 14px grey above groups; cards 12px radius; icons 24px.
+Components: WeChat-style top bar (title centered, back arrow), cell lists with arrows and secondary values, switch (green when on), msg page (large icon, title, description, buttons), action sheet, dialogs with two text buttons separated by a hairline, toast in a dark rounded square, tab bar with green selected icon and label.`,
+  },
+  vant: {
+    name: "Vant (Youzan mobile)",
+    spec: `Vant 4 (Youzan mobile UI, light theme).
+Color: primary #1989FA, success #07C160, danger #EE0A24, warning #FF976A, orange-red #EE0A24 for prices; text #323233, secondary #969799, disabled #C8C9CC; border #EBEDF0; page background #F7F8FA; cells #FFFFFF.
+Type: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif. Base 14px; cells 14px with 24px line height; titles 16px weight 500; prices bold with a smaller ¥ sign; small 12px.
+Shape and size: radius 2px small, 4px default, 8px large (cards, popups top corners 16px), round 999px for buttons; buttons 44px (normal), 32px small, round or square; nav bar 46px; tab bar 50px; cells 44px with 16px padding; goods cards with image left and price red.
+Components: NavBar, Cell groups (inset rounded variant), Grid of icon entries, Swipe banner, Tabs with an underline, Tag (plain, mark), Card for goods, Coupon list, SubmitBar (price left, red round button right), ActionBar, Stepper, Badge dots on icons, Tabbar; simple line icons drawn with inline SVG.`,
+  },
+  harmonyos: {
+    name: "HarmonyOS Design (Huawei)",
+    spec: `HarmonyOS Design (light mode).
+Color: brand blue #0A59F7, emphasis text #0A59F7; text #182431 primary, rgba(24,36,49,0.6) secondary, rgba(24,36,49,0.4) tertiary; background #F1F3F5, cards #FFFFFF; divider rgba(0,0,0,0.05); success #41BA41, warning #ED6F21, alert #E84026.
+Type: "HarmonyOS Sans", "HarmonyOS Sans SC", -apple-system, "PingFang SC", sans-serif. Large title 30px bold, title 20px weight 500, body 16px, secondary 14px, caption 12px.
+Shape and size: large rounded cards 16–24px radius on the grey background with 16px margins; capsule buttons 40px tall (filled blue or light grey with blue text); list rows 48–64px inside cards; service widgets in a grid with rounded corners; generous 12–16px gaps.
+Components: page title bar with a large title, rounded search field, service cards / widgets, grouped list cards with toggles and arrows, capsule tabs, bottom tab bar with icon and label, floating blue round button; clean line icons drawn with inline SVG.`,
+  },
+  polaris: {
+    name: "Shopify Polaris",
+    spec: `Shopify Polaris (current admin design).
+Color: primary buttons near-black #303030 with a subtle top highlight; text #303030, secondary #616161, disabled #B5B5B5; page background #F1F1F1; cards #FFFFFF; border #E3E3E3; success #29845A (light #CDFEE1), caution #FFB800, critical #E51C00 (light #FEE9E8), info #00A0AC; link / interactive blue #005BD3.
+Type: Inter, -apple-system, "Segoe UI", Roboto, sans-serif. Body 13px / 20px (bodyMd); headings 20px (headingLg) / 14px (headingSm) weight 650; small 12px.
+Shape and size: cards 12px radius with a soft bevel shadow (0 1px 0 rgba(26,26,26,0.07), inset 0 -1px 0 rgba(0,0,0,0.13)); buttons and inputs 8px radius, 28–32px tall; badges pill shaped with light tinted fills; 12–16px card padding; dense admin layout.
+Components: admin frame with a top bar and a left navigation on light grey, page header with title and actions, cards (Card, LegacyCard), IndexTable / DataTable with checkboxes, badges for status (Paid, Fulfilled), filters with search, empty states, tabs, banner; Polaris-style icons drawn with inline SVG.`,
+  },
+  primer: {
+    name: "GitHub Primer",
+    spec: `GitHub Primer (light theme).
+Color: accent / links #0969DA, primary button green #1F883D (hover #1A7F37) with white text, danger #CF222E, attention #9A6700, done purple #8250DF; text #1F2328, muted #59636E; borders #D1D9E0 (muted #D1D9E0B3); canvas #FFFFFF, subtle #F6F8FA; header dark #24292F.
+Type: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; mono ui-monospace, SFMono-Regular. Body 14px / 1.5; titles 32 / 24 / 20 / 16px weight 600; small 12px.
+Shape and size: radius 6px for buttons, inputs and boxes (12px for larger dialogs); buttons 32px tall (28 small); 1px borders everywhere; boxes with a grey header row (#F6F8FA) and hairline rows; spacing 4 / 8 / 16 / 24px.
+Components: header bar, UnderlineNav tabs with counters, Box lists with rows, Labels (pill outlines with colored text), state labels (Open green, Merged purple), avatars, buttons (default grey, primary green, danger), BranchName chips, timeline, octicon-style line icons drawn with inline SVG.`,
+  },
+  atlassian: {
+    name: "Atlassian Design System",
+    spec: `Atlassian Design System (light theme, as in Jira and Confluence).
+Color: brand / selected #0C66E4 (bold blue), subtle blue background #E9F2FF; text #172B4D, subtle #44546F, subtlest #626F86; neutral backgrounds #F7F8F9 / #F1F2F4; border rgba(9,30,66,0.14); success #22A06B, warning #E2B203, danger #C9372C, discovery purple #6E5DC6.
+Type: "Atlassian Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif. Body 14px / 20px; headings 24 / 20 / 16px weight 653; small 12px.
+Shape and size: radius 3–4px for buttons and inputs, 8px for cards and modals; buttons 32px tall (primary bold blue, default subtle grey, subtle text); lozenges (small uppercase status pills 11px bold); 8px spacing grid.
+Components: top navigation with product switcher, sidebar navigation, board columns with issue cards (avatar, priority icon, story points), tables, lozenges, avatars, inline edit fields, flags (toasts), tabs; Atlassian-style icons drawn with inline SVG.`,
+  },
+  bootstrap: {
+    name: "Bootstrap 5",
+    spec: `Bootstrap 5 (default theme).
+Color: primary #0D6EFD, secondary #6C757D, success #198754, danger #DC3545, warning #FFC107, info #0DCAF0; body text #212529, secondary text rgba(33,37,41,0.75); border #DEE2E6; light #F8F9FA; dark #212529.
+Type: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif. Base 16px / 1.5; headings h1 40px … h5 20px weight 500; display headings for heroes; lead paragraphs 20px weight 300; small 14px.
+Shape and size: radius 0.375rem (6px) default, 0.25rem small, 0.5rem large, pill 50rem; buttons 38px tall (31 small, 48 large); inputs 38px; 12-column grid with 24px gutters; spacing scale 4 / 8 / 16 / 24 / 48px.
+Components: navbar (light or dark), hero / jumbotron, cards with header and footer, list groups, badges, alerts, buttons (solid and outline), forms with floating labels, tables (striped, hover), pagination, breadcrumbs, accordions; Bootstrap Icons-style line icons drawn with inline SVG.`,
+  },
 };
 
 const SYSTEM_PROMPT = `You are a senior product designer and front-end engineer working in the ONDesign design arena.
@@ -96,11 +177,16 @@ You produce ONE complete, self-contained HTML document for the screen the user d
 Output rules:
 - Reply with the HTML document only: start with <!doctype html> and end with </html>. No markdown fences, no explanation.
 - All CSS goes in one <style> element. Do not include any <script>; the preview runs without JavaScript, so use CSS for hover and focus states.
-- You may load only Google Fonts with a <link> tag. No other external files, no images from the web: draw imagery with CSS gradients, shapes or inline SVG.
+- You may load only Google Fonts with a <link> tag, and photos from the list below. No other external files.
+- Where a real photo makes the screen better (avatars, food, products, places, hero images), use <img> from the photo list below, choosing ones whose description fits; set width/height or aspect-ratio, object-fit: cover and a meaningful alt. Change the w= value to the size you need. Never invent other image URLs. Draw icons, charts and illustrations with inline SVG or CSS.
+- Give every button and link visible :hover, :active (pressed) and :focus-visible states, so the design feels clickable even without JavaScript.
 - Use realistic content in the user's language (Chinese or English as stated). No lorem ipsum.
 - Make it responsive: it must look right at 390px and at 1280px wide, without horizontal scrolling.
 - Keep it focused: one screen, at most about 350 lines.
-- Follow the design system's colors, type, shapes and components exactly; it should be recognizable as that system at a glance.`;
+- Follow the design system's colors, type, shapes and components exactly; it should be recognizable as that system at a glance.
+
+Photo list (Unsplash, free to use):
+${PHOTO_PROMPT}`;
 
 // Returns { systemId, messages } for DeepSeek, or a string error code.
 export function buildRequest(body) {

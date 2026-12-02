@@ -168,6 +168,7 @@ The route-to-requirement mapping is not repeated here; resolve it through `docs/
 ### Shared AI helpers
 
 - `api/_lib/deepseek.js` owns DeepSeek access for every `/api/*` function: guards, rate limit, image validation and streaming. Do not copy these into a function.
+- `api/_lib/photos.js` owns the checked Unsplash photo list the arena model may use; only add photos whose link and subject were checked.
 - `src/core/media/screenshot.js` owns screenshot downscaling and paste/drop helpers for the AI pages.
 
 ### Info pages
