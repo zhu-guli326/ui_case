@@ -16,7 +16,6 @@ const DEVICE_KEY = "ondesign-arena-device";
 // Web designs are previewed at this width and scaled down to fit their card.
 const WEB_WIDTH = 1280;
 const MAX_SYSTEMS = 3;
-const MAX_FEEDBACK = 8; // matches MAX_FEEDBACK in api/design-arena.js
 const MAX_CONVERSATIONS = 8;
 const PAINT_MS = 700;
 const MARK = "./assets/branding/ondesign-mark.png";
@@ -74,7 +73,7 @@ const copy = {
     historyEmpty: "你的设计会显示在这里，关闭标签页后清除。",
     promptLabel: "描述你想设计的界面",
     placeholder: "描述一个界面，或粘贴、拖入一张截图…",
-    placeholderRefine: (name) => `告诉我这版 ${name} 要怎么改…`,
+    placeholderRefine: (name) => `告诉我 ${name} 这版还要怎么改…`,
     dropHint: "松开即可上传截图",
     systemsLabel: "选择要对比的设计系统",
     groups: { global: "国际", china: "国内", mobile: "移动端" },
@@ -98,13 +97,17 @@ const copy = {
     imageOnly: "按这张截图设计这个界面。",
     untitled: "截图设计",
     working: (names) => `正在按 ${names} 生成…`,
-    answered: (names) => `按 ${names} 各生成了一版。选一个最接近的，再告诉我怎么改。`,
-    context: (name, n) => `修改第 ${n} 轮的 ${name}`,
+    answered: (names) => `按 ${names} 各生成了一版。选一版进入专注优化，之后的修改只作用于它。`,
+    context: (name, n) => `专注优化第 ${n} 轮的 ${name}，其他版本不再继续`,
+    focusContext: (name) => `正在专注优化 ${name}，修改只作用于这一版`,
+    focusedWorking: (name) => `正在按你的修改更新 ${name}…`,
+    focusedLead: (name) => `已按你的修改更新 ${name}。继续说还要改什么。`,
+    exitFocus: "结束专注，回到多版对比",
     round: (n) => `第 ${n} 轮`,
     roundOf: (n, text) => `第 ${n} 轮 · ${text}`,
     status: { waiting: "等待开始", streaming: "正在生成", done: "完成", cut: "生成被截断", error: "生成失败" },
     chars: (n) => `已生成 ${n.toLocaleString()} 字符`,
-    pick: "选这版继续改",
+    pick: "专注优化这版",
     colorLabel: "主色",
     colorNames: ["原色", "蓝", "绿", "青", "橙", "玫红", "紫"],
     colorRegenerate: "黑白风格没有主色可换，会按这个颜色重新生成这一版",
@@ -117,7 +120,6 @@ const copy = {
     download: "下载 HTML",
     retry: "重试",
     close: "关闭",
-    maxRounds: "这一版已经改了很多次了。可以下载喜欢的版本，或者开始新设计。",
     imageTooBig: "图片太大了，请换一张 15 MB 以内的截图。",
     imageUnreadable: "这张图片打不开，请换 PNG、JPG 或 WebP 格式。",
     openHistory: "打开设计记录",
@@ -172,13 +174,17 @@ const copy = {
     imageOnly: "Design the screen in this screenshot.",
     untitled: "Screenshot design",
     working: (names) => `Generating in ${names}…`,
-    answered: (names) => `Here is one version each in ${names}. Pick the closest one, then tell me what to change.`,
-    context: (name, n) => `Changing the ${name} version from round ${n}`,
+    answered: (names) => `Here is one version each in ${names}. Focus on one, and later changes apply to it alone.`,
+    context: (name, n) => `Focusing on the ${name} version from round ${n}; the others stop here`,
+    focusContext: (name) => `Focused on ${name}: changes apply to this version only`,
+    focusedWorking: (name) => `Updating ${name} with your changes…`,
+    focusedLead: (name) => `${name} is updated with your changes. Tell me what else to change.`,
+    exitFocus: "Stop focusing and compare versions again",
     round: (n) => `Round ${n}`,
     roundOf: (n, text) => `Round ${n} · ${text}`,
     status: { waiting: "Waiting", streaming: "Generating", done: "Done", cut: "Cut off", error: "Failed" },
     chars: (n) => `${n.toLocaleString()} characters so far`,
-    pick: "Refine this one",
+    pick: "Focus on this one",
     colorLabel: "Main color",
     colorNames: ["Original", "Blue", "Green", "Teal", "Orange", "Pink", "Purple"],
     colorRegenerate: "This black-and-white style has no main color to swap, so this version is regenerated in that color",
@@ -191,7 +197,6 @@ const copy = {
     download: "Download HTML",
     retry: "Try again",
     close: "Close",
-    maxRounds: "This version has had a lot of changes. Download the one you like, or start a new design.",
     imageTooBig: "That image is too large. Use a screenshot under 15 MB.",
     imageUnreadable: "That image can't be opened. Use a PNG, JPG or WebP.",
     openHistory: "Open design history",
@@ -368,7 +373,7 @@ function turnMarkup(round) {
       <img class="arena-avatar" src="${MARK}" width="322" height="348" alt="">
       <div class="arena-reply-body">
         <p class="arena-reply-lead" data-lead></p>
-        ${round.device === "web" ? switcherMarkup(round, systems) : ""}
+        ${round.device === "web" && systems.length > 1 ? switcherMarkup(round, systems) : ""}
         <div class="arena-cards" data-device="${round.device === "web" ? "web" : "mobile"}" style="--arena-cols: ${systems.length}">${systems.map((system) => cardMarkup(round, system)).join("")}</div>
       </div>
     </div>
@@ -412,7 +417,8 @@ function renderLead(round) {
   if (!node) return;
   const names = roundSystems(round).map((system) => system.name).join(language === "en" ? ", " : "、");
   const working = Object.values(round.results).some((result) => result.status === "streaming" || result.status === "waiting");
-  node.textContent = working ? t().working(names) : t().answered(names);
+  if (round.focused) node.textContent = working ? t().focusedWorking(names) : t().focusedLead(names);
+  else node.textContent = working ? t().working(names) : t().answered(names);
 }
 
 function renderCard(round, systemId) {
@@ -433,6 +439,8 @@ function renderCard(round, systemId) {
   card.classList.toggle("is-picked", picked);
   const pickButton = $("[data-pick]", card);
   pickButton.disabled = !ready;
+  // Focused rounds continue automatically; picking is only for comparisons.
+  pickButton.hidden = Boolean(round.focused);
   pickButton.setAttribute("aria-pressed", String(picked));
   $("[data-pick-label]", card).textContent = picked ? text.picked : text.pick;
   ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, card).disabled = !result.html; });
@@ -452,10 +460,10 @@ function renderCard(round, systemId) {
 // preview never flashes blank or jumps to the top while a design streams in.
 // The frames allow same-origin access (for the scroll position) but no scripts.
 function renderSwitch(round, systemId, card, result) {
-  const tab = $(`[data-switch="${round.id}:${systemId}"]`);
-  if (!tab) return;
   const shown = shownSystem(round) === systemId;
   card.classList.toggle("is-shown", shown);
+  const tab = $(`[data-switch="${round.id}:${systemId}"]`);
+  if (!tab) return;
   tab.setAttribute("aria-selected", String(shown));
   tab.tabIndex = shown ? 0 : -1;
   $("[data-switch-status]", tab).textContent = t().status[result.status];
@@ -525,6 +533,19 @@ function renderHistory() {
   $("[data-topbar-title]").textContent = active()?.title || text.arena;
 }
 
+// The latest finished version of the focused system, which the next message
+// improves (focus starts when a compared version is picked and sent).
+function focusBase(conversation) {
+  const systemId = conversation?.focus;
+  if (!systemId) return null;
+  for (let index = conversation.rounds.length - 1; index >= 0; index -= 1) {
+    const round = conversation.rounds[index];
+    const result = round.results[systemId];
+    if (result?.html && result.status !== "streaming" && result.status !== "waiting") return { round, systemId, result, index };
+  }
+  return null;
+}
+
 function pickedRound() {
   const conversation = active();
   const pick = conversation?.pick;
@@ -535,17 +556,25 @@ function pickedRound() {
 function renderComposer() {
   const text = t();
   const picked = pickedRound();
-  const atLimit = Boolean(picked && picked.round.feedback.length >= MAX_FEEDBACK);
+  const focusId = active()?.focus || null;
+  const target = picked?.systemId || focusId;
   const prompt = $("[data-prompt]");
-  prompt.placeholder = atLimit ? text.maxRounds : picked ? text.placeholderRefine(systemName(picked.systemId)) : text.placeholder;
-  $("[data-context]").hidden = !picked;
+  prompt.placeholder = target ? text.placeholderRefine(systemName(target)) : text.placeholder;
+  $("[data-context]").hidden = !target;
   if (picked) $("[data-context-text]").textContent = text.context(systemName(picked.systemId), picked.index + 1);
+  else if (focusId) $("[data-context-text]").textContent = text.focusContext(systemName(focusId));
+  $("[data-unpick]").setAttribute("aria-label", picked ? (language === "en" ? "Clear pick" : "取消选择") : text.exitFocus);
+  $("[data-unpick]").title = picked ? "" : text.exitFocus;
+  // While focused, the next message always improves that one version, so the
+  // system and Web / Phone choices (which only start comparisons) step aside.
+  $("[data-systems-menu]").hidden = Boolean(focusId && !picked);
+  $(".arena-device").hidden = Boolean(focusId && !picked);
   $("[data-attachment]").hidden = !pendingImage;
   if (pendingImage) $("[data-attachment-image]").src = pendingImage;
   const busy = isBusy();
   const submit = $("[data-submit]");
   submit.dataset.mode = busy ? "stop" : "send";
-  submit.disabled = !busy && (atLimit || (!prompt.value.trim() && !pendingImage));
+  submit.disabled = !busy && !prompt.value.trim() && !pendingImage;
   $("[data-submit-label]").textContent = busy ? text.stop : text.send;
   submit.title = busy ? text.stop : text.send;
 }
@@ -729,7 +758,8 @@ function send() {
   const message = prompt.value.trim();
   if ((!message && !pendingImage) || isBusy()) return;
   const named = deviceFromText(message);
-  if (named && named !== device) {
+  const focusing = Boolean(pickedRound() || active()?.focus);
+  if (!focusing && named && named !== device) {
     setDevice(named);
     toast(named === "web" ? text.switchedWeb : text.switchedMobile);
   }
@@ -740,19 +770,32 @@ function send() {
     store.conversations = store.conversations.slice(0, MAX_CONVERSATIONS);
     store.activeId = conversation.id;
   }
+  // A picked version starts (or moves) the focus; while focused, every message
+  // improves the latest version of that one system. Otherwise: a comparison.
   const picked = pickedRound();
-  if (picked && picked.round.feedback.length >= MAX_FEEDBACK) return;
-  const request = picked
-    ? { prompt: picked.round.prompt, feedback: [...picked.round.feedback, withColor(message || text.imageOnly, picked.round.results[picked.systemId])], base: designHtml(picked.round.results[picked.systemId], picked.systemId), baseSystem: picked.systemId }
-    : { prompt: message || text.imageOnly, feedback: [], base: null, baseSystem: null };
+  const source = picked ? { round: picked.round, systemId: picked.systemId, result: picked.round.results[picked.systemId] } : focusBase(conversation);
+  let request;
+  let systems;
+  let roundDevice = device;
+  if (source) {
+    // The base design already holds earlier changes; keep the last few for context.
+    request = { prompt: source.round.prompt, feedback: [...source.round.feedback, withColor(message || text.imageOnly, source.result)].slice(-4), base: designHtml(source.result, source.systemId), baseSystem: source.systemId };
+    systems = [source.systemId];
+    roundDevice = source.round.device || device;
+    conversation.focus = source.systemId;
+  } else {
+    request = { prompt: message || text.imageOnly, feedback: [], base: null, baseSystem: null };
+    systems = [...selectedSystems];
+  }
   const round = {
     id: uid(),
     text: message,
     image: pendingImage,
     ...request,
-    systems: [...selectedSystems],
-    device,
-    results: Object.fromEntries(selectedSystems.map((id) => [id, { status: "waiting", html: "" }])),
+    systems,
+    device: roundDevice,
+    focused: Boolean(source),
+    results: Object.fromEntries(systems.map((id) => [id, { status: "waiting", html: "" }])),
   };
   conversation.rounds.push(round);
   conversation.pick = null;
@@ -873,7 +916,9 @@ document.addEventListener("click", async (event) => {
     return $(`[data-turn="${data.jump}"]`)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
   }
   if (target.matches("[data-unpick]")) {
-    if (active()) active().pick = null;
+    const conversation = active();
+    if (conversation?.pick) conversation.pick = null;
+    else if (conversation) conversation.focus = null;
     saveStore();
     renderAll();
     return prompt.focus();

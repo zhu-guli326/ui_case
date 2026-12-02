@@ -286,6 +286,8 @@
 .arena-device button svg { width: 16px; height: 16px; }
 .arena-device button[aria-pressed="true"] { background: var(--ds-color-bg-container); color: var(--ds-color-text); box-shadow: var(--ds-shadow-sm); }
 .arena-systems-menu { position: relative; flex: 1; min-width: 0; }
+.arena-device[hidden],
+.arena-systems-menu[hidden] { display: none; }
 .arena-systems-toggle {
   display: inline-flex;
   align-items: center;
