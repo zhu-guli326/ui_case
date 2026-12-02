@@ -134,6 +134,10 @@
 .arena-cards { display: grid; grid-template-columns: repeat(var(--arena-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-4); }
 .arena-cards[style*="--arena-cols: 1"] { max-width: 640px; }
 .arena-cards[style*="--arena-cols: 2"] { max-width: 1040px; }
+/* Web designs are 1280px pages: give each one the full thread width, one per
+   row, so the scaled preview stays readable (about 80–95% of real size). */
+.arena-cards[data-device="web"] { grid-template-columns: minmax(0, 1fr); max-width: none; gap: var(--ds-space-6); }
+.arena-cards[data-device="web"] .arena-frame { height: min(72vh, 680px); }
 .arena-card {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
@@ -411,6 +415,8 @@
   .arena-cards,
   .arena-cards[style] { display: flex; max-width: none; margin-right: calc(-1 * var(--ds-page-gutter-mobile)); padding-right: var(--ds-page-gutter-mobile); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .arena-cards::-webkit-scrollbar { display: none; }
+  .arena-cards[data-device="web"] { display: grid; margin-right: 0; padding-right: 0; overflow: visible; }
+  .arena-cards[data-device="web"] .arena-card { flex: none; }
   .arena-card { flex: 0 0 min(86%, 420px); scroll-snap-align: start; }
   .arena-cards[style*="--arena-cols: 1"] .arena-card { flex-basis: 100%; }
 }

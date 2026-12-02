@@ -338,7 +338,7 @@ function turnMarkup(round) {
       <img class="arena-avatar" src="${MARK}" width="322" height="348" alt="">
       <div class="arena-reply-body">
         <p class="arena-reply-lead" data-lead></p>
-        <div class="arena-cards" style="--arena-cols: ${systems.length}">${systems.map((system) => cardMarkup(round, system)).join("")}</div>
+        <div class="arena-cards" data-device="${round.device === "web" ? "web" : "mobile"}" style="--arena-cols: ${systems.length}">${systems.map((system) => cardMarkup(round, system)).join("")}</div>
       </div>
     </div>
   </section>`;
