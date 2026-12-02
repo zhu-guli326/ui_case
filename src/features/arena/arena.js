@@ -322,7 +322,7 @@ function renderCard(round, systemId) {
   pickButton.setAttribute("aria-pressed", String(picked));
   $("[data-pick-label]", card).textContent = picked ? text.picked : text.pick;
   ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, card).disabled = !result.html; });
-  $("[data-retry]", card).hidden = !((result.status === "error" || result.status === "cut") && !["not_configured", "invalid_key"].includes(result.error));
+  $("[data-retry]", card).hidden = !(result.status === "error" || result.status === "cut");
 }
 
 function paintFrame(round, systemId, force = false) {

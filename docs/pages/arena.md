@@ -50,7 +50,7 @@ A visitor should be able to:
 - A trailer comment `<!--arena:done|length|…-->` tells the page whether a design finished or was cut off; the page removes it from the HTML.
 - Conversations (messages, screenshots, designs, the pick) live in the tab's `sessionStorage` (`ondesign-arena-session`, `{ conversations, activeId }`; the older array-of-rounds format is read as one conversation). When storage is full, the oldest other conversations are dropped first, then stored screenshots. A reload marks interrupted cards as cut off or failed so they can be retried.
 - Escape closes the system menu and the drawer.
-- Without the server function or API key the cards explain that the arena is not switched on; when DeepSeek rejects the key (401/403) they say the key was rejected. Neither offers a retry.
+- Without the server function or API key the cards explain that the arena is not switched on; when DeepSeek rejects the key (401/403) they say the key was rejected. Retry stays available, because the key can be added later.
 - On phones the cards of a reply scroll sideways with snap points instead of stacking.
 - Respect `prefers-reduced-motion`: scrolling to a new turn is instant.
 

@@ -305,8 +305,7 @@ function progressMarkup(turn) {
 
 function errorMarkup(turn) {
   const text = t();
-  const retry = !["not_configured", "invalid_key"].includes(turn.error);
-  return `<div class="taste-error"><p>${escapeHtml(text.errors[turn.error] || text.errors.default)}</p>${retry ? `<button type="button" class="taste-chip" data-retry="${turn.id}">${escapeHtml(text.retry)}</button>` : ""}</div>`;
+  return `<div class="taste-error"><p>${escapeHtml(text.errors[turn.error] || text.errors.default)}</p><button type="button" class="taste-chip" data-retry="${turn.id}">${escapeHtml(text.retry)}</button></div>`;
 }
 
 function scoreTone(value, max) {

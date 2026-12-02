@@ -43,7 +43,7 @@ A visitor should be able to:
 ## Interaction rules
 
 - The thread lives in the tab's `sessionStorage` (`ondesign-taste-session`); when storage is full, older screenshots are dropped first, then older turns. A reload turns an interrupted reply into a retryable error.
-- Failed or unparseable replies show the reason and a retry button, except for a missing or rejected API key.
+- Failed or unparseable replies show the reason and a retry button (also for a missing or rejected API key, which can be fixed later).
 - A non-UI image gets the model's explanation instead of a review.
 - Respect `prefers-reduced-motion`: no pulsing indicators, instant scrolling.
 
