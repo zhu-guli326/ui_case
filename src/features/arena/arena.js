@@ -12,6 +12,9 @@ import { recolor, canRecolor } from "./recolor.js";
 const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
 const SYSTEMS_KEY = "ondesign-arena-systems";
+const DEVICE_KEY = "ondesign-arena-device";
+// Web designs are previewed at this width and scaled down to fit their card.
+const WEB_WIDTH = 1280;
 const MAX_SYSTEMS = 3;
 const MAX_FEEDBACK = 8; // matches MAX_FEEDBACK in api/design-arena.js
 const MAX_CONVERSATIONS = 8;
@@ -62,6 +65,8 @@ const copy = {
     placeholderRefine: (name) => `告诉我这版 ${name} 要怎么改…`,
     dropHint: "松开即可上传截图",
     systemsLabel: "选择要对比的设计系统",
+    deviceWeb: "网页",
+    deviceMobile: "手机",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
     systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
     send: "发送",
@@ -129,6 +134,8 @@ const copy = {
     placeholderRefine: (name) => `Tell me what to change in this ${name} version…`,
     dropHint: "Drop to upload the screenshot",
     systemsLabel: "Choose the design systems to compare",
+    deviceWeb: "Web",
+    deviceMobile: "Phone",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
     systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
     send: "Send",
@@ -194,6 +201,7 @@ const t = () => copy[language];
 // round = { id, text, image, prompt, feedback: [], base, baseSystem, systems: [], results: { [systemId]: { status, html, error } } }
 let store = readStore();
 let selectedSystems = readSelectedSystems();
+let device = readDevice();
 let pendingImage = null;
 const controllers = new Map(); // `${roundId}:${systemId}` → AbortController
 const paintTimers = new Map();
@@ -243,6 +251,14 @@ function readSelectedSystems() {
     return [...DEFAULT_SYSTEMS];
   }
 }
+function readDevice() {
+  try { return sessionStorage.getItem(DEVICE_KEY) === "mobile" ? "mobile" : "web"; } catch { return "web"; }
+}
+function setDevice(next) {
+  device = next === "mobile" ? "mobile" : "web";
+  try { sessionStorage.setItem(DEVICE_KEY, device); } catch {}
+  document.querySelectorAll("[data-device]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.device === device)));
+}
 function saveSelectedSystems() {
   try { sessionStorage.setItem(SYSTEMS_KEY, JSON.stringify(selectedSystems)); } catch {}
 }
@@ -276,7 +292,7 @@ function cardMarkup(round, system) {
       <strong>${escapeHtml(system.name)}</strong>
       <span class="arena-status" data-status></span>
     </header>
-    <div class="arena-frame">
+    <div class="arena-frame" data-device="${round.device === "web" ? "web" : "mobile"}">
       <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" class="is-front" data-frame></iframe>
       <iframe sandbox="allow-same-origin" title="${escapeHtml(system.name)}" tabindex="-1" aria-hidden="true" data-frame></iframe>
       <p class="arena-frame-message" data-message hidden></p>
@@ -308,6 +324,19 @@ function turnMarkup(round) {
   </section>`;
 }
 
+// Web designs render at a real desktop width inside a narrow card: the frames
+// get WEB_WIDTH and are scaled down to the card's width (re-fit on resize).
+const frameObserver = new ResizeObserver((entries) => entries.forEach((entry) => fitWebFrame(entry.target)));
+function fitWebFrame(frame) {
+  const scale = frame.clientWidth / WEB_WIDTH;
+  if (!scale) return;
+  frame.querySelectorAll("iframe").forEach((iframe) => {
+    iframe.style.width = `${WEB_WIDTH}px`;
+    iframe.style.height = `${frame.clientHeight / scale}px`;
+    iframe.style.transform = `scale(${scale})`;
+  });
+}
+
 function renderThread() {
   const conversation = active();
   const rounds = conversation?.rounds || [];
@@ -317,6 +346,8 @@ function renderThread() {
   if (thread.dataset.key !== key) {
     thread.innerHTML = rounds.map(turnMarkup).join("");
     thread.dataset.key = key;
+    frameObserver.disconnect();
+    thread.querySelectorAll('.arena-frame[data-device="web"]').forEach((frame) => frameObserver.observe(frame));
     rounds.forEach((round) => roundSystems(round).forEach((system) => paintFrame(round, system.id, true)));
   }
   rounds.forEach((round) => {
@@ -473,6 +504,7 @@ function renderStatic(nextLanguage) {
   document.querySelectorAll("[data-zh-label][data-en-label]").forEach((node) => node.setAttribute("aria-label", language === "en" ? node.dataset.enLabel : node.dataset.zhLabel));
   $("[data-examples]").innerHTML = text.examples.map((example, index) => `<button type="button" class="arena-suggestion" data-example="${index}"><strong>${escapeHtml(example.title)}</strong><span>${escapeHtml(example.text)}</span></button>`).join("");
   renderPicker();
+  setDevice(device);
   renderAll();
 }
 
@@ -556,6 +588,7 @@ async function generate(conversation, round, systemId, change = null) {
         base: change ? previous.html : round.base || undefined,
         baseSystem: change ? systemId : round.baseSystem || undefined,
         image: round.image || undefined,
+        device: round.device || "mobile",
         language,
       }),
     });
@@ -617,6 +650,7 @@ function send() {
     image: pendingImage,
     ...request,
     systems: [...selectedSystems],
+    device,
     results: Object.fromEntries(selectedSystems.map((id) => [id, { status: "waiting", html: "" }])),
   };
   conversation.rounds.push(round);
@@ -701,6 +735,7 @@ document.addEventListener("click", async (event) => {
   if (!target) return;
   const data = target.dataset;
   if (data.system) return toggleSystem(data.system);
+  if (data.device) return setDevice(data.device);
   if (target.matches("[data-systems-toggle]")) return setSystemsOpen($("[data-systems-pop]").hidden);
   if (target.matches("[data-sidebar-toggle]")) return setSidebarOpen(!$("[data-app]").classList.contains("is-sidebar-open"));
   if (target.matches("[data-scrim]")) return setSidebarOpen(false);
@@ -771,7 +806,7 @@ document.addEventListener("click", async (event) => {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     return undefined;
   }
-  if (data.expand && html) return openDialog(`${systemName(systemId)} · ${t().round(conversation.rounds.indexOf(round) + 1)}`, systemName(systemId), html);
+  if (data.expand && html) return openDialog(`${systemName(systemId)} · ${t().round(conversation.rounds.indexOf(round) + 1)}`, systemName(systemId), html, round.device);
   return undefined;
 });
 
@@ -791,11 +826,11 @@ function setColor(conversation, round, systemId, color) {
   generate(conversation, round, systemId, { color, text: t().colorChange(color) });
 }
 
-function openDialog(title, frameTitle, html) {
+function openDialog(title, frameTitle, html, roundDevice) {
   $("[data-dialog-title]").textContent = title;
   $("[data-dialog-frame]").srcdoc = html;
   $("[data-dialog-frame]").title = frameTitle;
-  setDialogSize(window.innerWidth < 800 ? 390 : 1280);
+  setDialogSize(roundDevice === "web" ? 1280 : roundDevice === "mobile" ? 390 : window.innerWidth < 800 ? 390 : 1280);
   $("[data-dialog]").showModal();
 }
 function setDialogSize(width) {

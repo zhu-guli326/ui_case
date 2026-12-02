@@ -118,8 +118,13 @@ export function buildRequest(body) {
   const base = typeof body.base === "string" ? body.base : "";
   if (base.length > MAX_BASE_CHARS) return "base_too_long";
   const language = body.language === "en" ? "English" : "Simplified Chinese";
+  // "web" (default) or "mobile": what kind of screen the visitor wants.
+  const device = body.device === "mobile" ? "mobile" : "web";
+  const target = device === "web"
+    ? "Target: a desktop website page designed for 1280px wide. Use a web layout: a top navigation bar or a sidebar, a wide content area with multiple columns where the content allows, and web-sized controls. It must still adapt to a 390px phone width. For Apple HIG, use Apple's web/macOS look rather than an iPhone screen."
+    : "Target: a mobile app screen designed for 390px wide, like a phone app: app bar at the top, single-column content and mobile navigation such as a bottom tab bar.";
 
-  let task = `Design system: ${system.name}\n\n${system.spec}\n\nContent language: ${language}.\n\nThe screen to design:\n${prompt || "The screen shown in the attached screenshot."}`;
+  let task = `Design system: ${system.name}\n\n${system.spec}\n\nContent language: ${language}.\n\n${target}\n\nThe screen to design:\n${prompt || "The screen shown in the attached screenshot."}`;
   if (feedback.length) task += `\n\nChanges the user asked for, oldest first (apply all of them, the latest wins on conflicts):\n${feedback.map((item, index) => `${index + 1}. ${item}`).join("\n")}`;
   if (base) {
     const baseSystem = DESIGN_SYSTEMS[body.baseSystem]?.name || "another design system";
