@@ -24,7 +24,6 @@ const MARK = "./assets/branding/ondesign-mark.png";
 // group: "global" | "china" | "mobile" (headings in the picker).
 const SYSTEMS = [
   { id: "material3", group: "global", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
-  { id: "apple", group: "global", name: "Apple HIG", org: "Apple", swatches: ["#007AFF", "#34C759", "#FF9500", "#F2F2F7"], zh: "苹果原生风格：大标题、分组列表、系统蓝", en: "Apple native: large titles, grouped lists, system blue" },
   { id: "fluent", group: "global", name: "Fluent 2", org: "Microsoft", swatches: ["#0F6CBD", "#EBF3FC", "#242424", "#FAFAFA"], zh: "Segoe 字体、柔和层次、品牌蓝", en: "Segoe type, soft depth, brand blue" },
   { id: "carbon", group: "global", name: "Carbon", org: "IBM", swatches: ["#0F62FE", "#161616", "#F4F4F4", "#DA1E28"], zh: "直角、IBM Plex 字体、严谨网格", en: "Square corners, IBM Plex, a strict grid" },
   { id: "shadcn", group: "global", name: "shadcn/ui", org: "shadcn", swatches: ["#09090B", "#71717A", "#E4E4E7", "#FFFFFF"], zh: "黑白极简：细边框卡片、克制的颜色", en: "Monochrome minimal: hairline cards, restrained color" },
@@ -38,6 +37,7 @@ const SYSTEMS = [
   { id: "arco", group: "china", name: "Arco Design", org: "ByteDance", swatches: ["#165DFF", "#00B42A", "#FF7D00", "#F2F3F5"], zh: "字节系后台：简洁蓝、浅灰填充、4px 圆角", en: "ByteDance admin: clean blue, grey fills, 4px radius" },
   { id: "tdesign", group: "china", name: "TDesign", org: "Tencent", swatches: ["#0052D9", "#2BA471", "#E37318", "#F3F3F3"], zh: "腾讯企业风格：深蓝品牌色、规整的中后台", en: "Tencent enterprise: deep brand blue, orderly admin" },
   { id: "semi", group: "china", name: "Semi Design", org: "Douyin", swatches: ["#0064FA", "#3BB346", "#FC8800", "#F7F8FA"], zh: "抖音系：浅色填充按钮、柔和阴影、圆润卡片", en: "Douyin style: light-fill buttons, soft shadows, round cards" },
+  { id: "apple", group: "mobile", name: "iOS", org: "Apple HIG", swatches: ["#007AFF", "#34C759", "#FF9500", "#F2F2F7"], zh: "iPhone 原生风格：大标题、分组列表、系统蓝（网页模式用 Mac 风格）", en: "Native iPhone: large titles, grouped lists, system blue (Mac look on the web)" },
   { id: "weui", group: "mobile", name: "WeUI", org: "WeChat", swatches: ["#07C160", "#576B95", "#FA5151", "#EDEDED"], zh: "微信风格：绿色主按钮、分组列表、灰色底", en: "WeChat style: green buttons, grouped cells, grey page" },
   { id: "vant", group: "mobile", name: "Vant", org: "Youzan", swatches: ["#1989FA", "#EE0A24", "#07C160", "#F7F8FA"], zh: "移动电商：商品卡、红色价格、圆形按钮", en: "Mobile commerce: goods cards, red prices, round buttons" },
   { id: "harmonyos", group: "mobile", name: "HarmonyOS", org: "Huawei", swatches: ["#0A59F7", "#41BA41", "#ED6F21", "#F1F3F5"], zh: "鸿蒙风格：大圆角卡片、胶囊按钮、服务卡片", en: "HarmonyOS: large rounded cards, capsule buttons, widgets" },

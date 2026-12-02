@@ -12,7 +12,7 @@ Last updated: 2026-12-01
 
 ## Page goal
 
-Let a visitor see how the same screen looks in several of 18 design systems (from Material 3, Apple HIG and Ant Design to TDesign, Arco, Semi, WeUI, Vant, HarmonyOS, Polaris, Primer, Atlassian and Bootstrap), choose the direction that fits, and converge on a design by chatting, ending with HTML they can copy or download.
+Let a visitor see how the same screen looks in several of 18 design systems (from Material 3, iOS and Ant Design to TDesign, Arco, Semi, WeUI, Vant, HarmonyOS, Polaris, Primer, Atlassian and Bootstrap), choose the direction that fits, and converge on a design by chatting, ending with HTML they can copy or download.
 
 ## Core user task
 
@@ -27,7 +27,7 @@ A visitor should be able to:
 ## Core functions
 
 - Composer (rounded, ChatGPT-like): auto-growing text field; Enter sends, Shift+Enter adds a line, never while an IME is composing; attach button for a screenshot with a thumbnail and remove button; design-system menu; round send button that turns into a stop button while designs generate.
-- Design-system menu: a pill showing the chosen systems' colors and names opens a popover with the 18 systems in three groups: International (`material3`, `apple`, `fluent`, `carbon`, `shadcn`, `chakra`, `polaris`, `primer`, `atlassian`, `bootstrap`), China (`antd`, `elementplus`, `arco`, `tdesign`, `semi`) and Mobile (`weui`, `vant`, `harmonyos`) as toggle cards with swatches, maker and a one-line description. At least 1 and at most 3; a 4th pick is refused with a hint. Selection keeps catalog order and is saved in `sessionStorage` (`ondesign-arena-systems`). Each message uses the systems chosen when it is sent.
+- Design-system menu: a pill showing the chosen systems' colors and names opens a popover with the 18 systems in three groups: International (`material3`, `fluent`, `carbon`, `shadcn`, `chakra`, `polaris`, `primer`, `atlassian`, `bootstrap`), China (`antd`, `elementplus`, `arco`, `tdesign`, `semi`) and Mobile (`apple`, shown as iOS / Apple HIG, `weui`, `vant`, `harmonyos`) as toggle cards with swatches, maker and a one-line description. At least 1 and at most 3; a 4th pick is refused with a hint. Selection keeps catalog order and is saved in `sessionStorage` (`ondesign-arena-systems`). Each message uses the systems chosen when it is sent.
 - Screenshots are redrawn in the browser as a JPEG at most 1,600 px on the long side (smaller if needed to stay under about 3.4 MB as base64) and sent as an image input; files over 15 MB or that can't be decoded are refused with a message.
 - Thread: the visitor's message on the right (screenshot thumbnail and text); the reply under an ONDesign avatar with one line of text and one card per system. Cards stream in parallel and show status (waiting, generating with a live character count, done, cut off, failed), retry for a failed or cut-off card, and icon tools for enlarge (390 / 768 / 1280 px), copy code and download HTML.
 - A request that names the kind of screen switches Web / Phone to match before sending (web words: 网页, 网站, 官网, 落地页, 后台, 仪表盘, web, website, landing, dashboard…; phone words: 手机, 移动端, 小程序, app, iOS, Android…; mixed or neutral requests keep the switch) and a toast says so.
