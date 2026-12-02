@@ -237,7 +237,7 @@ export function cleanHtml(text) {
   let html = start >= 0 ? text.slice(start) : text;
   const end = html.toLowerCase().lastIndexOf("</html>");
   if (end >= 0) html = html.slice(0, end + "</html>".length);
-  return html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/```/g, "");
+  return html.replace(/<script\b[\s\S]*?<\/script\s*>/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
 }
 
 export default async function handler(req, res) {

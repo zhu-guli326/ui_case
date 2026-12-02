@@ -80,6 +80,8 @@ const copy = {
     groups: { global: "国际", china: "国内", mobile: "移动端" },
     deviceWeb: "网页",
     deviceMobile: "手机",
+    switchedWeb: "你要的是网页，已切换为网页设计",
+    switchedMobile: "你要的是手机界面，已切换为手机设计",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
     systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
     send: "发送",
@@ -151,6 +153,8 @@ const copy = {
     groups: { global: "International", china: "China", mobile: "Mobile" },
     deviceWeb: "Web",
     deviceMobile: "Phone",
+    switchedWeb: "You asked for a web page, so this is designed for the web",
+    switchedMobile: "You asked for a phone screen, so this is designed for phones",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
     systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
     send: "Send",
@@ -287,7 +291,21 @@ function cleanHtml(text) {
   if (start >= 0) html = html.slice(start);
   const end = html.toLowerCase().lastIndexOf("</html>");
   if (end >= 0) html = html.slice(0, end + 7);
-  return html.replace(/<script\b[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/```/g, "");
+  // Also drop meta refresh and <base>, which could make a preview load another page.
+  return html.replace(/<script\b[\s\S]*?(<\/script\s*>|$)/gi, "").replace(/<meta[^>]+http-equiv\s*=\s*["\']?refresh[^>]*>/gi, "").replace(/<base\b[^>]*>/gi, "").replace(/```/g, "");
+}
+
+// Previews are static: links and forms must not navigate the frame (a click
+// on a relative link used to load the arena page itself inside a card).
+// The frames are same-origin, so the page can cancel those events directly.
+function freezeFrame(frame) {
+  try {
+    const doc = frame.contentDocument;
+    if (!doc || doc.documentElement.dataset.frozen) return;
+    doc.documentElement.dataset.frozen = "1";
+    doc.addEventListener("click", (event) => { if (event.target.closest?.("a, area")) event.preventDefault(); }, true);
+    doc.addEventListener("submit", (event) => event.preventDefault(), true);
+  } catch {}
 }
 
 // A server error code, or no_api when something else (a 404 page, a proxy)
@@ -433,6 +451,7 @@ function paintFrame(round, systemId, force = false) {
   let scrollY = 0;
   try { scrollY = front.contentWindow?.scrollY || 0; } catch {}
   back.onload = () => {
+    freezeFrame(back);
     try { back.contentWindow.scrollTo(0, scrollY); } catch {}
     back.classList.add("is-front");
     back.removeAttribute("aria-hidden");
@@ -654,11 +673,26 @@ function withColor(message, result) {
   return result?.color ? `${message} ${t().colorChange(result.color)}` : message;
 }
 
+// A request that names the kind of screen switches Web / Phone to match,
+// so "做一个作品集网站" is never generated as a phone layout by mistake.
+const WEB_WORDS = /网页|网站|官网|落地页|首页.*网|后台|管理系统|仪表盘|控制台|桌面端|电脑端|pc端|\bweb\b|website|web ?page|landing|dashboard|desktop|admin/i;
+const MOBILE_WORDS = /手机|移动端|小程序|\bapp\b|ios|android|安卓|mobile|phone/i;
+function deviceFromText(message) {
+  const web = WEB_WORDS.test(message);
+  const mobile = MOBILE_WORDS.test(message);
+  return web === mobile ? null : web ? "web" : "mobile";
+}
+
 function send() {
   const text = t();
   const prompt = $("[data-prompt]");
   const message = prompt.value.trim();
   if ((!message && !pendingImage) || isBusy()) return;
+  const named = deviceFromText(message);
+  if (named && named !== device) {
+    setDevice(named);
+    toast(named === "web" ? text.switchedWeb : text.switchedMobile);
+  }
   let conversation = active();
   if (!conversation) {
     conversation = { id: uid(), title: (message || text.untitled).slice(0, 48), pick: null, rounds: [] };
@@ -868,7 +902,8 @@ document.addEventListener("change", (event) => onCustomColor(event, true));
 
 function openDialog(title, frameTitle, html, roundDevice) {
   $("[data-dialog-title]").textContent = title;
-  $("[data-dialog-frame]").srcdoc = html;
+  $("[data-dialog-frame]").onload = (event) => freezeFrame(event.target);
+  $("[data-dialog-frame]").srcdoc = cleanHtml(html);
   $("[data-dialog-frame]").title = frameTitle;
   setDialogSize(roundDevice === "web" ? 1280 : roundDevice === "mobile" ? 390 : window.innerWidth < 800 ? 390 : 1280);
   $("[data-dialog]").showModal();
