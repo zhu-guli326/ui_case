@@ -39,6 +39,8 @@ const hueDistance = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 // Returns the shifted { r, g, b } or null when the color is not in the family.
 function shift(r, g, b, source, target) {
+  // The system's own primary becomes exactly the chosen color.
+  if (r === source.rgb.r && g === source.rgb.g && b === source.rgb.b) return target.rgb;
   const color = rgbToHsl(r, g, b);
   if (color.s < MIN_SATURATION || hueDistance(color.h, source.h) > HUE_RANGE) return null;
   // Keep each shade's lightness; scale saturation by how the two primaries differ.
@@ -58,8 +60,8 @@ export function recolor(html, primaryHex, targetHex) {
   if (!html || !targetHex || !canRecolor(primaryHex)) return html;
   const sourceRgb = toRgb(primaryHex);
   const targetRgb = toRgb(targetHex);
-  const source = rgbToHsl(sourceRgb.r, sourceRgb.g, sourceRgb.b);
-  const target = rgbToHsl(targetRgb.r, targetRgb.g, targetRgb.b);
+  const source = { ...rgbToHsl(sourceRgb.r, sourceRgb.g, sourceRgb.b), rgb: sourceRgb };
+  const target = { ...rgbToHsl(targetRgb.r, targetRgb.g, targetRgb.b), rgb: targetRgb };
   return html
     .replace(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, (match) => {
       const { r, g, b, alpha } = toRgb(match);

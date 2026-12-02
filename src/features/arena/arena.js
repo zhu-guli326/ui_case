@@ -105,6 +105,7 @@ const copy = {
     colorLabel: "主色",
     colorNames: ["原色", "蓝", "绿", "青", "橙", "玫红", "紫"],
     colorRegenerate: "黑白风格没有主色可换，会按这个颜色重新生成这一版",
+    colorCustom: "自定义颜色",
     colorChange: (color) => `把主色换成 ${color}，其余保持不变。`,
     picked: "已选中",
     expand: "放大预览",
@@ -175,6 +176,7 @@ const copy = {
     colorLabel: "Main color",
     colorNames: ["Original", "Blue", "Green", "Teal", "Orange", "Pink", "Purple"],
     colorRegenerate: "This black-and-white style has no main color to swap, so this version is regenerated in that color",
+    colorCustom: "Custom color",
     colorChange: (color) => `Change the main color to ${color} and keep everything else.`,
     picked: "Picked",
     expand: "Enlarge",
@@ -314,6 +316,10 @@ function cardMarkup(round, system) {
     <div class="arena-colors" data-colors hidden>
       <span>${escapeHtml(text.colorLabel)}</span>
       ${PALETTE.map((color, index) => `<button type="button" class="arena-swatch" data-color-key="${key}" data-color="${color || ""}" style="--swatch: ${color || system.swatches[0]}" aria-label="${escapeHtml(`${text.colorLabel}: ${text.colorNames[index]}`)}" title="${escapeHtml(canRecolor(system.swatches[0]) || !color ? text.colorNames[index] : text.colorRegenerate)}"></button>`).join("")}
+      <label class="arena-swatch arena-swatch-custom" title="${escapeHtml(text.colorCustom)}" data-custom-swatch>
+        <input type="color" value="${system.swatches[0]}" data-custom-color="${key}" aria-label="${escapeHtml(`${text.colorLabel}: ${text.colorCustom}`)}">
+        <span aria-hidden="true">+</span>
+      </label>
     </div>
     <footer class="arena-card-foot">
       <button class="arena-pick" type="button" data-pick="${key}"><span data-pick-label></span></button>
@@ -400,6 +406,12 @@ function renderCard(round, systemId) {
   ["expand", "copy", "download"].forEach((tool) => { $(`[data-${tool}]`, card).disabled = !result.html; });
   $("[data-colors]", card).hidden = !(result.status === "done" || result.status === "cut");
   card.querySelectorAll("[data-color]").forEach((swatch) => swatch.setAttribute("aria-pressed", String((swatch.dataset.color || null) === (result.color || null))));
+  // A color picked with the + swatch (not one of the presets) shows on that swatch.
+  const custom = Boolean(result.color) && !PALETTE.includes(result.color);
+  const customSwatch = $("[data-custom-swatch]", card);
+  customSwatch.classList.toggle("is-on", custom);
+  customSwatch.style.setProperty("--swatch", custom ? result.color : "transparent");
+  if (custom) $("[data-custom-color]", customSwatch).value = result.color;
   $("[data-retry]", card).hidden = !(result.status === "error" || result.status === "cut");
 }
 
@@ -825,21 +837,34 @@ document.addEventListener("click", async (event) => {
   return undefined;
 });
 
-function setColor(conversation, round, systemId, color) {
+// `save: false` while the custom color picker is being dragged (saved on change).
+function setColor(conversation, round, systemId, color, { save = true } = {}) {
   const result = round.results[systemId];
-  if (!result?.html || isBusy()) return;
+  if (!result?.html) return;
   if (canRecolor(systemById(systemId)?.swatches[0] || "")) {
     result.color = color;
     result.colorBaked = false;
-    saveStore();
+    if (save) saveStore();
     paintFrame(round, systemId);
     renderCard(round, systemId);
     return;
   }
   // No main color to shift (black-and-white systems): regenerate this card.
-  if (!color || color === result.color) return;
+  if (!save || isBusy() || !color || color === result.color) return;
   generate(conversation, round, systemId, { color, text: t().colorChange(color) });
 }
+
+// The + swatch: recolor live while dragging (colored systems), commit on change.
+function onCustomColor(event, save) {
+  const input = event.target.closest?.("[data-custom-color]");
+  if (!input) return;
+  const [roundId, systemId] = input.dataset.customColor.split(":");
+  const conversation = active();
+  const round = conversation?.rounds.find((item) => item.id === roundId);
+  if (round) setColor(conversation, round, systemId, input.value.toUpperCase(), { save });
+}
+document.addEventListener("input", (event) => onCustomColor(event, false));
+document.addEventListener("change", (event) => onCustomColor(event, true));
 
 function openDialog(title, frameTitle, html, roundDevice) {
   $("[data-dialog-title]").textContent = title;
