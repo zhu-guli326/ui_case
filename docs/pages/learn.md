@@ -180,6 +180,7 @@ The live design-system explainer keeps the central product workspace and the fou
 - Reserve the headline's final height before typing so the page does not jump while characters are appearing.
 - `prefers-reduced-motion: reduce` skips the typewriter motion and shows the complete headline immediately.
 - The final CTA should feel compact, calm and connected to the footer rather than like another oversized hero screen.
+- Footer (`home-footer-crop.css`): image band into a white panel with curved shoulders; the ONDesign wordmark, the slogan and two actions (开始设计 → Design arena, 浏览案例 → Library); a centered three-column site map with visible headings — 看参考 (案例库, 设计 Skills, UI 词典), AI 工具 (设计竞技场, 品味教练, 眼力训练), 关于 (关于 ONDesign, 联系我们, 隐私政策); then real social links (X, GitHub with stars, 小红书 RED), the legal line and 回到顶部. Social icons are real links, never CSS-painted text.
 
 ## Interaction rules
 

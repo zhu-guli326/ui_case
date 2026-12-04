@@ -1,35 +1,28 @@
 /* Canonical homepage footer.
- * Keep the image band, then transition into the white Footer 2 panel used by
- * the approved reference: curved shoulders, oversized black wordmark, flat links,
- * centered social row and quiet legal metadata. */
+ * An image band transitions into a white panel with curved shoulders (the
+ * approved reference): oversized wordmark, the slogan, two actions, a centered
+ * three-column site map, then a row with real social links, the legal line and
+ * back to top. Selectors repeat the footer class to win over older footer
+ * rules in home-ant-polish / home-compact-spacing. */
 html body.project-home > footer.project-footer.project-footer {
   position: relative !important;
   isolation: isolate !important;
-  min-height: 720px !important;
   overflow: hidden !important;
   padding: 0 0 18px !important;
-  background-color: #fff !important;
-  background-image: none !important;
+  border: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
   color: #111 !important;
 }
 
-/* Crop into the photographic part of the source so the previous flat gray area
- * on the right never appears in the footer band. */
+/* Photographic band behind the panel's shoulders. */
 html body.project-home > footer.project-footer.project-footer::before {
   position: absolute !important;
   z-index: 0 !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: auto !important;
-  left: 0 !important;
+  inset: 0 0 auto !important;
   display: block !important;
-  width: 100% !important;
   height: 250px !important;
-  background-color: #fff !important;
-  background-image: url("../../../assets/home/design-dna-interior.jpg") !important;
-  background-repeat: no-repeat !important;
-  background-position: left 50% !important;
-  background-size: 160% auto !important;
+  background: #fff url("../../../assets/home/design-dna-interior.jpg") no-repeat left 50% / 160% auto !important;
   content: "" !important;
   pointer-events: none !important;
 }
@@ -40,28 +33,25 @@ html body.project-home > footer.project-footer.project-footer::after {
 }
 
 /* Main white panel. */
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid {
+html body.project-home > footer.project-footer.project-footer > .footer-grid {
   position: relative !important;
   z-index: 2 !important;
   display: grid !important;
   width: calc(100% - 64px) !important;
   max-width: none !important;
-  grid-template-columns: repeat(6, max-content) !important;
-  justify-content: center !important;
-  align-content: center !important;
-  align-items: center !important;
-  gap: 24px 30px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  gap: clamp(48px, 5vw, 72px) !important;
   margin: 188px 32px 0 !important;
-  padding: clamp(74px, 8vw, 118px) 48px clamp(54px, 6vw, 78px) !important;
+  padding: clamp(72px, 7vw, 104px) 48px clamp(48px, 5vw, 64px) !important;
   box-sizing: border-box !important;
   background: #fff !important;
-  color: #111 !important;
   text-align: center !important;
 }
 
-/* Raised white shoulders form the same notch as the approved reference. */
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before,
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
+/* Raised white shoulders form the notch into the image band. */
+html body.project-home > footer.project-footer.project-footer > .footer-grid::before,
+html body.project-home > footer.project-footer.project-footer > .footer-grid::after {
   position: absolute !important;
   z-index: -1 !important;
   top: -88px !important;
@@ -72,284 +62,295 @@ html body.project-home > footer.project-footer.project-footer > .project-contain
   pointer-events: none !important;
 }
 
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before {
+html body.project-home > footer.project-footer.project-footer > .footer-grid::before {
   left: 0 !important;
   border-radius: 0 42px 0 0 !important;
 }
 
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
+html body.project-home > footer.project-footer.project-footer > .footer-grid::after {
   right: 0 !important;
   border-radius: 42px 0 0 0 !important;
 }
 
+/* Brand: wordmark, slogan, actions. */
 html body.project-home > footer.project-footer.project-footer .footer-brand {
   display: grid !important;
-  grid-column: 1 / -1 !important;
   justify-items: center !important;
-  margin: 0 0 clamp(18px, 2vw, 28px) !important;
+  gap: 0 !important;
+  margin: 0 !important;
 }
 
 html body.project-home > footer.project-footer.project-footer .footer-brand strong {
   margin: 0 !important;
   color: #0b0b0b !important;
-  font-size: clamp(82px, 11.5vw, 176px) !important;
+  font-size: clamp(76px, 10vw, 150px) !important;
   font-weight: 650 !important;
   letter-spacing: -.07em !important;
-  line-height: .82 !important;
-  text-shadow: none !important;
+  line-height: .86 !important;
 }
 
 html body.project-home > footer.project-footer.project-footer .footer-brand p {
   max-width: 680px !important;
-  margin: clamp(30px, 3vw, 44px) auto 0 !important;
-  color: #111 !important;
-  font-size: clamp(17px, 1.55vw, 24px) !important;
+  margin: clamp(24px, 2.6vw, 36px) 0 0 !important;
+  color: #3a3a3a !important;
+  font-size: clamp(17px, 1.5vw, 22px) !important;
   font-weight: 450 !important;
-  line-height: 1.35 !important;
+  line-height: 1.4 !important;
 }
 
-/* Flatten the three existing nav groups into one clean text row. */
-html body.project-home > footer.project-footer.project-footer .footer-grid nav {
-  display: contents !important;
+html body.project-home > footer.project-footer.project-footer .footer-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin-top: 28px !important;
 }
 
-html body.project-home > footer.project-footer.project-footer .footer-grid nav strong {
-  display: none !important;
-}
-
-html body.project-home > footer.project-footer.project-footer .footer-grid nav a {
-  position: relative !important;
+html body.project-home > footer.project-footer.project-footer .footer-actions a {
   display: inline-flex !important;
-  min-height: 0 !important;
+  min-height: 46px !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 0 4px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-primary {
+  border: 1px solid #111 !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-secondary {
+  border: 1px solid #d6d6d6 !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+
+/* Site map: three labelled columns, centered as one block. */
+html body.project-home > footer.project-footer.project-footer .footer-sitemap {
+  display: grid !important;
+  width: min(760px, 100%) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 32px !important;
+  padding-top: clamp(32px, 4vw, 48px) !important;
+  border-top: 1px solid #ececec !important;
+  text-align: left !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-sitemap > div {
+  display: grid !important;
+  align-content: start !important;
+  justify-items: start !important;
+  gap: 12px !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-sitemap strong {
+  display: block !important;
+  margin-bottom: 4px !important;
+  color: #8a8a8a !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .06em !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-sitemap a {
+  display: inline-block !important;
+  padding: 2px 0 !important;
   border: 0 !important;
   border-bottom: 1px solid transparent !important;
-  border-radius: 0 !important;
   background: transparent !important;
   color: #111 !important;
-  font-size: clamp(12px, 1vw, 15px) !important;
+  font-size: 15px !important;
   font-weight: 500 !important;
-  letter-spacing: .01em !important;
-  line-height: 1.2 !important;
+  line-height: 1.35 !important;
   text-decoration: none !important;
-  text-transform: uppercase !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
-  transform: none !important;
+  text-transform: none !important;
+  transition: border-color .18s ease, color .18s ease !important;
+}
+
+/* Bottom row: social links, legal line, back to top. */
+html body.project-home > footer.project-footer.project-footer > .footer-bottom {
+  position: relative !important;
+  z-index: 2 !important;
+  display: grid !important;
+  width: calc(100% - 64px) !important;
+  max-width: none !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin: 0 32px !important;
+  padding: 24px 2px 20px !important;
+  border-top: 1px solid #ececec !important;
+  box-sizing: border-box !important;
+  background: #fff !important;
+  color: #5b5b5b !important;
+  font-size: 13px !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-social a {
+  display: inline-flex !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 0 10px !important;
+  border: 1px solid #e3e3e3 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #111 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: border-color .18s ease, background-color .18s ease !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-social svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-stars {
+  color: #6b6b6b !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-social a.footer-red {
+  border-color: #ff2f55 !important;
+  background: #ff2f55 !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  letter-spacing: .04em !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-legal {
+  margin: 0 !important;
+  color: #6b6b6b !important;
+  font-size: 13px !important;
+  text-align: center !important;
+}
+
+html body.project-home > footer.project-footer.project-footer .footer-top {
+  justify-self: end !important;
+  color: #111 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html body.project-home > footer.project-footer.project-footer .footer-grid nav a:hover {
-    border-bottom-color: #111 !important;
-    background: transparent !important;
-    color: #111 !important;
-    transform: none !important;
-  }
+  html body.project-home > footer.project-footer.project-footer .footer-primary:hover { background: #333 !important; transform: translateY(-1px) !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-secondary:hover { border-color: #111 !important; transform: translateY(-1px) !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-sitemap a:hover { border-bottom-color: #111 !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-social a:hover { border-color: #111 !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-social a.footer-red:hover { border-color: #e0244a !important; background: #e0244a !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-top:hover { text-decoration: underline !important; }
 }
 
-/* Social row + legal row, using the existing footer-bottom DOM. */
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom {
-  position: relative !important;
-  z-index: 2 !important;
-  display: flex !important;
-  width: calc(100% - 64px) !important;
-  max-width: none !important;
-  min-height: 154px !important;
-  align-items: flex-end !important;
-  justify-content: space-between !important;
-  gap: 32px !important;
-  margin: 0 32px !important;
-  padding: 94px 2px 34px !important;
-  border-top: 0 !important;
-  box-sizing: border-box !important;
-  background: #fff !important;
-  color: #4b4b4b !important;
-  font-size: 0 !important;
-  font-weight: 450 !important;
-  letter-spacing: .01em !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom::before,
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > .footer-github,
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child::before {
-  position: absolute !important;
-  top: 22px !important;
-  line-height: 1 !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom::before {
-  left: calc(50% - 138px) !important;
-  color: #111 !important;
-  content: "𝕏" !important;
-  font-size: 27px !important;
-  font-weight: 500 !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > .footer-github {
-  left: 50% !important;
-  color: #171717 !important;
-  text-decoration: none;
-  font-size: 15px !important;
-  font-weight: 650 !important;
-  letter-spacing: -.01em !important;
-  transform: translateX(-50%) !important;
-  white-space: nowrap !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child::before {
-  left: calc(50% + 116px) !important;
-  padding: 7px 11px !important;
-  border-radius: 8px !important;
-  background: #ff2f55 !important;
-  color: #fff !important;
-  content: "RED" !important;
-  font-size: 9px !important;
-  font-weight: 750 !important;
-  letter-spacing: .02em !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom::after {
-  position: absolute !important;
-  top: 70px !important;
-  right: 0 !important;
-  left: 0 !important;
-  height: 1px !important;
-  background: #e6e6e6 !important;
-  content: "" !important;
-}
-
-/* Keep the spans static so their absolute pseudo-elements use footer-bottom as the containing block. */
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:first-child,
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child {
-  position: static !important;
-  font-size: 0 !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:first-child::after {
-  color: #4b4b4b !important;
-  content: "© 2026 ONDesign · All rights reserved." !important;
-  font-size: 12px !important;
-  white-space: nowrap !important;
-}
-
-html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child::after {
-  display: block !important;
-  max-width: 300px !important;
-  color: #4b4b4b !important;
-  content: "DESIGN SYSTEMS FOR AI CODING\A OPEN-SOURCE DESIGN WORKFLOW\A EST. 2026" !important;
-  font-size: 11px !important;
-  line-height: 1.45 !important;
-  text-align: right !important;
-  white-space: pre-line !important;
+html body.project-home > footer.project-footer.project-footer a:focus-visible {
+  outline: 2px solid #111 !important;
+  outline-offset: 3px !important;
 }
 
 @media (max-width: 900px) {
-  html body.project-home > footer.project-footer.project-footer {
-    min-height: 620px !important;
-  }
-
   html body.project-home > footer.project-footer.project-footer::before {
     height: 205px !important;
     background-size: 170% auto !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid {
+  html body.project-home > footer.project-footer.project-footer > .footer-grid {
     width: calc(100% - 32px) !important;
-    grid-template-columns: repeat(3, max-content) !important;
-    gap: 18px 24px !important;
     margin: 154px 16px 0 !important;
-    padding: 78px 24px 64px !important;
+    padding: 72px 24px 48px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before,
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::before,
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::after {
     top: -62px !important;
     width: clamp(120px, 24vw, 210px) !important;
     height: 64px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before {
-    border-radius: 0 30px 0 0 !important;
-  }
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::before { border-radius: 0 30px 0 0 !important; }
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::after { border-radius: 30px 0 0 0 !important; }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
-    border-radius: 30px 0 0 0 !important;
-  }
-
-  html body.project-home > footer.project-footer.project-footer .footer-brand strong {
-    font-size: clamp(68px, 16vw, 118px) !important;
-  }
-
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom {
+  html body.project-home > footer.project-footer.project-footer > .footer-bottom {
     width: calc(100% - 32px) !important;
+    grid-template-columns: 1fr auto !important;
     margin-inline: 16px !important;
+  }
+
+  html body.project-home > footer.project-footer.project-footer .footer-legal {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    text-align: left !important;
   }
 }
 
 @media (max-width: 560px) {
-  html body.project-home > footer.project-footer.project-footer {
-    min-height: 540px !important;
-  }
-
   html body.project-home > footer.project-footer.project-footer::before {
     height: 170px !important;
     background-size: 185% auto !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid {
-    grid-template-columns: repeat(2, max-content) !important;
-    gap: 15px 20px !important;
+  html body.project-home > footer.project-footer.project-footer > .footer-grid {
+    gap: 40px !important;
     margin-top: 132px !important;
-    padding: 64px 18px 54px !important;
+    padding: 60px 18px 40px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before,
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::before,
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::after {
     top: -46px !important;
     width: 32vw !important;
     height: 48px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::before {
-    border-radius: 0 24px 0 0 !important;
-  }
-
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-grid::after {
-    border-radius: 24px 0 0 0 !important;
-  }
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::before { border-radius: 0 24px 0 0 !important; }
+  html body.project-home > footer.project-footer.project-footer > .footer-grid::after { border-radius: 24px 0 0 0 !important; }
 
   html body.project-home > footer.project-footer.project-footer .footer-brand strong {
-    font-size: clamp(58px, 20vw, 86px) !important;
+    font-size: clamp(56px, 19vw, 80px) !important;
   }
 
   html body.project-home > footer.project-footer.project-footer .footer-brand p {
-    margin-top: 24px !important;
+    margin-top: 20px !important;
+    font-size: 15px !important;
+  }
+
+  html body.project-home > footer.project-footer.project-footer .footer-actions a {
+    min-height: 42px !important;
+    padding: 0 18px !important;
     font-size: 14px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer .footer-grid nav a {
-    font-size: 11px !important;
+  html body.project-home > footer.project-footer.project-footer .footer-sitemap {
+    gap: 16px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom {
-    min-height: 180px !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-    padding: 94px 18px 28px !important;
+  html body.project-home > footer.project-footer.project-footer .footer-sitemap a {
+    font-size: 14px !important;
   }
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom::before {
-    left: calc(50% - 105px) !important;
+  html body.project-home > footer.project-footer.project-footer .footer-github > span:first-of-type {
+    display: none !important;
   }
+}
 
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child::before {
-    left: calc(50% + 80px) !important;
-  }
-
-  html body.project-home > footer.project-footer.project-footer > .project-container.footer-bottom > span:last-child::after {
-    text-align: left !important;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html body.project-home > footer.project-footer.project-footer a { transition: none !important; }
+  html body.project-home > footer.project-footer.project-footer .footer-actions a:hover { transform: none !important; }
 }
