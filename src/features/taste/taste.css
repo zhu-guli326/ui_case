@@ -222,6 +222,8 @@
 
 /* ---- Samples -------------------------------------------------------------- */
 .taste-samples { display: grid; gap: var(--ds-space-3); }
+.taste-drills-link { justify-self: center; color: var(--ds-color-primary-active); font-size: var(--ds-font-size-sm); font-weight: var(--ds-font-weight-medium); text-decoration: none; }
+.taste-drills-link:hover { text-decoration: underline; }
 .taste-samples-title { margin: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-sm); text-align: center; }
 .taste-sample-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-3); }
 .taste-sample { display: grid; gap: var(--ds-space-2); padding: var(--ds-space-2); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-xl); background: var(--ds-color-bg-container); color: var(--ds-color-text); font: inherit; font-size: var(--ds-font-size-sm); cursor: pointer; }

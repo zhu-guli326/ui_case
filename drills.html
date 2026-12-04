@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <script src="./src/core/analytics/google-analytics.js"></script>
+  <script src="./src/core/analytics/clarity.js"></script>
+  <meta name="description" content="ONDesign 眼力训练：同一个界面的两个版本只差一个设计原则，选出更好的那个，看懂为什么，练出一眼看出好坏的品味。">
+  <title>眼力训练 · ONDesign</title>
+  <link rel="stylesheet" href="./src/core/app-shell/site-shell.css">
+  <link rel="stylesheet" href="./src/features/drills/drills.css">
+  <script src="./src/core/app-shell/app-shell.js"></script>
+  <script type="module" src="./src/features/drills/drills.js"></script>
+</head>
+<body class="drills-body"><image2-site-header data-site-header></image2-site-header>
+<main class="drills-page">
+  <header class="drills-head">
+    <div>
+      <p class="drills-kicker">TASTE DRILLS</p>
+      <h1 data-text="title">眼力训练：哪个更好？</h1>
+      <p class="drills-lead" data-text="lead">每题是同一个界面的两个版本，只差一个设计原则。凭直觉选出更好的那个，再看为什么。</p>
+    </div>
+    <dl class="drills-stats" aria-live="polite">
+      <div><dt data-text="statProgress">进度</dt><dd data-stat="progress">0 / 12</dd></div>
+      <div><dt data-text="statStreak">连对</dt><dd data-stat="streak">0</dd></div>
+      <div><dt data-text="statAccuracy">累计正确率</dt><dd data-stat="accuracy">–</dd></div>
+    </dl>
+  </header>
+
+  <section class="drills-stage" data-stage aria-labelledby="drillsQuestion">
+    <div class="drills-progress" aria-hidden="true"><i data-progress-bar></i></div>
+    <div class="drills-question">
+      <span class="drills-tag" data-principle></span>
+      <h2 id="drillsQuestion" data-question></h2>
+      <p class="drills-hint" data-hint></p>
+    </div>
+    <div class="drills-options" role="group" data-options></div>
+    <section class="drills-answer" data-answer hidden aria-live="polite">
+      <p class="drills-verdict" data-verdict></p>
+      <h3 data-answer-title></h3>
+      <p data-why></p>
+      <p class="drills-rule"><strong data-text="rule">记住</strong><span data-rule></span></p>
+      <div class="drills-answer-foot">
+        <a class="drills-term" data-term hidden></a>
+        <button class="drills-primary" type="button" data-next></button>
+      </div>
+    </section>
+  </section>
+
+  <section class="drills-summary" data-summary hidden aria-labelledby="drillsSummaryTitle">
+    <p class="drills-kicker" data-text="summaryKicker">本轮完成</p>
+    <h2 id="drillsSummaryTitle" data-summary-title></h2>
+    <p class="drills-lead" data-summary-lead></p>
+    <ul class="drills-principles" data-principles></ul>
+    <div class="drills-summary-actions">
+      <button class="drills-primary" type="button" data-restart><span data-text="restart">再练一轮</span></button>
+      <a class="drills-secondary" href="./taste.html" data-text="toCoach">用品味教练评审你自己的界面</a>
+    </div>
+  </section>
+</main>
+</body></html>

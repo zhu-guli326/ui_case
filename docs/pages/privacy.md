@@ -30,6 +30,7 @@ A visitor should be able to understand what privacy-relevant services or data pr
 4. Analytics: Google Analytics, Microsoft Clarity (heatmaps and session replays) and the site's own event endpoint with its random session ID
 5. Design arena: the request, change requests, uploaded screenshots (downscaled in the browser) and the picked design's code go through the site's server to DeepSeek's model; the server does not store them; conversations and the system choice stay in the tab's sessionStorage (`ondesign-arena-session`, `ondesign-arena-systems`); DeepSeek's own policy governs its handling; designs are not official work by Google, Ant Group, shadcn, Apple, Microsoft, IBM or the other systems' authors
    Taste coach (`#taste`): uploaded screenshots (downscaled in the browser), notes, follow-up questions and the earlier review go through the site's server to DeepSeek's model; the server does not store them; the thread stays in the tab's sessionStorage (`ondesign-taste-session`).
+   Taste drills keep results only in the browser: `ondesign-drills-progress` (localStorage, right / total per drill and best streak) and `ondesign-drills-round` (sessionStorage, the round in progress).
 6. Google AdSense and cookies
 7. Third-party resources the browser loads (GitHub API, shields.io, jsDelivr, Unsplash) and outbound links
 8. Contact

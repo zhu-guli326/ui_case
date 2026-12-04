@@ -165,6 +165,12 @@ The route-to-requirement mapping is not repeated here; resolve it through `docs/
 - CSS: `src/features/taste/taste.css`; JS: `src/features/taste/taste.js`.
 - Server: `api/design-critique.js` (review JSON + follow-up answers, DeepSeek with image input). Issues may only link existing UI Dictionary term ids, which the function imports from `src/features/vocabulary/data/index.js`.
 
+### Taste drills
+
+- Public URL: `drills.html`.
+- CSS: `src/features/drills/drills.css`; JS: `src/features/drills/drills.js`; drill content: `src/features/drills/drills-data.js` (one principle per drill, bilingual, `render(good, language)`).
+- No server calls; progress stays in the browser.
+
 ### Shared AI helpers
 
 - `api/_lib/deepseek.js` owns DeepSeek access for every `/api/*` function: guards, rate limit, image validation and streaming. Do not copy these into a function.
