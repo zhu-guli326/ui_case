@@ -26,8 +26,9 @@ const rateLimited = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 30 });
 export const DESIGN_SYSTEMS = {
   material3: {
     name: "Google Material Design 3",
-    spec: `Material Design 3 (baseline theme).
-Color roles: primary #6750A4, on-primary #FFFFFF, primary-container #EADDFF, on-primary-container #21005D, secondary #625B71, secondary-container #E8DEF8, tertiary #7D5260, surface #FEF7FF, surface-container-low #F7F2FA, surface-container #F3EDF7, surface-container-high #ECE6F0, on-surface #1D1B20, on-surface-variant #49454F, outline #79747E, outline-variant #CAC4D0, error #B3261E.
+    spec: `Material Design 3 with Google's own product palette (as in Gmail, Drive and Calendar), not the purple baseline demo theme.
+Color roles: primary #0B57D0, on-primary #FFFFFF, primary-container #D3E3FD, on-primary-container #041E49, secondary #00639B, secondary-container #C2E7FF, tertiary #146C2E, tertiary-container #C4EED0, surface #FFFFFF, surface-container-lowest #FFFFFF, surface-container-low #F8FAFD, surface-container #F0F4F9, surface-container-high #E9EEF6, surface-container-highest #DDE3EA, on-surface #1F1F1F, on-surface-variant #444746, outline #747775, outline-variant #C4C7C5, error #B3261E.
+Use primary and primary-container for emphasis; keep large surfaces white or the light surface containers. Use secondary and tertiary only for small accents (chips, badges, icons), never as large color blocks or card backgrounds.
 Type: Roboto (load from Google Fonts). Display small 36/44, headline medium 28/36, headline small 24/32, title large 22/28, title medium 16/24 weight 500, body large 16/24, body medium 14/20, label large 14/20 weight 500.
 Shape: extra-small 4px, small 8px, medium 12px (cards), large 16px (FAB, sheets), extra-large 28px (dialogs), full (buttons, chips are 8px).
 Elevation is shown mainly with tonal surface containers, with soft shadows only on raised elements.

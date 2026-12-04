@@ -23,7 +23,8 @@ const MARK = "./assets/branding/ondesign-mark.png";
 // The ids match DESIGN_SYSTEMS in api/design-arena.js.
 // group: "global" | "china" | "mobile" (headings in the picker).
 const SYSTEMS = [
-  { id: "material3", group: "global", name: "Material 3", org: "Google", swatches: ["#6750A4", "#EADDFF", "#625B71", "#FEF7FF"], zh: "柔和的色调层级、胶囊按钮和圆润卡片", en: "Tonal color layers, pill buttons, rounded cards" },
+  // legacyPrimary: designs made before Material 3 switched from the purple baseline theme.
+  { id: "material3", group: "global", name: "Material 3", org: "Google", swatches: ["#0B57D0", "#D3E3FD", "#F0F4F9", "#146C2E"], legacyPrimary: "#6750A4", zh: "Google 产品同款：蓝色调层级、胶囊按钮、圆润卡片", en: "Google's product palette: blue tonal layers, pill buttons, rounded cards" },
   { id: "fluent", group: "global", name: "Fluent 2", org: "Microsoft", swatches: ["#0F6CBD", "#EBF3FC", "#242424", "#FAFAFA"], zh: "Segoe 字体、柔和层次、品牌蓝", en: "Segoe type, soft depth, brand blue" },
   { id: "carbon", group: "global", name: "Carbon", org: "IBM", swatches: ["#0F62FE", "#161616", "#F4F4F4", "#DA1E28"], zh: "直角、IBM Plex 字体、严谨网格", en: "Square corners, IBM Plex, a strict grid" },
   { id: "shadcn", group: "global", name: "shadcn/ui", org: "shadcn", swatches: ["#09090B", "#71717A", "#E4E4E7", "#FFFFFF"], zh: "黑白极简：细边框卡片、克制的颜色", en: "Monochrome minimal: hairline cards, restrained color" },
@@ -50,7 +51,11 @@ const systemById = (id) => SYSTEMS.find((system) => system.id === id);
 const systemName = (id) => systemById(id)?.name || id;
 // The HTML a card shows, downloads and passes on: instantly recolored when the
 // visitor picked a main color (unless that color was generated in already).
-const designHtml = (result, systemId) => (result?.color && !result.colorBaked ? recolor(result.html, systemById(systemId)?.swatches[0] || "", result.color) : result?.html || "");
+const primaryOf = (systemId, html = "") => {
+  const system = systemById(systemId);
+  return system?.legacyPrimary && html.toLowerCase().includes(system.legacyPrimary.toLowerCase()) ? system.legacyPrimary : system?.swatches[0] || "";
+};
+const designHtml = (result, systemId) => (result?.color && !result.colorBaked ? recolor(result.html, primaryOf(systemId, result.html), result.color) : result?.html || "");
 const roundSystems = (round) => (round.systems?.length ? round.systems : DEFAULT_SYSTEMS).map(systemById).filter(Boolean);
 
 const ICONS = {
