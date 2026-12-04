@@ -56,7 +56,9 @@ export function createLibraryCards({
         <div class="wall-frame">
           <span class="wall-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
           <span class="wall-category" aria-hidden="true">${category}</span>
-          <figure class="phone-frame phone-frame--card wall-phone"><div class="phone-screen"><img class="phone-media" loading="${index < 6 ? "eager" : "lazy"}" fetchpriority="${index < 3 ? "high" : "low"}" src="${poster}" alt="${isEnglish() ? `${guide.style} — ${guide.name}` : `${guide.style} — ${guide.name} 手机界面`}" decoding="async"></div></figure>
+          ${sourceGuide.device === "web"
+            ? `<figure class="browser-frame wall-browser"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">${guide.name}</span></span><img class="browser-media" loading="${index < 6 ? "eager" : "lazy"}" fetchpriority="${index < 3 ? "high" : "low"}" src="${poster}" alt="${isEnglish() ? `${guide.style} — ${guide.name} website` : `${guide.style} — ${guide.name} 网页`}" decoding="async"></figure>`
+            : `<figure class="phone-frame phone-frame--card wall-phone"><div class="phone-screen"><img class="phone-media" loading="${index < 6 ? "eager" : "lazy"}" fetchpriority="${index < 3 ? "high" : "low"}" src="${poster}" alt="${isEnglish() ? `${guide.style} — ${guide.name}` : `${guide.style} — ${guide.name} 手机界面`}" decoding="async"></div></figure>`}
           <button class="wall-open" type="button" data-preview-id="${guide.id}" data-preview-mode="${openMode}" aria-label="${copy.openPreview}: ${guide.style}, ${openLabel}"></button>
         </div>
         <div class="wall-caption">
@@ -91,7 +93,7 @@ export function createLibraryCards({
     resultCount.textContent = activeTag ? `${copy.count(guides.length)} · ${activeTagLabel}` : copy.count(guides.length);
     emptyState.hidden = guides.length !== 0;
 
-    gallery.querySelectorAll(".wall-phone img").forEach((image) => image.addEventListener("error", () => {
+    gallery.querySelectorAll(".wall-phone img, .wall-browser img").forEach((image) => image.addEventListener("error", () => {
       image.closest(".wall-frame")?.classList.add("is-unavailable");
       image.remove();
     }, { once: true }));

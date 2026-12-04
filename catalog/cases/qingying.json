@@ -1,0 +1,59 @@
+{
+  "id": "qingying",
+  "category": "web",
+  "device": "web",
+  "name": "轻盈健身",
+  "style": "健身课程预约网站",
+  "liveDemo": "./demo/qingying-fitness/index.html",
+  "poster": "./demo/qingying-fitness/screenshots/library-preview-2x.webp",
+  "preview": "#d6e2f5",
+  "reference": "深色健身照片首屏配预约按钮，本周课程表按日期切换，显示教练、时间和剩余名额",
+  "referenceImage": "./demo/qingying-fitness/screenshots/library-preview-2x.webp",
+  "prompt": "轻盈健身课程预约网站首页，Semi Design 风格：首屏深色健身照片和预约按钮，按日期切换的本周课程表（课程、教练、时间、剩余名额、预约按钮），教练团队，会员卡价格，学员评价。",
+  "summary": "首屏建立动力，课程表把预约变成一次点击：日期切换、名额和教练信息都在同一行里。",
+  "bestFor": "健身工作室、瑜伽馆、课程预约、会员服务",
+  "tags": [
+    "网页",
+    "课程预约",
+    "运动摄影"
+  ],
+  "palette": "运动蓝 / 炭黑 / 浅灰 / 状态色",
+  "layout": "导航 + 照片首屏与数据 + 本周课程表（日期切换） + 教练团队 + 会员卡价格 + 评价 + 页脚",
+  "recipe": {
+    "principle": "首屏给动力，课程表让预约只需要一次点击。",
+    "image": "首屏用有力量感的训练照片，教练用真实头像。",
+    "type": "首屏白色粗体，课程表信息 14px，名额和时间用数字强调。",
+    "components": "日期分段选择、课程行、预约按钮、教练卡、价格卡。",
+    "motion": "切换日期即时刷新课程，点击预约按钮显示已预约状态。",
+    "avoid": "课程表信息过密或每行多个同等重要的按钮。"
+  },
+  "locales": {
+    "en": {
+      "style": "Fitness class booking",
+      "reference": "A dark workout-photo hero with a booking button, and this week's timetable switching by day with coach, time and spots left",
+      "prompt": "Qingying Fitness class-booking homepage in Semi Design style: dark workout photo hero with a booking button, weekly timetable switching by day (class, coach, time, spots left, book button), coach team, membership prices, member reviews.",
+      "summary": "The hero builds motivation and the timetable makes booking one click: day switch, spots and coach in one row.",
+      "bestFor": "Fitness studios, yoga studios, class booking, memberships",
+      "tags": [
+        "Web",
+        "Class booking",
+        "Sports photography"
+      ],
+      "palette": "Sport blue / Charcoal / Light gray / Status colors",
+      "layout": "Nav + photo hero with stats + weekly timetable (day switch) + coaches + membership prices + reviews + footer",
+      "recipe": {
+        "principle": "The hero gives motivation; the timetable makes booking a single click.",
+        "image": "A powerful training photo in the hero and real portraits for coaches.",
+        "type": "Bold white hero text, 14px timetable details, numbers emphasized for spots and times.",
+        "components": "Day segmented control, class rows, book buttons, coach cards, price cards.",
+        "motion": "Switching days refreshes classes instantly; booking shows a booked state.",
+        "avoid": "An overcrowded timetable or several equally important buttons per row."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "minimal-tech"
+  ],
+  "previewImage": "./demo/qingying-fitness/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

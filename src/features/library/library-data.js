@@ -24,7 +24,32 @@ export const previewImageSets = Object.freeze({
   moe: [{ src: "./demo/moe-habits/screenshots/library-preview-2x.webp", label: { zh: "习惯首页", en: "Habits home" } }],
   moodly: [{ src: "./demo/moodly-health/screenshots/library-preview-2x.webp", label: { zh: "情绪签到", en: "Mood check-in" } }],
   reflect: [{ src: "./demo/reflect-journal/screenshots/library-preview-2x.webp", label: { zh: "日记首页", en: "Journal home" } }],
-  mimo: [{ src: "./demo/mimo-activities/screenshots/library-preview-2x.webp", label: { zh: "日程轮播", en: "Schedule carousel" } }]
+  mimo: [{ src: "./demo/mimo-activities/screenshots/library-preview-2x.webp", label: { zh: "日程轮播", en: "Schedule carousel" } }],
+  "northwind": [
+    { src: "./demo/northwind-analytics/screenshots/library-preview-2x.webp", label: { zh: "首屏", en: "Hero" } },
+    { src: "./demo/northwind-analytics/screenshots/web-screen-2.webp", label: { zh: "功能与客户", en: "Features" } },
+    { src: "./demo/northwind-analytics/screenshots/web-screen-3.webp", label: { zh: "价格方案", en: "Pricing" } }
+  ],
+  "shiguang": [
+    { src: "./demo/shiguang-coffee/screenshots/library-preview-2x.webp", label: { zh: "品牌首屏", en: "Hero" } },
+    { src: "./demo/shiguang-coffee/screenshots/web-screen-2.webp", label: { zh: "当季豆子", en: "Seasonal beans" } },
+    { src: "./demo/shiguang-coffee/screenshots/web-screen-3.webp", label: { zh: "订阅与门店", en: "Plans and stores" } }
+  ],
+  "yuanshan": [
+    { src: "./demo/yuanshan-travel/screenshots/library-preview-2x.webp", label: { zh: "搜索首屏", en: "Search hero" } },
+    { src: "./demo/yuanshan-travel/screenshots/web-screen-2.webp", label: { zh: "精选目的地", en: "Destinations" } },
+    { src: "./demo/yuanshan-travel/screenshots/web-screen-3.webp", label: { zh: "行程与评价", en: "Itinerary and reviews" } }
+  ],
+  "city-gallery": [
+    { src: "./demo/city-gallery/screenshots/library-preview-2x.webp", label: { zh: "主展首屏", en: "Feature exhibition" } },
+    { src: "./demo/city-gallery/screenshots/web-screen-2.webp", label: { zh: "展览列表", en: "Exhibitions" } },
+    { src: "./demo/city-gallery/screenshots/web-screen-3.webp", label: { zh: "开放时间与票价", en: "Hours and tickets" } }
+  ],
+  "qingying": [
+    { src: "./demo/qingying-fitness/screenshots/library-preview-2x.webp", label: { zh: "照片首屏", en: "Hero" } },
+    { src: "./demo/qingying-fitness/screenshots/web-screen-2.webp", label: { zh: "本周课程", en: "Timetable" } },
+    { src: "./demo/qingying-fitness/screenshots/web-screen-3.webp", label: { zh: "教练与会员卡", en: "Coaches and plans" } }
+  ]
 });
 
 export const featuredCaseOrder = Object.freeze(["museum", "news", "notebook"]);
@@ -32,7 +57,7 @@ export const featuredCaseOrder = Object.freeze(["museum", "news", "notebook"]);
 export const libraryCopy = Object.freeze({
   zh: {
     modes: { image: "效果图", video: "Demo 视频", live: "可点击 Demo" },
-    categories: { all: "全部", culture: "文化", commerce: "电商", editorial: "阅读", travel: "旅行", creative: "工具", wellness: "健康" },
+    categories: { all: "全部", web: "网页", culture: "文化", commerce: "电商", editorial: "阅读", travel: "旅行", creative: "工具", wellness: "健康" },
     title: "image2 UI 风格案例库",
     description: "image2 UI 风格案例库。",
     pageTitle: "案例库",
@@ -78,7 +103,7 @@ export const libraryCopy = Object.freeze({
   },
   en: {
     modes: { image: "Screens", video: "Demo video", live: "Interactive demo" },
-    categories: { all: "All", culture: "Culture", commerce: "Commerce", editorial: "Editorial", travel: "Travel", creative: "Tools", wellness: "Wellness" },
+    categories: { all: "All", web: "Web", culture: "Culture", commerce: "Commerce", editorial: "Editorial", travel: "Travel", creative: "Tools", wellness: "Wellness" },
     title: "image2 UI Style Library",
     description: "A visual style library of image2 UI cases.",
     pageTitle: "Case library",

@@ -17,6 +17,7 @@ tmp/
 demo/*/screenshots/*
 !demo/*/screenshots/library-preview-2x.png
 !demo/*/screenshots/library-preview-2x.webp
+!demo/*/screenshots/web-screen-*.webp
 !demo/artmuse-ios/screenshots/exhibitions.webp
 !demo/artmuse-ios/screenshots/detail.webp
 demo/*/.image2-ui/

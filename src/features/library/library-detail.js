@@ -251,6 +251,8 @@ export function createLibraryDetailController({
 
     previewMediaStage.classList.toggle("is-video", isVideo);
     previewMediaFrame.classList.toggle("has-wide-device-art", Boolean(guide.previewImage && !guide.liveDemo && !videoSequence));
+    // Web cases (artboard profile, set by the device preview) get a wider frame.
+    previewMediaFrame.classList.toggle("is-web-preview", activePreviewGuide.device === "web");
     previewMediaFrame.style.setProperty("--preview-source-width", `${phoneWidth}px`);
     previewMediaFrame.style.setProperty("--preview-source-height", `${phoneHeight}px`);
     [previewDialogVideo, previewDialogDemo].forEach((element) => {

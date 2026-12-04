@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻盈健身 · 课程预约</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0064FA; --primary-hover:#0062D6; --primary-light:rgba(0,100,250,.1);
+  --secondary:#0095EE; --tertiary:#6B7075;
+  --success:#3BB346; --warning:#FC8800; --danger:#F93920;
+  --t0:#1C1F23; --t1:rgba(28,31,35,.8); --t2:rgba(28,31,35,.62); --t3:rgba(28,31,35,.35);
+  --border:rgba(28,31,35,.08);
+  --fill1:rgba(46,50,56,.05); --fill2:rgba(46,50,56,.09); --fill3:rgba(46,50,56,.13);
+  --bg:#FFFFFF; --page:#F7F8FA;
+  --shadow:0 0 1px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.1);
+  --r-xs:3px; --r-sm:6px; --r-md:12px; --r-lg:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:20px;color:var(--t0);background:var(--page);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--primary);text-decoration:none}
+a:hover{color:var(--primary-hover);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;font-weight:600;color:var(--t0)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:32px;padding:0 16px;border-radius:var(--r-sm);border:1px solid transparent;
+  font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-light{background:var(--primary-light);color:var(--primary)}
+.btn-light:hover{background:rgba(0,100,250,.18)}
+.btn-border{background:transparent;border-color:var(--fill3);color:var(--t0)}
+.btn-border:hover{background:var(--fill1);border-color:var(--fill3)}
+.btn-lg{height:40px;padding:0 24px;font-size:15px}
+.btn-sm{height:24px;padding:0 10px;font-size:12px;border-radius:var(--r-xs)}
+.btn:disabled{background:var(--fill1);color:var(--t3);cursor:not-allowed;border-color:transparent}
+.btn-block{width:100%}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+}
+.nav{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;color:var(--t0)}
+.logo:hover{text-decoration:none;color:var(--t0)}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#0064FA,#0095EE);
+  display:grid;place-items:center;color:#fff;flex:none}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{
+  display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:var(--r-sm);
+  color:var(--t1);font-weight:500;
+}
+.nav-links a:hover{background:var(--fill1);color:var(--t0);text-decoration:none}
+.nav-links a.active{color:var(--primary);background:var(--primary-light)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+.menu-toggle{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:24px 0 0}
+.hero-card{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:420px;
+  display:flex;align-items:center;background:#1C1F23;
+}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero-inner{position:relative;padding:56px 56px;max-width:640px;color:#fff}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(6px);font-size:12px;font-weight:500;margin-bottom:16px;
+}
+.hero h1{font-size:40px;line-height:52px;color:#fff;letter-spacing:-.5px}
+.hero p{margin:12px 0 0;font-size:16px;line-height:26px;color:rgba(255,255,255,.82);max-width:460px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-actions .btn-light{background:rgba(255,255,255,.16);color:#fff}
+.hero-actions .btn-light:hover{background:rgba(255,255,255,.26)}
+.hero-stats{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:24px;line-height:32px;font-weight:600}
+.hero-stats div span{font-size:12px;color:rgba(255,255,255,.7)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:28px;line-height:38px;letter-spacing:-.3px}
+.sec-head p{margin:6px 0 0;color:var(--t2)}
+.card{background:var(--bg);border-radius:var(--r-md);border:1px solid var(--border);transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:0 0 1px rgba(0,0,0,.2),0 6px 18px rgba(0,0,0,.08)}
+
+/* ---------- schedule ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.day{
+  flex:none;min-width:96px;padding:10px 14px;border-radius:var(--r-sm);border:1px solid var(--border);
+  background:var(--bg);cursor:pointer;font-family:inherit;text-align:center;transition:.15s;
+}
+.day span{display:block;font-size:12px;color:var(--t2);line-height:18px}
+.day b{display:block;font-size:16px;font-weight:600;line-height:24px}
+.day:hover{border-color:var(--primary);color:var(--primary)}
+.day[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.day[aria-selected="true"] span{color:rgba(255,255,255,.8)}
+.schedule{margin-top:16px;overflow:hidden}
+.row{
+  display:grid;grid-template-columns:88px 1fr 160px 120px 132px;align-items:center;gap:16px;
+  padding:16px 24px;border-bottom:1px solid var(--border);
+}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--fill1)}
+.time{font-weight:600;font-size:16px}
+.time small{display:block;font-size:12px;font-weight:400;color:var(--t2)}
+.course{display:flex;align-items:center;gap:12px;min-width:0}
+.course .thumb{width:44px;height:44px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.course b{display:block;font-weight:600}
+.course span{font-size:12px;color:var(--t2)}
+.coach{display:flex;align-items:center;gap:8px;color:var(--t1)}
+.coach img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-xs);font-size:12px;font-weight:500}
+.tag-blue{background:var(--primary-light);color:var(--primary)}
+.tag-green{background:rgba(59,179,70,.12);color:var(--success)}
+.tag-orange{background:rgba(252,136,0,.12);color:var(--warning)}
+.tag-red{background:rgba(249,57,32,.1);color:var(--danger)}
+.tag-grey{background:var(--fill2);color:var(--t2)}
+.seats{font-size:12px;color:var(--t2)}
+.seats b{color:var(--t0);font-size:14px}
+
+/* ---------- coaches ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.coach-card{overflow:hidden;text-align:center;padding-bottom:20px}
+.coach-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.coach-card h3{font-size:16px;margin-top:16px}
+.coach-card p{margin:4px 0 12px;font-size:12px;color:var(--t2)}
+.coach-card .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+
+/* ---------- pricing ---------- */
+.price-card{padding:24px;display:flex;flex-direction:column;gap:0}
+.price-card.featured{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.price-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.price-card h3{font-size:18px}
+.price{display:flex;align-items:baseline;gap:4px;margin-bottom:4px}
+.price b{font-size:32px;font-weight:600;line-height:40px}
+.price span{color:var(--t2);font-size:12px}
+.price-card ul{list-style:none;margin:16px 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
+.price-card li{display:flex;gap:8px;align-items:flex-start;color:var(--t1);font-size:13px;line-height:20px}
+.price-card li svg{flex:none;margin-top:2px;color:var(--success)}
+.price-card .btn{margin-top:auto}
+
+/* ---------- reviews ---------- */
+.review{padding:24px}
+.stars{display:flex;gap:2px;color:#FC8800;margin-bottom:10px}
+.review p{margin:0 0 16px;color:var(--t1);line-height:22px}
+.reviewer{display:flex;align-items:center;gap:10px}
+.reviewer img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.reviewer b{display:block;font-size:13px}
+.reviewer span{font-size:12px;color:var(--t2)}
+
+/* ---------- footer ---------- */
+footer.site{background:#1C1F23;color:rgba(255,255,255,.72);padding:48px 0 28px;margin-top:24px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer.site h4{color:#fff;font-size:14px;margin-bottom:14px}
+footer.site a{color:rgba(255,255,255,.72);display:block;font-size:13px;line-height:28px}
+footer.site a:hover{color:#fff;text-decoration:none}
+footer.site .logo{color:#fff;margin-bottom:12px}
+footer.site .logo:hover{color:#fff}
+.foot-desc{font-size:13px;line-height:22px;max-width:280px;color:rgba(255,255,255,.55)}
+.foot-bottom{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;gap:12px;font-size:12px;color:rgba(255,255,255,.45);flex-wrap:wrap
+}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);z-index:100;
+  background:var(--t0);color:#fff;padding:10px 18px;border-radius:var(--r-sm);font-size:13px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:80px 1fr 120px;row-gap:12px}
+  .row .coach{grid-column:2}
+  .row .seats{grid-column:2}
+  .row .action{grid-column:3;grid-row:1/span 2}
+}
+@media(max-width:720px){
+  .wrap{padding:0 16px}
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--border);padding:8px 16px;gap:2px;
+  }
+  .nav-links.open a{height:40px}
+  .menu-toggle{display:inline-flex}
+  .nav{gap:12px}
+  .hero-inner{padding:32px 24px}
+  .hero h1{font-size:28px;line-height:38px}
+  .hero-card{min-height:0}
+  .hero-stats{gap:24px;margin-top:24px}
+  section{padding:40px 0}
+  .sec-head h2{font-size:24px;line-height:34px}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:64px 1fr;padding:16px}
+  .row .coach{grid-column:2}
+  .row .seats{grid-column:2}
+  .row .action{grid-column:2;grid-row:auto;justify-self:start}
+  .foot-grid{grid-template-columns:1fr}
+  .nav-right .btn-border{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h3l2-6 3 12 2.5-8 1.5 4h4"/></svg>
+      </span>
+      轻盈健身
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#schedule" class="active">本周课程</a>
+      <a href="#coaches">教练团队</a>
+      <a href="#pricing">会员卡</a>
+      <a href="#reviews">学员评价</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-border" data-toast="登录功能演示中">登录</button>
+      <button class="btn btn-primary" data-toast="预约通道已开启（演示）">立即预约</button>
+      <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop" width="32" height="32" alt="会员头像">
+      <button class="btn btn-border menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1400&q=80&auto=format&fit=crop" alt="健身房内进行杠铃训练">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z"/></svg>
+          新会员首月体验价 ¥199
+        </span>
+        <h1>把训练，变成一天里<br>最轻盈的时刻</h1>
+        <p>小班制团课、一对一私教、体态评估。每天 6 个时段，随时预约，随时取消。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-toast="已为你打开本周课程表">预约体验课</button>
+          <button class="btn btn-light btn-lg" data-toast="场馆参观预约已提交（演示）">预约参观场馆</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>12</b><span>位认证教练</span></div>
+          <div><b>36</b><span>节周课程</span></div>
+          <div><b>4.9</b><span>学员评分</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>本周课程表</h2>
+          <p>选择日期查看当天课程，剩余名额实时更新</p>
+        </div>
+        <button class="btn btn-light" data-toast="已切换为「全部教练」筛选（演示）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          全部教练
+        </button>
+      </div>
+
+      <div class="days" role="tablist" aria-label="选择日期">
+        <button class="day" role="tab" aria-selected="true" data-day="0"><span>周一</span><b>3/11</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="1"><span>周二</span><b>3/12</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="2"><span>周三</span><b>3/13</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="3"><span>周四</span><b>3/14</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="4"><span>周五</span><b>3/15</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="5"><span>周六</span><b>3/16</b></button>
+        <button class="day" role="tab" aria-selected="false" data-day="6"><span>周日</span><b>3/17</b></button>
+      </div>
+
+      <div class="card schedule" id="scheduleList"></div>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section id="coaches" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>教练团队</h2>
+          <p>全部持有国家职业资格认证，平均教龄 6 年</p>
+        </div>
+        <a href="#coaches">查看全部教练 →</a>
+      </div>
+      <div class="grid-4">
+        <article class="card coach-card">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80&auto=format&fit=crop" alt="教练林清禾">
+          <h3>林清禾</h3>
+          <p>普拉提 · 体态矫正</p>
+          <div class="tags"><span class="tag tag-blue">普拉提</span><span class="tag tag-grey">8 年教龄</span></div>
+        </article>
+        <article class="card coach-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop" alt="教练周牧野">
+          <h3>周牧野</h3>
+          <p>力量训练 · 增肌</p>
+          <div class="tags"><span class="tag tag-blue">力量</span><span class="tag tag-grey">6 年教龄</span></div>
+        </article>
+        <article class="card coach-card">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80&auto=format&fit=crop" alt="教练许安">
+          <h3>许 安</h3>
+          <p>燃脂搏击 · HIIT</p>
+          <div class="tags"><span class="tag tag-blue">搏击</span><span class="tag tag-grey">5 年教龄</span></div>
+        </article>
+        <article class="card coach-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&auto=format&fit=crop" alt="教练陈亦">
+          <h3>陈 亦</h3>
+          <p>瑜伽 · 呼吸放松</p>
+          <div class="tags"><span class="tag tag-blue">瑜伽</span><span class="tag tag-grey">9 年教龄</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>会员卡价格</h2>
+          <p>所有卡种均可预约团课，支持 7 天无理由退卡</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card price-card">
+          <div class="price-top"><h3>体验卡</h3><span class="tag tag-grey">新会员</span></div>
+          <div class="price"><b>¥199</b><span>/ 30 天</span></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>4 节团课任选</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>1 次体态评估</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>免费使用器械区</li>
+          </ul>
+          <button class="btn btn-border btn-block" data-toast="体验卡已加入订单（演示）">选择体验卡</button>
+        </article>
+
+        <article class="card price-card featured">
+          <div class="price-top"><h3>月卡</h3><span class="tag tag-blue">最受欢迎</span></div>
+          <div class="price"><b>¥699</b><span>/ 30 天</span></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>不限次团课预约</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>每月 2 次私教课</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>训练计划定制</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>淋浴与储物柜</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-toast="月卡已加入订单（演示）">选择月卡</button>
+        </article>
+
+        <article class="card price-card">
+          <div class="price-top"><h3>季卡</h3><span class="tag tag-green">省 ¥400</span></div>
+          <div class="price"><b>¥1,699</b><span>/ 90 天</span></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>不限次团课预约</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>每月 4 次私教课</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>营养师季度跟踪</li>
+          </ul>
+          <button class="btn btn-border btn-block" data-toast="季卡已加入订单（演示）">选择季卡</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="background:#fff;border-top:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>学员评价</h2>
+          <p>来自 1,284 位会员的真实反馈，平均评分 4.9</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card review">
+          <div class="stars" aria-label="5 分">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+          </div>
+          <p>「上了三个月普拉提，久坐的腰疼明显缓解。林教练会一个个纠正动作，小班 8 人真的照顾得到。」</p>
+          <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=120&q=80&auto=format&fit=crop" width="36" height="36" alt="学员苏晴">
+            <div><b>苏 晴</b><span>月卡会员 · 普拉提</span></div>
+          </div>
+        </article>
+        <article class="card review">
+          <div class="stars" aria-label="5 分">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+          </div>
+          <p>「预约流程很顺，临时有事提前 4 小时取消不扣次数。周末的搏击课要抢，建议早点约。」</p>
+          <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80&auto=format&fit=crop" width="36" height="36" alt="学员李维">
+            <div><b>李 维</b><span>季卡会员 · 燃脂搏击</span></div>
+          </div>
+        </article>
+        <article class="card review">
+          <div class="stars" aria-label="5 分">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7-6.2-3.6L5.8 21l1.4-7L2 9.4l7-.8z"/></svg>
+          </div>
+          <p>「第一次来做了体态评估，教练给了很具体的改善建议，不是硬推销私教，体验很好。」</p>
+          <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&q=80&auto=format&fit=crop" width="36" height="36" alt="学员张予">
+            <div><b>张 予</b><span>体验卡会员 · 瑜伽</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <span class="logo-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h3l2-6 3 12 2.5-8 1.5 4h4"/></svg>
+          </span>
+          轻盈健身
+        </a>
+        <p class="foot-desc">上海市静安区南京西路 1266 号 3 层<br>每日 07:00 – 22:00 营业</p>
+      </div>
+      <div>
+        <h4>课程</h4>
+        <a href="#schedule">团课表</a>
+        <a href="#coaches">私教预约</a>
+        <a href="#pricing">会员卡</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="#coaches">教练团队</a>
+        <a href="#reviews">学员评价</a>
+        <a href="#top" data-toast="门店信息页演示中">门店地址</a>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <a href="#top" data-toast="客服电话：400-800-1234（演示）">400-800-1234</a>
+        <a href="#top" data-toast="邮箱已复制（演示）">hello@qingying.fit</a>
+        <a href="#top" data-toast="微信公众号二维码已展示（演示）">微信公众号</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 轻盈健身工作室 · 沪ICP备 2024001234 号</span>
+      <span>隐私政策 · 服务条款</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var coaches = {
+    lin:{name:'林清禾', img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80&auto=format&fit=crop'},
+    zhou:{name:'周牧野', img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop'},
+    xu:{name:'许 安', img:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&q=80&auto=format&fit=crop'},
+    chen:{name:'陈 亦', img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80&auto=format&fit=crop'}
+  };
+  var thumbs = {
+    pilates:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=120&q=80&auto=format&fit=crop',
+    strength:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=120&q=80&auto=format&fit=crop',
+    box:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=120&q=80&auto=format&fit=crop',
+    yoga:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=120&q=80&auto=format&fit=crop',
+    hiit:'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=120&q=80&auto=format&fit=crop'
+  };
+  var data = [
+    [
+      {t:'09:00',d:'60 分钟',n:'晨间普拉提',c:'lin',k:'pilates',left:3,total:8,tag:'小班'},
+      {t:'12:30',d:'45 分钟',n:'午间燃脂 HIIT',c:'xu',k:'hiit',left:0,total:12,tag:'热门'},
+      {t:'19:00',d:'60 分钟',n:'基础力量训练',c:'zhou',k:'strength',left:5,total:10,tag:'小班'},
+      {t:'20:15',d:'50 分钟',n:'睡前舒缓瑜伽',c:'chen',k:'yoga',left:7,total:12,tag:'放松'}
+    ],
+    [
+      {t:'08:30',d:'45 分钟',n:'核心稳定训练',c:'zhou',k:'strength',left:4,total:10,tag:'小班'},
+      {t:'12:30',d:'45 分钟',n:'燃脂搏击',c:'xu',k:'box',left:1,total:12,tag:'热门'},
+      {t:'18:30',d:'60 分钟',n:'器械普拉提',c:'lin',k:'pilates',left:0,total:8,tag:'小班'},
+      {t:'20:00',d:'50 分钟',n:'阴瑜伽',c:'chen',k:'yoga',left:6,total:12,tag:'放松'}
+    ],
+    [
+      {t:'09:00',d:'60 分钟',n:'晨间普拉提',c:'lin',k:'pilates',left:2,total:8,tag:'小班'},
+      {t:'12:30',d:'45 分钟',n:'午间燃脂 HIIT',c:'xu',k:'hiit',left:5,total:12,tag:'热门'},
+      {t:'19:00',d:'60 分钟',n:'哑铃全身循环',c:'zhou',k:'strength',left:3,total:10,tag:'小班'},
+      {t:'20:15',d:'50 分钟',n:'睡前舒缓瑜伽',c:'chen',k:'yoga',left:8,total:12,tag:'放松'}
+    ],
+    [
+      {t:'08:30',d:'45 分钟',n:'核心稳定训练',c:'zhou',k:'strength',left:6,total:10,tag:'小班'},
+      {t:'12:30',d:'45 分钟',n:'燃脂搏击',c:'xu',k:'box',left:0,total:12,tag:'热门'},
+      {t:'18:30',d:'60 分钟',n:'器械普拉提',c:'lin',k:'pilates',left:1,total:8,tag:'小班'},
+      {t:'20:00',d:'50 分钟',n:'阴瑜伽',c:'chen',k:'yoga',left:4,total:12,tag:'放松'}
+    ],
+    [
+      {t:'09:00',d:'60 分钟',n:'晨间普拉提',c:'lin',k:'pilates',left:5,total:8,tag:'小班'},
+      {t:'12:30',d:'45 分钟',n:'午间燃脂 HIIT',c:'xu',k:'hiit',left:2,total:12,tag:'热门'},
+      {t:'19:00',d:'60 分钟',n:'基础力量训练',c:'zhou',k:'strength',left:4,total:10,tag:'小班'},
+      {t:'20:15',d:'50 分钟',n:'睡前舒缓瑜伽',c:'chen',k:'yoga',left:9,total:12,tag:'放松'}
+    ],
+    [
+      {t:'10:00',d:'75 分钟',n:'周末燃脂搏击',c:'xu',k:'box',left:1,total:14,tag:'热门'},
+      {t:'13:00',d:'60 分钟',n:'器械普拉提',c:'lin',k:'pilates',left:0,total:8,tag:'小班'},
+      {t:'15:30',d:'60 分钟',n:'哑铃全身循环',c:'zhou',k:'strength',left:3,total:10,tag:'小班'},
+      {t:'17:00',d:'60 分钟',n:'深度放松瑜伽',c:'chen',k:'yoga',left:6,total:12,tag:'放松'}
+    ],
+    [
+      {t:'10:00',d:'60 分钟',n:'周日晨间普拉提',c:'lin',k:'pilates',left:4,total:8,tag:'小班'},
+      {t:'13:00',d:'45 分钟',n:'家庭式 HIIT',c:'xu',k:'hiit',left:7,total:12,tag:'热门'},
+      {t:'16:00',d:'60 分钟',n:'呼吸与冥想',c:'chen',k:'yoga',left:10,total:12,tag:'放松'}
+    ]
+  ];
+
+  var list = document.getElementById('scheduleList');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.day'));
+
+  function render(i){
+    var rows = data[i].map(function(c){
+      var coach = coaches[c.c];
+      var tagClass = c.tag === '热门' ? 'tag-orange' : (c.tag === '放松' ? 'tag-green' : 'tag-blue');
+      var seatTag = c.left === 0
+        ? '<span class="tag tag-grey">已满</span>'
+        : (c.left <= 2 ? '<span class="tag tag-red">仅剩 ' + c.left + ' 位</span>' : '');
+      var btn = c.left === 0
+        ? '<button class="btn btn-sm" disabled>已满</button>'
+        : '<button class="btn btn-primary btn-sm" data-toast="已预约「' + c.n + '」（演示）">预约</button>';
+      return '<div class="row">' +
+        '<div class="time">' + c.t + '<small>' + c.d + '</small></div>' +
+        '<div class="course"><img class="thumb" src="' + thumbs[c.k] + '" width="44" height="44" alt="' + c.n + '课程">' +
+          '<div><b>' + c.n + '</b><span class="tag ' + tagClass + '" style="padding:0 6px;height:18px;margin-top:2px">' + c.tag + '</span></div></div>' +
+        '<div class="coach"><img src="' + coach.img + '" width="28" height="28" alt="' + coach.name + '教练">' + coach.name + '</div>' +
+        '<div class="seats">剩余 <b>' + c.left + '</b> / ' + c.total + ' ' + seatTag + '</div>' +
+        '<div class="action">' + btn + '</div>' +
+      '</div>';
+    }).join('');
+    list.innerHTML = rows;
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      render(Number(tab.dataset.day));
+    });
+  });
+  render(0);
+
+  // toast + generic actions
+  var toast = document.getElementById('toast'), timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-toast]');
+    if(!el) return;
+    e.preventDefault();
+    showToast(el.getAttribute('data-toast'));
+  });
+
+  // mobile menu
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+  });
+})();
+</script>
+</body>
+</html>

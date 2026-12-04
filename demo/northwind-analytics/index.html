@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind — 让每个决策都有数据支撑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff; --fg:#09090B; --card:#fff; --muted:#F4F4F5; --muted-fg:#71717A;
+    --accent:#F4F4F5; --border:#E4E4E7; --primary:#18181B; --primary-fg:#FAFAFA;
+    --secondary:#F4F4F5; --secondary-fg:#18181B; --destructive:#EF4444; --ring:#A1A1AA;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-0.02em;line-height:1.2}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+  .muted{color:var(--muted-fg)}
+  .xs{font-size:12px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:36px;padding:0 16px;border-radius:8px;border:1px solid transparent;
+    font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;
+    transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,transform .05s;
+  }
+  .btn:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .btn:active{transform:translateY(1px)}
+  .btn-default{background:var(--primary);color:var(--primary-fg)}
+  .btn-default:hover{background:#2b2b30}
+  .btn-outline{background:#fff;border-color:var(--border);color:var(--fg);box-shadow:0 1px 2px rgba(9,9,11,.04)}
+  .btn-outline:hover{background:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--fg)}
+  .btn-ghost:hover{background:var(--accent)}
+  .btn-secondary{background:var(--secondary);color:var(--secondary-fg)}
+  .btn-secondary:hover{background:#e9e9ec}
+  .btn-lg{height:42px;padding:0 22px;font-size:15px;border-radius:8px}
+  .btn-sm{height:32px;padding:0 12px;font-size:13px}
+  .btn-block{width:100%}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;
+    border-radius:999px;border:1px solid var(--border);background:#fff;
+    font-size:12px;font-weight:500;color:var(--muted-fg);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#22C55E;flex:none}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;gap:24px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-0.02em}
+  .brand svg{flex:none}
+  .nav-links{display:flex;align-items:center;gap:2px;margin-left:8px}
+  .nav-links a{
+    padding:6px 10px;border-radius:6px;font-size:14px;color:var(--muted-fg);
+    transition:color .15s,background-color .15s;
+  }
+  .nav-links a:hover{color:var(--fg);background:var(--accent)}
+  .nav-links a:active{background:#e9e9ec}
+  .nav-links a:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .burger{display:none;background:#fff;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer}
+  .burger:hover{background:var(--accent)}
+  .burger:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+  .mobile-menu{display:none;border-bottom:1px solid var(--border);background:#fff}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:10px 24px;font-size:14px;color:var(--fg)}
+  .mobile-menu a:hover{background:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 0;text-align:center}
+  .hero h1{font-size:52px;line-height:1.08}
+  .hero .sub{max-width:620px;margin:20px auto 0;font-size:17px;line-height:1.6;color:var(--muted-fg)}
+  .hero-actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .hero-note{margin-top:14px;font-size:12px;color:var(--muted-fg)}
+
+  /* dashboard mock */
+  .shot{
+    margin-top:52px;border:1px solid var(--border);border-radius:12px;background:#fff;
+    box-shadow:0 1px 2px rgba(9,9,11,.05),0 24px 48px -24px rgba(9,9,11,.18);
+    overflow:hidden;text-align:left;
+  }
+  .shot-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:#fcfcfc}
+  .traffic{display:flex;gap:6px}
+  .traffic i{width:10px;height:10px;border-radius:50%;background:#E4E4E7;display:block}
+  .shot-url{
+    flex:1;height:24px;border-radius:6px;background:var(--muted);border:1px solid var(--border);
+    display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--muted-fg);gap:6px;
+  }
+  .shot-body{display:grid;grid-template-columns:196px 1fr}
+  .shot-side{border-right:1px solid var(--border);padding:14px 10px;background:#fcfcfc}
+  .side-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;font-size:13px;color:var(--muted-fg)}
+  .side-item.active{background:var(--accent);color:var(--fg);font-weight:500}
+  .shot-main{padding:18px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kpi{border:1px solid var(--border);border-radius:8px;padding:12px}
+  .kpi .lbl{font-size:12px;color:var(--muted-fg)}
+  .kpi .val{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-top:2px}
+  .kpi .delta{font-size:11px;color:#16A34A;margin-top:2px}
+  .chart-card{margin-top:12px;border:1px solid var(--border);border-radius:8px;padding:14px}
+  .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .legend{display:flex;gap:12px;font-size:11px;color:var(--muted-fg)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:2px;display:block}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+  .sec-head h2{font-size:32px}
+  .sec-head p{margin-top:12px;font-size:16px;color:var(--muted-fg)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:10px}
+
+  .logos{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:36px 0;background:#fff}
+  .logos p{text-align:center;font-size:12px;color:var(--muted-fg);margin-bottom:22px}
+  .logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 44px}
+  .logo-row span{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:#A1A1AA;letter-spacing:-0.01em;transition:color .15s}
+  .logo-row span:hover{color:var(--fg)}
+
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:88px}
+  .feature:last-child{margin-bottom:0}
+  .feature.rev .feature-media{order:-1}
+  .feature h3{font-size:24px;margin-bottom:12px}
+  .feature p{color:var(--muted-fg);font-size:15px;line-height:1.65}
+  .flist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:11px}
+  .flist li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+  .flist svg{flex:none;margin-top:2px}
+  .feature-media{
+    border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fcfcfc;
+    box-shadow:0 1px 2px rgba(9,9,11,.05);
+  }
+  .feature-media img{width:100%;aspect-ratio:16/11;object-fit:cover}
+
+  /* ---------- pricing ---------- */
+  .billing{display:flex;justify-content:center;margin-bottom:36px}
+  .seg{display:inline-flex;align-items:center;gap:4px;background:var(--muted);padding:4px;border-radius:8px}
+  .seg button{
+    font:inherit;font-size:13px;font-weight:500;height:30px;padding:0 14px;border:0;border-radius:6px;
+    background:transparent;color:var(--muted-fg);cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .seg button:hover{color:var(--fg)}
+  .seg button[aria-selected="true"]{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(9,9,11,.08)}
+  .seg button:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+  .save{font-size:11px;font-weight:600;color:#16A34A;background:#F0FDF4;border:1px solid #DCFCE7;border-radius:999px;padding:1px 6px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+  .plan{border:1px solid var(--border);border-radius:12px;background:#fff;padding:24px;box-shadow:0 1px 2px rgba(9,9,11,.04);display:flex;flex-direction:column;gap:16px}
+  .plan.pop{border-color:#18181B;box-shadow:0 1px 2px rgba(9,9,11,.05),0 16px 32px -20px rgba(9,9,11,.3)}
+  .plan-top{display:flex;align-items:center;justify-content:space-between}
+  .plan h3{font-size:16px}
+  .price{display:flex;align-items:baseline;gap:4px}
+  .price .num{font-size:36px;font-weight:600;letter-spacing:-0.03em}
+  .price .per{font-size:13px;color:var(--muted-fg)}
+  .plan .desc{font-size:13px;color:var(--muted-fg);min-height:38px}
+  .plan ul{list-style:none;padding:16px 0 0;margin:0;border-top:1px solid var(--border);display:grid;gap:10px}
+  .plan li{display:flex;gap:9px;font-size:13.5px;align-items:flex-start}
+  .plan li svg{flex:none;margin-top:2px}
+  .plan li.off{color:#A1A1AA}
+  .plan li.off svg{opacity:.5}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+  details{border:1px solid var(--border);border-radius:12px;background:#fff;padding:0 18px;transition:background-color .15s}
+  details[open]{background:#fcfcfc}
+  details summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 0;font-size:14.5px;font-weight:500;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary:hover{color:#3f3f46}
+  details summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+  details summary .plus{transition:transform .2s;color:var(--muted-fg);flex:none}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details .ans{padding:0 0 16px;font-size:14px;color:var(--muted-fg);line-height:1.65;max-width:640px}
+
+  /* ---------- cta ---------- */
+  .cta-band{background:var(--muted);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:44px 0;flex-wrap:wrap}
+  .cta-inner h2{font-size:24px}
+  .cta-inner p{color:var(--muted-fg);margin-top:6px;font-size:14px}
+
+  /* ---------- footer ---------- */
+  footer{padding:56px 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px}
+  .foot-col h4{font-size:12px;font-weight:600;color:var(--muted-fg);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+  .foot-col a{display:block;font-size:13.5px;color:var(--muted-fg);padding:4px 0;transition:color .15s}
+  .foot-col a:hover{color:var(--fg)}
+  .foot-col a:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+  .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .foot-bottom p{font-size:12px;color:var(--muted-fg)}
+  .foot-bottom .links{display:flex;gap:18px}
+  .foot-bottom .links a{font-size:12px;color:var(--muted-fg)}
+  .foot-bottom .links a:hover{color:var(--fg)}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:80;
+    background:var(--primary);color:var(--primary-fg);border-radius:8px;padding:10px 16px;
+    font-size:13px;box-shadow:0 8px 24px rgba(9,9,11,.25);opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:960px){
+    .hero h1{font-size:38px}
+    .hero{padding-top:52px}
+    .shot-body{grid-template-columns:1fr}
+    .shot-side{display:none}
+    .feature{grid-template-columns:1fr;gap:28px;margin-bottom:64px}
+    .feature.rev .feature-media{order:0}
+    .plans{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+    section{padding:64px 0}
+    .sec-head h2{font-size:26px}
+  }
+  @media (max-width:760px){
+    .nav-links,.nav-right .btn-ghost,.nav-right .btn-outline{display:none}
+    .burger{display:inline-flex}
+    .kpis{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .hero .sub{font-size:15px}
+    .cta-inner{padding:36px 0}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Northwind 首页">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#09090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>
+      Northwind
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#product">产品</a>
+      <a href="#solutions">方案</a>
+      <a href="#pricing">价格</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-ghost btn-sm" data-toast="登录入口已打开（演示）">登录</button>
+      <button class="btn btn-default btn-sm" data-toast="免费试用申请已提交（演示）">免费试用</button>
+      <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#product">产品</a>
+    <a href="#solutions">方案</a>
+    <a href="#pricing">价格</a>
+    <a href="#docs">文档</a>
+    <a href="#" data-toast="登录入口已打开（演示）">登录</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="badge"><span class="dot"></span>v3.2 已发布 · 新增实时数据管道</span>
+    <h1 style="margin-top:20px">让每个决策<br>都有数据支撑</h1>
+    <p class="sub">Northwind 把分散在 CRM、数据库和广告后台的数据汇成一块实时看板。无需写 SQL，5 分钟搭好第一张报表。</p>
+    <div class="hero-actions">
+      <button class="btn btn-default btn-lg" data-toast="免费试用已开通（演示）">免费试用 14 天</button>
+      <button class="btn btn-outline btn-lg" data-toast="预约演示：我们会尽快联系你（演示）">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg>
+        预约产品演示
+      </button>
+    </div>
+    <p class="hero-note">无需信用卡 · 支持 SSO 与私有化部署</p>
+
+    <!-- dashboard mock -->
+    <div class="shot" role="img" aria-label="Northwind 产品仪表盘界面预览">
+      <div class="shot-bar">
+        <div class="traffic"><i></i><i></i><i></i></div>
+        <div class="shot-url">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          app.northwind.io/overview
+        </div>
+      </div>
+      <div class="shot-body">
+        <aside class="shot-side">
+          <div class="side-item active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            总览
+          </div>
+          <div class="side-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg>
+            增长分析
+          </div>
+          <div class="side-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>
+            数据源
+          </div>
+          <div class="side-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            报表
+          </div>
+          <div class="side-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            设置
+          </div>
+        </aside>
+        <div class="shot-main">
+          <div class="kpis">
+            <div class="kpi"><div class="lbl">月度经常性收入</div><div class="val">¥1,284,600</div><div class="delta">↑ 12.4% 环比</div></div>
+            <div class="kpi"><div class="lbl">活跃工作区</div><div class="val">3,942</div><div class="delta">↑ 6.1% 环比</div></div>
+            <div class="kpi"><div class="lbl">流失率</div><div class="val">1.8%</div><div class="delta" style="color:#71717A">↓ 0.3pt 环比</div></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head">
+              <div style="font-size:13px;font-weight:600">收入与试用转化</div>
+              <div class="legend"><span><i style="background:#18181B"></i>订阅收入</span><span><i style="background:#A1A1AA"></i>试用转化</span></div>
+            </div>
+            <svg viewBox="0 0 560 150" width="100%" height="150" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="30" x2="560" y2="30" stroke="#F4F4F5"/>
+              <line x1="0" y1="70" x2="560" y2="70" stroke="#F4F4F5"/>
+              <line x1="0" y1="110" x2="560" y2="110" stroke="#F4F4F5"/>
+              <path d="M0 118 L80 104 L160 112 L240 78 L320 84 L400 52 L480 40 L560 24 L560 150 L0 150 Z" fill="#F4F4F5"/>
+              <path d="M0 118 L80 104 L160 112 L240 78 L320 84 L400 52 L480 40 L560 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M0 132 L80 126 L160 130 L240 118 L320 122 L400 108 L480 102 L560 96" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <circle cx="400" cy="52" r="3.5" fill="#18181B"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOS -->
+  <div class="logos" id="solutions">
+    <div class="wrap">
+      <p>已有 4,000+ 团队用 Northwind 做日常决策</p>
+      <div class="logo-row">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Lumen</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Quadra</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 18H3z"/></svg>Vertex</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg>Hexon</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>Orbital</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20L12 4l9 16z"/></svg>Peakline</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">核心能力</div>
+        <h2>从接入数据到交付洞察，一条链路</h2>
+        <p>把工程、分析、业务放进同一个工作区，报表不再是每周一次的等待。</p>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>一键接入 60+ 数据源</h3>
+          <p>MySQL、Postgres、Salesforce、Stripe、广告平台都能直连。增量同步每 5 分钟一次，字段变更自动感知。</p>
+          <ul class="flist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>无需 ETL 脚本，控制台点选即可建管道</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>行级权限与字段脱敏开箱可用</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format&fit=crop" alt="屏幕上显示的深色数据分析图表" width="900" height="619" loading="lazy">
+        </div>
+      </div>
+
+      <div class="feature rev">
+        <div>
+          <h3>自然语言问数，秒级出图</h3>
+          <p>用中文直接提问「上季度华东区新签客户贡献了多少收入」，Northwind 会生成查询、图表和可分享的链接。</p>
+          <ul class="flist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>查询过程完全透明，可查看背后的 SQL</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>结果可一键固定到团队看板</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80&auto=format&fit=crop" alt="团队在开放办公室用笔记本电脑协作" width="900" height="619" loading="lazy">
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>告警与订阅，主动送达</h3>
+          <p>设定阈值后，异常会通过飞书、企业微信或邮件推给对应负责人，并附上变化归因。</p>
+          <ul class="flist">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>按团队、地区或客户分层订阅周报</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>审计日志记录每一次数据导出</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80&auto=format&fit=crop" alt="复式办公室内的产品演示会议" width="900" height="619" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background:#fcfcfc;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">价格</div>
+        <h2>按团队规模选择，随时升级</h2>
+        <p>所有方案均包含无限看板与 14 天全功能试用。</p>
+      </div>
+
+      <div class="billing">
+        <div class="seg" role="tablist" aria-label="计费周期">
+          <button role="tab" aria-selected="true" data-cycle="month">月付</button>
+          <button role="tab" aria-selected="false" data-cycle="year">年付 <span class="save">省 20%</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-top"><h3>入门版</h3></div>
+          <div class="price"><span class="num" data-m="¥299" data-y="¥239">¥299</span><span class="per" data-per>/月</span></div>
+          <p class="desc">适合刚开始建立数据习惯的小团队。</p>
+          <button class="btn btn-outline btn-block" data-toast="已选择入门版（演示）">开始试用</button>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>5 个成员席位</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 个数据源连接</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>每日同步一次</li>
+            <li class="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>自然语言问数</li>
+            <li class="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>SSO 与审计日志</li>
+          </ul>
+        </div>
+
+        <div class="plan pop">
+          <div class="plan-top"><h3>团队版</h3><span class="badge" style="border-color:#18181B;color:#18181B">最受欢迎</span></div>
+          <div class="price"><span class="num" data-m="¥899" data-y="¥719">¥899</span><span class="per" data-per>/月</span></div>
+          <p class="desc">成长型团队的主力方案，覆盖分析与协作。</p>
+          <button class="btn btn-default btn-block" data-toast="团队版试用已开通（演示）">开始试用</button>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>25 个成员席位</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>无限数据源连接</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>5 分钟增量同步</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>自然语言问数</li>
+            <li class="off"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>私有化部署</li>
+          </ul>
+        </div>
+
+        <div class="plan">
+          <div class="plan-top"><h3>企业版</h3></div>
+          <div class="price"><span class="num" data-m="定制" data-y="定制">定制</span><span class="per" data-per>按需报价</span></div>
+          <p class="desc">面向对合规、规模与稳定性有要求的组织。</p>
+          <button class="btn btn-outline btn-block" data-toast="已收到企业版咨询，销售会联系你（演示）">联系销售</button>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>无限席位与工作区</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>实时数据管道</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SSO、SCIM 与审计日志</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>专属客户成功经理</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>私有化 / VPC 部署</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="docs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">常见问题</div>
+        <h2>还有疑问？</h2>
+        <p>没找到答案可以写信给 support@northwind.io，工作日 2 小时内回复。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>试用期结束后数据会保留吗？
+            <svg class="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="ans">会。试用结束后工作区进入只读状态，数据保留 90 天。期间随时升级即可恢复完整功能，无需重新接入数据源。</div>
+        </details>
+        <details>
+          <summary>支持哪些数据源和数据库？
+            <svg class="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="ans">目前支持 MySQL、PostgreSQL、ClickHouse、BigQuery、Snowflake，以及 Salesforce、Stripe、飞书多维表格和主流广告平台，共 60 余种连接器。</div>
+        </details>
+        <details>
+          <summary>能否私有化部署在我们自己的 VPC 里？
+            <svg class="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="ans">企业版支持 Docker Compose 与 Kubernetes 两种部署方式，数据不出内网。我们提供部署清单、升级脚本与专属支持通道。</div>
+        </details>
+        <details>
+          <summary>如何按席位计费？离职成员会退费吗？
+            <svg class="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="ans">席位按自然月计费。移除成员后，下一个计费周期会自动按新席位数量结算，无需联系销售。</div>
+        </details>
+        <details>
+          <summary>是否提供发票与年度合同？
+            <svg class="plus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="ans">支持增值税专用发票与普通发票，可在控制台自助申请。年付方案可签订年度框架合同并支持对公转账。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>今天就把第一张看板跑起来</h2>
+        <p>14 天全功能试用，无需信用卡，随时取消。</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-default btn-lg" data-toast="免费试用已开通（演示）">免费试用</button>
+        <button class="btn btn-outline btn-lg" data-toast="已打开文档中心（演示）">阅读文档</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="brand" href="#top" style="margin-bottom:12px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>
+          Northwind
+        </a>
+        <p class="xs muted" style="max-width:220px">为团队打造的数据分析平台，让每个决策都有依据。</p>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#product">数据接入</a>
+        <a href="#product">自然语言问数</a>
+        <a href="#product">告警订阅</a>
+        <a href="#pricing">价格</a>
+      </div>
+      <div class="foot-col">
+        <h4>方案</h4>
+        <a href="#solutions">电商零售</a>
+        <a href="#solutions">SaaS 增长</a>
+        <a href="#solutions">金融合规</a>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <a href="#docs">文档中心</a>
+        <a href="#docs">API 参考</a>
+        <a href="#docs">状态页</a>
+        <a href="#docs">更新日志</a>
+      </div>
+      <div class="foot-col">
+        <h4>公司</h4>
+        <a href="#" data-toast="关于我们页面（演示）">关于我们</a>
+        <a href="#" data-toast="招聘页面（演示）">招聘</a>
+        <a href="#" data-toast="联系销售（演示）">联系我们</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 Northwind Analytics, Inc. 保留所有权利。</p>
+      <div class="links">
+        <a href="#" data-toast="隐私政策（演示）">隐私政策</a>
+        <a href="#" data-toast="服务条款（演示）">服务条款</a>
+        <a href="#" data-toast="安全说明（演示）">安全</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // toast
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-toast]');
+    if(t){ e.preventDefault(); toast(t.getAttribute('data-toast')); }
+  });
+
+  // mobile menu
+  var burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+
+  // billing toggle
+  var tabs = document.querySelectorAll('.seg [role="tab"]');
+  var nums = document.querySelectorAll('.price .num');
+  var pers = document.querySelectorAll('[data-per]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      var year = tab.getAttribute('data-cycle') === 'year';
+      nums.forEach(function(n){
+        var v = n.getAttribute(year ? 'data-y' : 'data-m');
+        n.textContent = v;
+        n.style.fontSize = v.length > 4 ? '26px' : '';
+      });
+      pers.forEach(function(p){
+        var plan = p.closest('.plan');
+        var isCustom = plan.querySelector('.num').getAttribute('data-m') === '定制';
+        p.textContent = isCustom ? '按需报价' : (year ? '/月，按年计费' : '/月');
+      });
+      toast(year ? '已切换为年付，立省 20%（演示）' : '已切换为月付（演示）');
+    });
+  });
+
+  // smooth anchor without page jump for demo links
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length > 1){
+        var target = document.querySelector(id);
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+</script>
+</body>
+</html>

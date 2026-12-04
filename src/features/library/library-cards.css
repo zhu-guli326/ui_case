@@ -378,6 +378,97 @@
   transition: width .35s cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Browser frame for web cases (cards and spotlight) --------------------- */
+
+.browser-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 24px 38px -20px rgba(18, 24, 19, .45);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+  background: #f3f3f1;
+}
+
+.browser-bar i {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0605a;
+}
+
+.browser-bar i:nth-child(2) { background: #e6b142; }
+.browser-bar i:nth-child(3) { background: #5bb956; }
+
+.browser-url {
+  flex: 1;
+  min-width: 0;
+  max-width: 60%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e6e6e2;
+  color: #6b6b66;
+  font-size: 9px;
+  line-height: 13px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  background: #f7f7f5;
+}
+
+.wall-browser {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  margin: 0;
+  transform: translateY(0);
+  transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .32s ease;
+}
+
+.wall-card:hover .wall-browser {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 32px 46px -20px rgba(18, 24, 19, .5);
+  transform: translateY(-6px);
+}
+
+.spotlight-browser {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(100%, 600px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.spotlight-browser[hidden] { display: none; }
+.spotlight-visual.is-web { padding-bottom: 76px; }
+.spotlight-browser:hover { transform: rotate(0deg) translateY(-6px); }
+.spotlight-browser .browser-bar { height: 28px; }
+.spotlight-browser .browser-bar i { width: 9px; height: 9px; }
+.spotlight-browser .browser-url { font-size: 11px; line-height: 16px; }
+.spotlight-browser:focus-visible { outline: 2px solid var(--ds-color-text); outline-offset: 4px; border-radius: 12px; }
+
 /* Wall cards ----------------------------------------------------------- */
 
 .wall-card {
@@ -808,7 +899,9 @@
   }
 
   .wall-card:hover .wall-frame,
-  .wall-card:hover .wall-phone,
+  .wall-card:hover .wall-browser,
+  .spotlight-browser:hover,
+.wall-card:hover .wall-phone,
   .wall-action:hover span {
     transform: none;
   }

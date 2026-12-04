@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市美术馆 · 展览与购票</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0F62FE; --blue-hover:#0050E6; --blue-active:#002D9C;
+    --text:#161616; --text-2:#525252; --helper:#6F6F6F;
+    --bg:#FFFFFF; --layer-1:#F4F4F4; --layer-2:#FFFFFF;
+    --border-subtle:#E0E0E0; --border-strong:#8D8D8D;
+    --error:#DA1E28; --success:#24A148; --warning:#F1C21B; --info:#0043CE;
+    --shell:#161616;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"IBM Plex Sans","IBM Plex Sans SC",-apple-system,"Segoe UI",sans-serif;
+    font-size:14px; line-height:20px; letter-spacing:.16px;
+  }
+  h1,h2,h3,h4,p{margin:0;}
+  a{color:var(--blue); text-decoration:none;}
+  a:hover{color:var(--blue-hover); text-decoration:underline;}
+  a:active{color:var(--blue-active);}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
+    outline:2px solid var(--blue); outline-offset:-2px;
+  }
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:"IBM Plex Mono",monospace; letter-spacing:0;}
+
+  /* ---------- UI shell header ---------- */
+  header.shell{background:var(--shell); color:#fff;}
+  .shell-inner{display:flex; align-items:center; gap:0; height:48px; max-width:1280px; margin:0 auto; padding:0 16px;}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:600; font-size:14px; white-space:nowrap; letter-spacing:.16px;}
+  .brand:hover{color:#fff; text-decoration:none;}
+  .brand svg{flex:0 0 auto;}
+  nav.mainnav{display:flex; align-items:stretch; height:48px; margin-left:32px;}
+  nav.mainnav a{
+    display:flex; align-items:center; padding:0 16px; color:#F4F4F4; font-size:14px;
+    border-bottom:3px solid transparent; border-top:3px solid transparent;
+  }
+  nav.mainnav a:hover{background:#2C2C2C; color:#fff; text-decoration:none;}
+  nav.mainnav a:active{background:#393939;}
+  nav.mainnav a[aria-current="page"]{border-bottom-color:#fff; font-weight:600; color:#fff;}
+  .shell-actions{margin-left:auto; display:flex; align-items:center; gap:8px;}
+  .icon-btn{
+    width:40px; height:40px; display:grid; place-items:center; background:transparent;
+    border:1px solid transparent; color:#F4F4F4; cursor:pointer;
+  }
+  .icon-btn:hover{background:#2C2C2C;}
+  .icon-btn:active{background:#393939;}
+  .menu-toggle{display:none;}
+  .mobile-nav{display:none; background:var(--shell); border-top:1px solid #393939;}
+  .mobile-nav.open{display:block;}
+  .mobile-nav a{display:block; padding:12px 16px; color:#F4F4F4; font-size:14px; border-bottom:1px solid #262626;}
+  .mobile-nav a:hover{background:#2C2C2C; text-decoration:none;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:space-between; gap:16px;
+    height:48px; padding:0 16px; min-width:180px; border:1px solid transparent;
+    background:var(--blue); color:#fff; font:inherit; font-size:14px; letter-spacing:.16px;
+    cursor:pointer; text-align:left; border-radius:0;
+  }
+  .btn:hover{background:var(--blue-hover); color:#fff; text-decoration:none;}
+  .btn:active{background:var(--blue-active);}
+  .btn svg{flex:0 0 auto;}
+  .btn.tertiary{background:transparent; color:var(--blue); border-color:var(--blue);}
+  .btn.tertiary:hover{background:var(--blue); color:#fff;}
+  .btn.tertiary:active{background:var(--blue-active); border-color:var(--blue-active);}
+  .btn.ghost{background:transparent; color:#fff; border-color:#fff;}
+  .btn.ghost:hover{background:#fff; color:var(--text);}
+  .btn.ghost:active{background:#E0E0E0; color:var(--text);}
+  .btn.sm{height:40px; min-width:0; padding:0 12px;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--layer-1); border-bottom:1px solid var(--border-subtle);}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:48px; padding:48px 0 56px; align-items:center;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.32px; color:var(--text-2); text-transform:uppercase; margin-bottom:16px;}
+  .eyebrow .dot{width:8px; height:8px; background:var(--success);}
+  .hero h1{font-size:44px; line-height:52px; font-weight:300; letter-spacing:0;}
+  .hero .sub{margin-top:16px; font-size:16px; line-height:24px; color:var(--text-2); max-width:44ch;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 32px; margin-top:24px; padding-top:24px; border-top:1px solid var(--border-subtle);}
+  .hero-meta div{font-size:13px; color:var(--text-2);}
+  .hero-meta strong{display:block; font-size:16px; color:var(--text); font-weight:500; margin-top:2px;}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:1px; margin-top:32px;}
+  .hero-img{position:relative; aspect-ratio:4/3; overflow:hidden; background:#000;}
+  .hero-img img{width:100%; height:100%; object-fit:cover;}
+  .hero-cap{position:absolute; left:0; bottom:0; right:0; padding:12px 16px; background:rgba(22,22,22,.82); color:#F4F4F4; font-size:12px; letter-spacing:.32px;}
+
+  /* ---------- sections ---------- */
+  section{padding:48px 0;}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:24px;}
+  h2{font-size:32px; line-height:40px; font-weight:400; letter-spacing:0;}
+  .sec-head p{color:var(--text-2); font-size:14px; margin-top:8px; max-width:60ch;}
+
+  /* tabs */
+  .tabs{display:flex; border-bottom:1px solid var(--border-subtle); gap:0; margin-bottom:24px; overflow-x:auto;}
+  .tabs button{
+    background:none; border:0; border-bottom:2px solid transparent; padding:12px 16px;
+    font:inherit; font-weight:500; color:var(--text-2); cursor:pointer; white-space:nowrap;
+  }
+  .tabs button:hover{color:var(--text); background:var(--layer-1);}
+  .tabs button[aria-selected="true"]{color:var(--text); border-bottom-color:var(--text);}
+  .tabs button:focus-visible{outline:2px solid var(--blue); outline-offset:-2px;}
+
+  /* exhibition cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border-subtle); border:1px solid var(--border-subtle);}
+  .card{background:var(--layer-2); display:flex; flex-direction:column;}
+  .card .thumb{aspect-ratio:3/2; overflow:hidden; background:var(--layer-1);}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease;}
+  .card:hover .thumb img{transform:scale(1.03);}
+  .card .body{padding:16px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .tag{
+    display:inline-block; font-size:12px; line-height:16px; letter-spacing:.32px; padding:2px 8px;
+    border:1px solid var(--border-subtle); background:var(--layer-1); color:var(--text-2); align-self:flex-start;
+  }
+  .tag.live{background:#DEFBE6; border-color:#A7F0BA; color:#0E6027;}
+  .tag.soon{background:#FCF4D6; border-color:#F1C21B; color:#684E00;}
+  .card h3{font-size:18px; line-height:24px; font-weight:500; letter-spacing:0;}
+  .card .meta{font-size:13px; color:var(--text-2); line-height:18px;}
+  .card .foot{margin-top:auto; padding-top:12px; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .card .foot a{font-size:14px; display:inline-flex; align-items:center; gap:8px;}
+
+  /* visit / price table */
+  .cols{display:grid; grid-template-columns:1.4fr 1fr; gap:48px; align-items:start;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  thead th{background:#E0E0E0; text-align:left; font-weight:600; font-size:14px; line-height:18px; padding:12px 16px; color:var(--text);}
+  tbody td{padding:14px 16px; border-bottom:1px solid var(--border-subtle); vertical-align:top;}
+  tbody tr:nth-child(even) td{background:#FAFAFA;}
+  tbody tr:hover td{background:#F0F4FF;}
+  td.num{font-family:"IBM Plex Mono",monospace; white-space:nowrap;}
+  .badge-free{color:var(--success); font-weight:500;}
+  .caption{font-size:12px; color:var(--helper); margin-top:12px; letter-spacing:.32px;}
+
+  /* notice */
+  .notice{background:var(--layer-1); border:1px solid var(--border-subtle);}
+  .notice-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--border-subtle);}
+  .notice-item{background:var(--layer-1); padding:20px 24px; display:flex; gap:16px;}
+  .notice-item .ico{flex:0 0 32px; color:var(--blue);}
+  .notice-item h4{font-size:14px; line-height:18px; font-weight:600; margin-bottom:4px;}
+  .notice-item p{font-size:13px; line-height:19px; color:var(--text-2);}
+
+  /* notification banner */
+  .banner{display:flex; gap:16px; padding:16px 20px; background:#EDF5FF; border-left:4px solid var(--info); margin-bottom:24px;}
+  .banner svg{flex:0 0 20px; color:var(--info); margin-top:2px;}
+  .banner p{font-size:14px; line-height:20px; color:var(--text);}
+  .banner a{font-weight:500;}
+
+  /* footer */
+  footer{background:var(--shell); color:#C6C6C6; padding:48px 0 32px; margin-top:8px;}
+  .foot-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:32px;}
+  footer h5{color:#fff; font-size:14px; font-weight:600; margin:0 0 12px;}
+  footer ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  footer a{color:#C6C6C6; font-size:13px;}
+  footer a:hover{color:#fff;}
+  .foot-brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:600; margin-bottom:12px;}
+  footer p{font-size:13px; line-height:20px; color:#A8A8A8; max-width:34ch;}
+  .foot-bottom{margin-top:40px; padding-top:24px; border-top:1px solid #393939; display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; font-size:12px; color:#8D8D8D; letter-spacing:.32px;}
+
+  /* toast */
+  .toast{
+    position:fixed; right:24px; bottom:24px; z-index:50; display:flex; align-items:flex-start; gap:12px;
+    background:#fff; border:1px solid var(--border-subtle); border-left:4px solid var(--success);
+    padding:14px 16px; max-width:340px; box-shadow:0 2px 6px rgba(0,0,0,.2);
+    transform:translateY(16px); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+  }
+  .toast.show{opacity:1; transform:translateY(0);}
+  .toast svg{flex:0 0 20px; color:var(--success); margin-top:1px;}
+  .toast span{font-size:14px; line-height:20px;}
+
+  /* responsive */
+  @media (max-width:900px){
+    nav.mainnav{display:none;}
+    .menu-toggle{display:grid;}
+    .hero-grid{grid-template-columns:1fr; gap:32px; padding:32px 0 40px;}
+    .hero h1{font-size:32px; line-height:40px;}
+    .cards{grid-template-columns:1fr;}
+    .cols{grid-template-columns:1fr; gap:32px;}
+    .notice-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero-cta .btn{width:100%;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px;}
+    h2{font-size:24px; line-height:32px;}
+    .hero h1{font-size:28px; line-height:36px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .toast{left:16px; right:16px; bottom:16px; max-width:none;}
+    .hero-meta{gap:16px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="shell">
+  <div class="shell-inner">
+    <a class="brand" href="#top" aria-label="城市美术馆首页">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3 2 11h28L16 3Z" fill="#fff"/>
+        <rect x="5" y="13" width="3" height="12" fill="#fff"/>
+        <rect x="11" y="13" width="3" height="12" fill="#fff"/>
+        <rect x="18" y="13" width="3" height="12" fill="#fff"/>
+        <rect x="24" y="13" width="3" height="12" fill="#fff"/>
+        <rect x="2" y="27" width="28" height="2" fill="#fff"/>
+      </svg>
+      城市美术馆
+    </a>
+    <nav class="mainnav" aria-label="主导航">
+      <a href="#exhibitions" aria-current="page">展览</a>
+      <a href="#visit">参观</a>
+      <a href="#events">活动</a>
+      <a href="#member">会员</a>
+      <a href="#tickets">购票</a>
+    </nav>
+    <div class="shell-actions">
+      <button class="icon-btn" type="button" aria-label="搜索">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M21 21l7 7"/></svg>
+      </button>
+      <button class="btn sm" type="button" data-toast="已加入购票流程（演示）" style="min-width:0;">
+        购票
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="打开菜单">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#exhibitions">展览</a>
+    <a href="#visit">参观</a>
+    <a href="#events">活动</a>
+    <a href="#member">会员</a>
+    <a href="#tickets">购票</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>当前主展 · 一号展厅</span>
+        <h1>光的褶皱<br>—— 当代绘画中的时间与物质</h1>
+        <p class="sub">汇集 24 位中外艺术家的 86 件绘画与装置作品，在光与材料之间重新讨论“观看”这件事。展期内每周六设艺术家导览。</p>
+        <div class="hero-meta">
+          <div>展期<strong class="mono">2024.09.14 — 2025.01.05</strong></div>
+          <div>展厅<strong>一号 / 二号展厅</strong></div>
+          <div>票价<strong class="mono">¥ 80 起</strong></div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn" type="button" data-toast="已进入购票流程：光的褶皱（演示）">
+            立即购票
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+          </button>
+          <button class="btn tertiary" type="button" data-toast="展览手册下载已开始（演示）">
+            下载展览手册
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 14h12"/></svg>
+          </button>
+        </div>
+      </div>
+      <figure class="hero-img" style="margin:0;">
+        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1000&q=80&auto=format&fit=crop" alt="色彩浓烈的抽象绘画作品，作为主展《光的褶皱》主视觉" width="1000" height="750" fetchpriority="high">
+        <figcaption class="hero-cap">主视觉：《Untitled (Fold)》，布面丙烯，2023</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- EXHIBITIONS -->
+  <section id="exhibitions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>展览</h2>
+          <p>本馆共 6 个展厅，全年轮换 8–10 个自策与巡展项目。会员可提前 7 天预约。</p>
+        </div>
+        <a href="#exhibitions" style="font-size:14px; display:inline-flex; align-items:center; gap:8px;">
+          全部展览
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="展览状态">
+        <button role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live" type="button">正在展出</button>
+        <button role="tab" id="tab-soon" aria-selected="false" aria-controls="panel-soon" type="button">即将开幕</button>
+      </div>
+
+      <div class="cards" id="panel-live" role="tabpanel" aria-labelledby="tab-live">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&q=80&auto=format&fit=crop" alt="抽象绘画《光的褶皱》作品局部" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag live">正在展出</span>
+            <h3>光的褶皱——当代绘画中的时间与物质</h3>
+            <p class="meta mono">09.14 — 01.05 · 一号展厅</p>
+            <p class="meta">24 位艺术家 / 86 件作品</p>
+            <div class="foot"><span class="mono" style="font-size:14px;">¥ 80</span><a href="#tickets">购票 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80&auto=format&fit=crop" alt="电路板微距，用于科技艺术展《机器之息》" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag live">正在展出</span>
+            <h3>机器之息——科技艺术五人展</h3>
+            <p class="meta mono">08.30 — 12.15 · 三号展厅</p>
+            <p class="meta">含 2 件实时生成装置</p>
+            <div class="foot"><span class="mono" style="font-size:14px;">¥ 60</span><a href="#tickets">购票 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&q=80&auto=format&fit=crop" alt="古典风景绘画，用于馆藏展《山水之间》" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag live">正在展出</span>
+            <h3>山水之间——馆藏风景绘画精选</h3>
+            <p class="meta mono">07.20 — 11.30 · 五号展厅</p>
+            <p class="meta">免费 · 需预约入场时段</p>
+            <div class="foot"><span class="badge-free">免费</span><a href="#tickets">预约 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cards" id="panel-soon" role="tabpanel" aria-labelledby="tab-soon" hidden>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80&auto=format&fit=crop" alt="中性色调的衣物挂架，用于服装与身份主题展" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag soon">即将开幕</span>
+            <h3>第二层皮肤——服装、身份与记忆</h3>
+            <p class="meta mono">01.18 — 04.06 · 二号展厅</p>
+            <p class="meta">含 30 套历史服装实物</p>
+            <div class="foot"><span class="mono" style="font-size:14px;">¥ 80</span><a href="#tickets">早鸟票 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80&auto=format&fit=crop" alt="成摞的艺术书籍，用于书籍装帧展" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag soon">即将开幕</span>
+            <h3>纸上的建筑——艺术家书与装帧</h3>
+            <p class="meta mono">02.08 — 05.11 · 六号展厅</p>
+            <p class="meta">与市立图书馆联合主办</p>
+            <div class="foot"><span class="mono" style="font-size:14px;">¥ 50</span><a href="#tickets">早鸟票 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80&auto=format&fit=crop" alt="灯光与烟雾中的演出现场，用于声音艺术展" width="600" height="400" loading="lazy"></div>
+          <div class="body">
+            <span class="tag soon">即将开幕</span>
+            <h3>声音的形状——听觉装置特展</h3>
+            <p class="meta mono">03.01 — 06.22 · 中庭</p>
+            <p class="meta">每晚 19:00 加场演出</p>
+            <div class="foot"><span class="mono" style="font-size:14px;">¥ 100</span><a href="#tickets">早鸟票 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT + TICKETS -->
+  <section id="visit" style="background:var(--layer-1); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+    <div class="wrap">
+      <div class="banner" role="status">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 9v9M16 22v1"/></svg>
+        <p>10 月 1 日至 3 日国庆假期延长开放至 21:00（20:00 停止入场），建议提前在线上预约时段。<a href="#tickets">预约入场 →</a></p>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h2 style="margin-bottom:16px;">开放时间与票价</h2>
+          <table>
+            <caption class="caption" style="text-align:left; caption-side:bottom;">票价含常设展与当期特展；特展单独售票时以展览页为准。</caption>
+            <thead>
+              <tr><th scope="col">票种</th><th scope="col">适用时间</th><th scope="col">价格</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>成人票</td><td>周二至周日 10:00–18:00</td><td class="num">¥ 80</td></tr>
+              <tr><td>学生 / 65 岁以上</td><td>周二至周日（凭有效证件）</td><td class="num">¥ 40</td></tr>
+              <tr><td>会员年票</td><td>全年不限次，含 4 场专场导览</td><td class="num">¥ 480</td></tr>
+              <tr><td>家庭票（2 大 1 小）</td><td>周末及法定节假日</td><td class="num">¥ 180</td></tr>
+              <tr><td>常设展 · 山水之间</td><td>周二至周日 10:00–18:00</td><td class="num badge-free">免费预约</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">每周一闭馆（法定节假日除外）；闭馆前 30 分钟停止入场。</p>
+        </div>
+
+        <aside id="tickets" aria-label="快速购票">
+          <h2 style="margin-bottom:16px;">快速购票</h2>
+          <form id="ticketForm" novalidate style="display:flex; flex-direction:column; gap:16px;">
+            <label style="display:block;">
+              <span style="display:block; font-size:12px; letter-spacing:.32px; color:var(--helper); margin-bottom:8px;">参观日期</span>
+              <input type="date" name="date" value="2024-10-05" required
+                style="width:100%; height:40px; padding:0 16px; border:0; border-bottom:1px solid var(--border-strong); background:var(--layer-2); font:inherit; color:var(--text);">
+            </label>
+            <label style="display:block;">
+              <span style="display:block; font-size:12px; letter-spacing:.32px; color:var(--helper); margin-bottom:8px;">票种</span>
+              <select name="type" style="width:100%; height:40px; padding:0 12px; border:0; border-bottom:1px solid var(--border-strong); background:var(--layer-2); font:inherit; color:var(--text);">
+                <option>成人票 · ¥ 80</option>
+                <option>学生票 · ¥ 40</option>
+                <option>家庭票 · ¥ 180</option>
+                <option>会员年票 · ¥ 480</option>
+              </select>
+            </label>
+            <p id="formError" role="alert" style="display:none; color:var(--error); font-size:13px; line-height:18px;">请选择参观日期后再继续。</p>
+            <button class="btn" type="submit" style="width:100%;">
+              前往支付
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+            </button>
+            <p class="caption" style="margin-top:0;">支付由本馆票务系统处理，退票请于参观日前 24 小时办理。</p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICE -->
+  <section id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>参观须知</h2>
+          <p>为了让每位观众都能舒适地观看作品，请在入馆前了解以下事项。</p>
+        </div>
+      </div>
+      <div class="notice">
+        <div class="notice-grid">
+          <div class="notice-item">
+            <svg class="ico" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="6" width="24" height="20"/><path d="M4 12h24M10 6v6M22 6v6"/></svg>
+            <div><h4>预约入场</h4><p>建议提前 1–3 天在线预约时段，凭电子票二维码入场。现场余票视当日人流开放。</p></div>
+          </div>
+          <div class="notice-item">
+            <svg class="ico" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="26" height="17"/><circle cx="16" cy="17.5" r="5"/><path d="M11 9l2-3h6l2 3"/></svg>
+            <div><h4>拍摄规定</h4><p>常设展区可拍照，请关闭闪光灯与三脚架；标注「禁止拍摄」的作品请勿摄影。</p></div>
+          </div>
+          <div class="notice-item">
+            <svg class="ico" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 26V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v18"/><path d="M6 26h20M12 12h8M12 17h8"/></svg>
+            <div><h4>行李寄存</h4><p>一层服务台提供免费寄存柜，超过 40×30×20cm 的背包请寄存后入场。</p></div>
+          </div>
+          <div class="notice-item">
+            <svg class="ico" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v8l6 3"/></svg>
+            <div><h4>无障碍与导览</h4><p>全馆无障碍通行，提供轮椅借用。每日 14:00 有免费公众导览，每场限 25 人。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="member">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3 2 11h28L16 3Z" fill="#fff"/><rect x="5" y="13" width="3" height="12" fill="#fff"/><rect x="11" y="13" width="3" height="12" fill="#fff"/><rect x="18" y="13" width="3" height="12" fill="#fff"/><rect x="24" y="13" width="3" height="12" fill="#fff"/><rect x="2" y="27" width="28" height="2" fill="#fff"/>
+          </svg>
+          城市美术馆
+        </div>
+        <p>市立当代艺术机构，1998 年建馆。周二至周日 10:00–18:00，周一闭馆。</p>
+      </div>
+      <div>
+        <h5>参观</h5>
+        <ul>
+          <li><a href="#visit">开放时间</a></li>
+          <li><a href="#visit">票价与预约</a></li>
+          <li><a href="#events">交通与停车</a></li>
+          <li><a href="#events">无障碍服务</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>参与</h5>
+        <ul>
+          <li><a href="#exhibitions">当前展览</a></li>
+          <li><a href="#events">公众活动</a></li>
+          <li><a href="#member">成为会员</a></li>
+          <li><a href="#member">志愿者招募</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>联系</h5>
+        <ul>
+          <li><a href="#top">滨江大道 88 号</a></li>
+          <li><a href="#top">+86 21 6000 1998</a></li>
+          <li><a href="#top">hello@citymuseum.art</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 城市美术馆 · 沪 ICP 备 0000000 号</span>
+      <span>隐私政策 · 使用条款</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 17l7 7L27 9"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<script>
+  // Tabs
+  var tabLive = document.getElementById('tab-live');
+  var tabSoon = document.getElementById('tab-soon');
+  var panelLive = document.getElementById('panel-live');
+  var panelSoon = document.getElementById('panel-soon');
+  function selectTab(which){
+    var live = which === 'live';
+    tabLive.setAttribute('aria-selected', live);
+    tabSoon.setAttribute('aria-selected', !live);
+    panelLive.hidden = !live;
+    panelSoon.hidden = live;
+  }
+  tabLive.addEventListener('click', function(){ selectTab('live'); });
+  tabSoon.addEventListener('click', function(){ selectTab('soon'); });
+
+  // Mobile nav
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+  mobileNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mobileNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = null;
+  function showToast(msg){
+    toastText.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-toast]');
+    if(el){ showToast(el.getAttribute('data-toast')); }
+  });
+
+  // Ticket form validation
+  var form = document.getElementById('ticketForm');
+  var formError = document.getElementById('formError');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var date = form.querySelector('input[name="date"]');
+    if(!date.value){
+      formError.style.display = 'block';
+      date.style.borderBottomColor = '#DA1E28';
+      date.focus();
+      return;
+    }
+    formError.style.display = 'none';
+    date.style.borderBottomColor = '#8D8D8D';
+    var type = form.querySelector('select[name="type"]').value;
+    showToast('已生成订单：' + date.value + ' · ' + type + '（演示）');
+  });
+</script>
+</body>
+</html>

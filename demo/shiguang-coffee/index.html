@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光咖啡 · 精品咖啡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3182CE; --blue-dark:#2B6CB0; --blue-50:#EBF8FF; --blue-100:#BEE3F8;
+    --teal:#319795; --purple:#805AD5; --green:#38A169; --red:#E53E3E; --orange:#F6AD55;
+    --text:#1A202C; --text2:#4A5568; --muted:#718096; --border:#E2E8F0; --bg:#F7FAFC; --white:#fff;
+    --md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+    --sm:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px 0 rgba(0,0,0,.06);
+    --lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -2px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--text); background:var(--bg); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--blue);text-decoration:none}
+  h1,h2,h3,h4,p{margin:0}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  button{font-family:inherit}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:40px;padding:0 16px;border-radius:6px;border:1px solid transparent;
+    font-size:16px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45)}
+  .btn-solid{background:var(--blue);color:#fff}
+  .btn-solid:hover{background:var(--blue-dark)}
+  .btn-outline{background:transparent;color:var(--blue);border-color:var(--blue)}
+  .btn-outline:hover{background:var(--blue-50)}
+  .btn-ghost{background:transparent;color:var(--text2)}
+  .btn-ghost:hover{background:#EDF2F7}
+  .btn-sm{height:32px;font-size:14px;padding:0 12px}
+  .btn-lg{height:48px;font-size:17px;padding:0 24px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* ---------- Nav ---------- */
+  header.top{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);
+    backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;gap:32px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text);letter-spacing:.5px}
+  .brand .logo{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;flex:none}
+  .nav-links{display:flex;gap:4px;align-items:center;flex:1}
+  .nav-links a{
+    color:var(--text2);font-size:15px;font-weight:500;padding:8px 12px;border-radius:6px;
+  }
+  .nav-links a:hover{background:#EDF2F7;color:var(--text)}
+  .nav-links a:active{background:#E2E8F0}
+  .nav-links a:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45)}
+  .nav-links a.active{color:var(--blue);background:var(--blue-50)}
+  .cart-btn{position:relative}
+  .cart-badge{
+    position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+    background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;
+  }
+  .mobile-toggle{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:40px 0 8px}
+  .hero-card{
+    display:grid;grid-template-columns:1.05fr .95fr;background:#fff;border-radius:12px;overflow:hidden;
+    box-shadow:var(--md);
+  }
+  .hero-copy{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    background:var(--blue-50);color:var(--blue-dark);font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+  }
+  .hero h1{font-size:36px;line-height:1.25;font-weight:800;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p.lead{color:var(--text2);font-size:17px;max-width:44ch}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .hero-meta{display:flex;gap:28px;margin-top:12px;flex-wrap:wrap}
+  .hero-meta div strong{display:block;font-size:22px;font-weight:800}
+  .hero-meta div span{font-size:13px;color:var(--muted)}
+  .hero-img{position:relative;min-height:380px}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-tag{
+    position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.95);
+    border-radius:8px;padding:12px 16px;box-shadow:var(--md);display:flex;gap:12px;align-items:center;
+  }
+  .hero-tag .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none}
+  .hero-tag b{font-size:14px;display:block}
+  .hero-tag small{font-size:12px;color:var(--muted)}
+
+  /* ---------- Section header ---------- */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-head h2{font-size:24px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted);font-size:15px;margin-top:6px}
+
+  /* ---------- Tabs (soft rounded) ---------- */
+  .tabs{display:inline-flex;background:#EDF2F7;border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+  .tabs button{
+    border:none;background:transparent;font-size:14px;font-weight:600;color:var(--text2);
+    padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .tabs button:hover{color:var(--text)}
+  .tabs button[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:var(--sm)}
+  .tabs button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45)}
+
+  /* ---------- Product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{
+    background:#fff;border-radius:8px;box-shadow:var(--sm);overflow:hidden;
+    display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s;
+    border:1px solid var(--border);
+  }
+  .card:hover{box-shadow:var(--lg);transform:translateY(-2px)}
+  .card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EDF2F7}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .card:hover .card-img img{transform:scale(1.04)}
+  .card-img .badge{position:absolute;top:12px;left:12px}
+  .badge{
+    display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+    line-height:1.4;
+  }
+  .badge-blue{background:var(--blue-50);color:var(--blue-dark)}
+  .badge-teal{background:#E6FFFA;color:#285E61}
+  .badge-purple{background:#FAF5FF;color:#553C9A}
+  .badge-orange{background:#FFFAF0;color:#9C4221}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-body h3{font-size:16px;font-weight:700}
+  .origin{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .flavors{display:flex;gap:6px;flex-wrap:wrap}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
+  .price{font-size:18px;font-weight:800}
+  .price small{font-size:12px;color:var(--muted);font-weight:500;margin-left:2px}
+
+  /* ---------- Subscription ---------- */
+  .sub-card{
+    background:#fff;border-radius:12px;box-shadow:var(--md);border:1px solid var(--border);
+    display:grid;grid-template-columns:1fr 1.1fr;overflow:hidden;
+  }
+  .sub-visual{position:relative;min-height:320px}
+  .sub-visual img{width:100%;height:100%;object-fit:cover}
+  .sub-visual .overlay{
+    position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(26,32,44,.75));
+    padding:24px;color:#fff;
+  }
+  .sub-visual .overlay b{font-size:18px;display:block}
+  .sub-visual .overlay span{font-size:13px;opacity:.85}
+  .sub-body{padding:40px}
+  .sub-body h2{font-size:24px;font-weight:800;letter-spacing:-.3px;margin-bottom:10px}
+  .sub-body > p{color:var(--text2);margin-bottom:20px}
+  .plans{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+  .plan{
+    display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .plan:hover{border-color:var(--blue-100);background:#FAFCFF}
+  .plan input{appearance:none;width:18px;height:18px;border:2px solid #CBD5E0;border-radius:50%;margin:2px 0 0;flex:none;cursor:pointer;position:relative;transition:border-color .15s}
+  .plan input:checked{border-color:var(--blue)}
+  .plan input:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--blue)}
+  .plan input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45)}
+  .plan:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+  .plan .p-main{flex:1}
+  .plan .p-main b{font-size:15px;display:block}
+  .plan .p-main span{font-size:13px;color:var(--muted)}
+  .plan .p-price{font-weight:800;font-size:16px;white-space:nowrap}
+  .plan .p-price small{font-weight:500;font-size:12px;color:var(--muted)}
+
+  /* ---------- Store ---------- */
+  .store-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px}
+  .store-list{display:flex;flex-direction:column;gap:12px}
+  .store-item{
+    background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;
+    display:flex;gap:14px;align-items:flex-start;box-shadow:var(--sm);cursor:pointer;transition:border-color .15s,box-shadow .15s;
+  }
+  .store-item:hover{border-color:var(--blue-100);box-shadow:var(--md)}
+  .store-item:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45)}
+  .store-item.selected{border-color:var(--blue);background:#FAFCFF}
+  .store-pin{width:38px;height:38px;border-radius:50%;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex:none}
+  .store-item b{font-size:15px;display:block;margin-bottom:2px}
+  .store-item span{font-size:13px;color:var(--muted);display:block}
+  .store-item .status{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green)}
+  .store-item .status .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .store-item .status.closed{color:var(--muted)}
+  .store-item .status.closed .dot{background:#A0AEC0}
+  .map{
+    background:#fff;border-radius:12px;border:1px solid var(--border);box-shadow:var(--md);
+    overflow:hidden;position:relative;min-height:360px;
+  }
+  .map svg{width:100%;height:100%;display:block}
+  .map .map-card{
+    position:absolute;left:16px;bottom:16px;background:#fff;border-radius:8px;box-shadow:var(--md);
+    padding:12px 16px;max-width:260px;
+  }
+  .map .map-card b{display:block;font-size:14px}
+  .map .map-card span{font-size:12px;color:var(--muted)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#fff;border-top:1px solid var(--border);padding:48px 0 32px;margin-top:24px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+  .foot-grid h4{font-size:14px;font-weight:700;margin-bottom:14px}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .foot-grid a{color:var(--text2);font-size:14px}
+  .foot-grid a:hover{color:var(--blue);text-decoration:underline}
+  .foot-grid a:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,206,.45);border-radius:4px}
+  .foot-about p{color:var(--muted);font-size:14px;margin-top:12px;max-width:34ch}
+  .newsletter{display:flex;gap:8px;margin-top:16px}
+  .input{
+    height:40px;border:1px solid var(--border);border-radius:6px;padding:0 12px;font-size:14px;
+    font-family:inherit;color:var(--text);width:100%;background:#fff;transition:box-shadow .15s,border-color .15s;
+  }
+  .input::placeholder{color:#A0AEC0}
+  .input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--border);margin-top:36px;padding-top:20px;font-size:13px;color:var(--muted);
+  }
+
+  /* ---------- Toast ---------- */
+  .toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:400px}
+  .toast{
+    background:#1A202C;color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:500;
+    box-shadow:var(--lg);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);
+    transition:opacity .2s,transform .2s;width:100%;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast svg{flex:none;color:#68D391}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero-card{grid-template-columns:1fr}
+    .hero-img{min-height:280px;order:-1}
+    .hero-copy{padding:36px 28px}
+    .sub-card{grid-template-columns:1fr}
+    .sub-visual{min-height:220px}
+    .sub-body{padding:28px}
+    .store-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .nav{gap:12px;height:60px}
+    .nav-links{display:none}
+    .mobile-toggle{display:inline-flex}
+    .nav-links.open{
+      display:flex;position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;
+      align-items:stretch;padding:12px;gap:4px;border-bottom:1px solid var(--border);box-shadow:var(--md);
+    }
+    .hero h1{font-size:28px}
+    .hero p.lead{font-size:15px}
+    .wrap{padding:0 16px}
+    section{padding:40px 0}
+    .sec-head h2{font-size:20px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr}
+    .hero-meta{gap:20px}
+    .hero-actions .btn{flex:1}
+    .price-row{flex-wrap:wrap}
+    .plan{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="拾光咖啡首页">
+      <span class="logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
+      </span>
+      拾光咖啡
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#beans" class="active">当季豆子</a>
+      <a href="#subscribe">订阅计划</a>
+      <a href="#stores">门店</a>
+      <a href="#beans">冲煮指南</a>
+      <a href="#footer">关于我们</a>
+    </nav>
+    <button class="btn btn-ghost btn-sm mobile-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      菜单
+    </button>
+    <button class="btn btn-outline btn-sm cart-btn" data-toast="购物车已打开（演示）">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      购物车
+      <span class="cart-badge" id="cartCount">2</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          2024 秋季批次 · 新鲜烘焙
+        </span>
+        <h1>把一束<em>光</em>，<br>冲进你的杯子里。</h1>
+        <p class="lead">我们每周小批量烘焙，只挑选杯测 86 分以上的当季生豆。从埃塞俄比亚的花香到哥伦比亚的可可尾韵，每一杯都值得慢下来。</p>
+        <div class="hero-actions">
+          <a href="#beans" class="btn btn-solid btn-lg">选购当季豆子</a>
+          <a href="#subscribe" class="btn btn-outline btn-lg">了解订阅计划</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>86+</strong><span>杯测平均分</span></div>
+          <div><strong>48h</strong><span>烘焙后发货</span></div>
+          <div><strong>12</strong><span>合作产区</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=80&auto=format&fit=crop" alt="吧台上手冲咖啡正在注水" width="1000" height="800">
+        <div class="hero-tag">
+          <span class="dot" aria-hidden="true"></span>
+          <div><b>本周烘焙：10 月 14 日</b><small>耶加雪菲 · 水洗处理</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="beans" class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>当季豆子</h2>
+        <p>按烘焙度筛选，找到今天想喝的那一支。</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="烘焙度筛选">
+        <button role="tab" aria-selected="true" data-filter="all">全部</button>
+        <button role="tab" aria-selected="false" data-filter="light">浅烘</button>
+        <button role="tab" aria-selected="false" data-filter="medium">中烘</button>
+        <button role="tab" aria-selected="false" data-filter="dark">深烘</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <article class="card" data-roast="light">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&auto=format&fit=crop" alt="拉花咖啡俯拍" width="600" height="450">
+          <span class="badge badge-blue">新品</span>
+        </div>
+        <div class="card-body">
+          <h3>耶加雪菲 · 柯契尔</h3>
+          <div class="origin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            埃塞俄比亚 · 水洗
+          </div>
+          <div class="flavors">
+            <span class="badge badge-teal">茉莉花香</span>
+            <span class="badge badge-orange">柠檬</span>
+          </div>
+          <div class="price-row">
+            <div class="price">¥98<small>/ 200g</small></div>
+            <button class="btn btn-solid btn-sm" data-toast="已加入购物车：耶加雪菲 · 柯契尔">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roast="medium">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80&auto=format&fit=crop" alt="两杯卡布奇诺与绿植" width="600" height="450">
+          <span class="badge badge-purple">人气</span>
+        </div>
+        <div class="card-body">
+          <h3>哥伦比亚 · 惠兰</h3>
+          <div class="origin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            哥伦比亚 · 水洗
+          </div>
+          <div class="flavors">
+            <span class="badge badge-orange">焦糖</span>
+            <span class="badge badge-teal">坚果</span>
+          </div>
+          <div class="price-row">
+            <div class="price">¥88<small>/ 200g</small></div>
+            <button class="btn btn-solid btn-sm" data-toast="已加入购物车：哥伦比亚 · 惠兰">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roast="light">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80&auto=format&fit=crop" alt="手冲咖啡注水" width="600" height="450">
+        </div>
+        <div class="card-body">
+          <h3>肯尼亚 · 涅里 AA</h3>
+          <div class="origin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            肯尼亚 · 水洗
+          </div>
+          <div class="flavors">
+            <span class="badge badge-purple">黑加仑</span>
+            <span class="badge badge-orange">西柚</span>
+          </div>
+          <div class="price-row">
+            <div class="price">¥118<small>/ 200g</small></div>
+            <button class="btn btn-solid btn-sm" data-toast="已加入购物车：肯尼亚 · 涅里 AA">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roast="dark">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80&auto=format&fit=crop" alt="带 CAFE 招牌的咖啡馆内景" width="600" height="450">
+          <span class="badge badge-orange">限量</span>
+        </div>
+        <div class="card-body">
+          <h3>苏门答腊 · 曼特宁</h3>
+          <div class="origin">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            印尼 · 湿刨法
+          </div>
+          <div class="flavors">
+            <span class="badge badge-teal">黑巧</span>
+            <span class="badge badge-orange">雪松</span>
+          </div>
+          <div class="price-row">
+            <div class="price">¥108<small>/ 200g</small></div>
+            <button class="btn btn-solid btn-sm" data-toast="已加入购物车：苏门答腊 · 曼特宁">加入购物车</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SUBSCRIPTION -->
+  <section id="subscribe" class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>订阅计划</h2>
+        <p>每月一盒，烘焙后 48 小时内寄出，随时可暂停。</p>
+      </div>
+      <a href="#footer" class="btn btn-ghost btn-sm">查看常见问题 →</a>
+    </div>
+    <div class="sub-card">
+      <div class="sub-visual">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80&auto=format&fit=crop" alt="俯拍的拉花咖啡杯" width="800" height="600">
+        <div class="overlay">
+          <b>拾光月订 · 每月惊喜</b>
+          <span>由烘焙师根据季节挑选 2 支豆子</span>
+        </div>
+      </div>
+      <div class="sub-body">
+        <h2>让好咖啡按时抵达</h2>
+        <p>选择适合你的节奏，我们会在每月 5 号烘焙、7 号寄出。首单赠送手冲滤杯一只。</p>
+        <div class="plans" role="radiogroup" aria-label="订阅频率">
+          <label class="plan">
+            <input type="radio" name="plan" value="monthly" checked>
+            <span class="p-main"><b>每月订阅</b><span>2 支当季豆 · 各 200g</span></span>
+            <span class="p-price">¥168<small>/月</small></span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="biweekly">
+            <span class="p-main"><b>双周订阅</b><span>1 支当季豆 · 200g，喝得更新鲜</span></span>
+            <span class="p-price">¥98<small>/双周</small></span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="quarterly">
+            <span class="p-main"><b>季度礼盒</b><span>4 支精选豆 + 风味卡片</span></span>
+            <span class="p-price">¥328<small>/季</small></span>
+          </label>
+        </div>
+        <button class="btn btn-solid btn-lg" data-toast="订阅已开始（演示），请查收确认邮件">开始订阅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORES -->
+  <section id="stores" class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>门店信息</h2>
+        <p>来店里坐坐，手冲吧台每周三有免费品鉴。</p>
+      </div>
+    </div>
+    <div class="store-grid">
+      <div class="store-list" id="storeList">
+        <div class="store-item selected" tabindex="0" data-store="安福路店" data-toast="已在地图中定位：安福路店">
+          <span class="store-pin" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <b>安福路店</b>
+            <span>上海市徐汇区安福路 288 号</span>
+            <span>周一至周日 08:00 – 20:00</span>
+            <span class="status"><span class="dot"></span>营业中</span>
+          </div>
+        </div>
+        <div class="store-item" tabindex="0" data-store="武康路店" data-toast="已在地图中定位：武康路店">
+          <span class="store-pin" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <b>武康路店</b>
+            <span>上海市徐汇区武康路 100 号</span>
+            <span>周一至周日 09:00 – 21:00</span>
+            <span class="status"><span class="dot"></span>营业中</span>
+          </div>
+        </div>
+        <div class="store-item" tabindex="0" data-store="静安寺店" data-toast="已在地图中定位：静安寺店">
+          <span class="store-pin" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <b>静安寺店</b>
+            <span>上海市静安区愚园路 68 号</span>
+            <span>周一至周五 07:30 – 19:00</span>
+            <span class="status closed"><span class="dot"></span>今日已打烊</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 600 420" role="img" aria-label="门店位置示意地图">
+          <rect width="600" height="420" fill="#EDF2F7"/>
+          <g stroke="#E2E8F0" stroke-width="2" fill="none">
+            <path d="M0 90h600M0 200h600M0 310h600M120 0v420M260 0v420M400 0v420M520 0v420"/>
+          </g>
+          <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M-20 200h640M260 -20v460"/>
+          </g>
+          <g fill="#CBD5E0">
+            <rect x="140" y="110" width="90" height="60" rx="4"/>
+            <rect x="290" y="110" width="90" height="60" rx="4"/>
+            <rect x="140" y="230" width="90" height="60" rx="4"/>
+            <rect x="420" y="230" width="80" height="60" rx="4"/>
+            <rect x="290" y="330" width="90" height="50" rx="4"/>
+          </g>
+          <circle cx="260" cy="200" r="60" fill="#3182CE" opacity="0.1"/>
+          <g>
+            <circle cx="260" cy="200" r="12" fill="#3182CE"/>
+            <circle cx="260" cy="200" r="4" fill="#fff"/>
+          </g>
+          <g>
+            <circle cx="400" cy="120" r="9" fill="#319795"/>
+            <circle cx="400" cy="120" r="3" fill="#fff"/>
+          </g>
+          <g>
+            <circle cx="130" cy="310" r="9" fill="#805AD5"/>
+            <circle cx="130" cy="310" r="3" fill="#fff"/>
+          </g>
+        </svg>
+        <div class="map-card">
+          <b id="mapTitle">安福路店</b>
+          <span>上海市徐汇区安福路 288 号 · 距你 1.2 km</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#" class="brand" style="color:var(--text)">
+          <span class="logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
+          </span>
+          拾光咖啡
+        </a>
+        <p>小批量烘焙，认真对待每一支生豆。订阅我们的通讯，第一时间收到新豆上架通知。</p>
+        <form class="newsletter" id="newsForm" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input class="input" id="email" type="email" placeholder="你的邮箱地址" required>
+          <button class="btn btn-solid" type="submit">订阅</button>
+        </form>
+      </div>
+      <div>
+        <h4>选购</h4>
+        <ul>
+          <li><a href="#beans">当季豆子</a></li>
+          <li><a href="#subscribe">订阅计划</a></li>
+          <li><a href="#beans">器具与周边</a></li>
+          <li><a href="#beans">礼盒定制</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#stores">门店信息</a></li>
+          <li><a href="#beans">烘焙理念</a></li>
+          <li><a href="#beans">冲煮指南</a></li>
+          <li><a href="#footer">加入我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#footer">配送与退换</a></li>
+          <li><a href="#footer">常见问题</a></li>
+          <li><a href="#footer">联系我们</a></li>
+          <li><a href="#footer">隐私政策</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 拾光咖啡 · 沪ICP备 2024000000 号</span>
+      <span>周一至周五 09:00 – 18:00 · hello@shiguang.coffee</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastWrap = document.getElementById('toastWrap');
+  function toast(msg){
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+    el.querySelector('span').textContent = msg;
+    toastWrap.appendChild(el);
+    requestAnimationFrame(function(){ el.classList.add('show'); });
+    setTimeout(function(){
+      el.classList.remove('show');
+      setTimeout(function(){ el.remove(); }, 220);
+    }, 2400);
+  }
+
+  // Generic toast triggers
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-toast]');
+    if(!t) return;
+    if(t.classList.contains('store-item')) return; // handled below
+    if(t.classList.contains('cart-btn')) return;
+    toast(t.getAttribute('data-toast'));
+    if(t.textContent.trim() === '加入购物车'){
+      var badge = document.getElementById('cartCount');
+      badge.textContent = String(parseInt(badge.textContent,10) + 1);
+      var old = t.textContent;
+      t.textContent = '已加入 ✓';
+      t.disabled = true;
+      setTimeout(function(){ t.textContent = old; t.disabled = false; }, 1200);
+    }
+  });
+
+  // Cart button
+  document.querySelector('.cart-btn').addEventListener('click', function(){
+    toast('购物车已打开（演示）· 当前 ' + document.getElementById('cartCount').textContent + ' 件商品');
+  });
+
+  // Mobile menu
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      navLinks.querySelectorAll('a').forEach(function(a){ a.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  // Product filter tabs
+  var tabs = document.querySelectorAll('.tabs [role="tab"]');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      var f = tab.getAttribute('data-filter');
+      document.querySelectorAll('#productGrid .card').forEach(function(card){
+        card.style.display = (f === 'all' || card.getAttribute('data-roast') === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Store selection
+  var stores = document.querySelectorAll('.store-item');
+  var mapTitle = document.getElementById('mapTitle');
+  stores.forEach(function(s){
+    function select(){
+      stores.forEach(function(x){ x.classList.remove('selected'); });
+      s.classList.add('selected');
+      mapTitle.textContent = s.getAttribute('data-store');
+      toast('已在地图中定位：' + s.getAttribute('data-store'));
+    }
+    s.addEventListener('click', select);
+    s.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(); }
+    });
+  });
+
+  // Newsletter form
+  var form = document.getElementById('newsForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('email');
+    var v = input.value.trim();
+    if(!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      input.style.borderColor = '#E53E3E';
+      input.style.boxShadow = '0 0 0 1px #E53E3E';
+      input.focus();
+      toast('请输入有效的邮箱地址');
+      return;
+    }
+    input.style.borderColor = '';
+    input.style.boxShadow = '';
+    input.value = '';
+    toast('订阅成功，欢迎加入拾光（演示）');
+  });
+})();
+</script>
+</body>
+</html>

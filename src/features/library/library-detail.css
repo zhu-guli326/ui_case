@@ -254,3 +254,20 @@
   }
   .preview-screen-rail { justify-content:flex-start; }
 }
+
+/* Web cases: a wide 16:10 artboard (no phone bezel). The live page renders at
+ * its real 1440px width and is scaled to fit, like phone demos. */
+#previewMediaFrame.is-artboard-preview.is-web-preview {
+  width: min(980px, calc(100% - 40px), calc((100dvh - 200px) * 1440 / 900)) !important;
+  max-width: calc(100% - 40px) !important;
+  aspect-ratio: 1440 / 900 !important;
+}
+#previewMediaFrame.is-web-preview iframe.phone-media {
+  position: absolute !important; inset: 50% auto auto 50% !important;
+  display: block !important; width: var(--preview-source-width, 1440px) !important;
+  height: var(--preview-source-height, 900px) !important; max-width: none !important; max-height: none !important;
+  border: 0 !important; border-radius: 0 !important; background: #fff !important;
+  transform: translate(-50%, -50%) scale(var(--preview-embed-scale, 1)) !important;
+  transform-origin: center !important;
+}
+#previewMediaFrame.is-web-preview .phone-screen { position: relative; overflow: hidden; }

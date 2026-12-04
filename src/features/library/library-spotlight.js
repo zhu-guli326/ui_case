@@ -46,6 +46,7 @@ export function createLibrarySpotlight({
         <button class="spotlight-phone is-left" type="button" data-screen="1"><span class="phone-frame"><span class="phone-screen"><img class="phone-media" alt="" decoding="async"></span></span></button>
         <button class="spotlight-phone is-main" type="button" data-screen="0"><span class="phone-frame"><span class="phone-screen"><img class="phone-media" alt="" decoding="async"></span></span></button>
         <button class="spotlight-phone is-right" type="button" data-screen="2"><span class="phone-frame"><span class="phone-screen"><img class="phone-media" alt="" decoding="async"></span></span></button>
+        <button class="spotlight-browser" type="button" hidden><span class="browser-frame"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url"></span></span><img class="browser-media" alt="" decoding="async"></span></button>
         <p class="spotlight-unavailable" hidden></p>
       </div>
       <div class="spotlight-controls">
@@ -72,6 +73,7 @@ export function createLibrarySpotlight({
   const counter = host.querySelector(".spotlight-count");
   const progress = host.querySelector(".spotlight-track i");
   const phones = [...host.querySelectorAll(".spotlight-phone")];
+  const browser = host.querySelector(".spotlight-browser");
   const stepButtons = [...host.querySelectorAll("[data-step]")];
 
   function screenLabel(screen) {
@@ -79,11 +81,41 @@ export function createLibrarySpotlight({
     return isEnglish() ? (screen.label.en || screen.label.zh || "") : (screen.label.zh || screen.label.en || "");
   }
 
+  // Web cases show one wide browser frame instead of the three phones.
+  function paintBrowser(source, guide, copy, screens, token) {
+    phones.forEach((button) => { button.hidden = true; });
+    browser.hidden = !screens.length;
+    if (!screens.length) return;
+    const screen = screens[0];
+    const image = browser.querySelector("img");
+    browser.querySelector(".browser-url").textContent = guide.name;
+    browser.setAttribute("aria-label", `${copy.openPreview}: ${guide.style}`);
+    if (image.getAttribute("src") === screen.src) return;
+    const pending = new Image();
+    pending.src = screen.src;
+    pending.decode().then(() => {
+      if (token !== paintToken) return;
+      image.src = screen.src;
+      image.alt = `${guide.name} — ${guide.style}`;
+    }).catch(() => {
+      if (token !== paintToken) return;
+      unavailable.hidden = false;
+      unavailable.textContent = copy.spotlightUnavailable;
+    });
+  }
+
   function paintScreens(source, guide, copy) {
     const token = ++paintToken;
     const screens = (getPreviewScreens(source) || []).slice(0, 3);
     visual.classList.toggle("is-empty", screens.length === 0);
+    visual.classList.toggle("is-web", source.device === "web");
     unavailable.hidden = screens.length !== 0;
+    if (source.device === "web") {
+      paintBrowser(source, guide, copy, screens, token);
+      if (!screens.length) unavailable.textContent = copy.spotlightUnavailable;
+      return;
+    }
+    browser.hidden = true;
 
     phones.forEach((button) => {
       const index = Number(button.dataset.screen);
@@ -209,6 +241,7 @@ export function createLibrarySpotlight({
     if (selectedId) openPreview(selectedId);
   });
 
+  browser.addEventListener("click", () => { if (selectedId) openPreview(selectedId); });
   phones.forEach((button) => button.addEventListener("click", () => {
     if (Date.now() < suppressClickUntil) return;
     if (selectedId) openPreview(selectedId);

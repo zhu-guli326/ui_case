@@ -1,0 +1,59 @@
+{
+  "id": "northwind",
+  "category": "web",
+  "device": "web",
+  "name": "Northwind",
+  "style": "数据 SaaS 官网",
+  "liveDemo": "./demo/northwind-analytics/index.html",
+  "poster": "./demo/northwind-analytics/screenshots/library-preview-2x.webp",
+  "preview": "#d9dde6",
+  "reference": "黑白极简的 B2B 产品官网：首屏把产品仪表盘当作主视觉，下方是客户墙、功能区块、价格对比和 FAQ",
+  "referenceImage": "./demo/northwind-analytics/screenshots/library-preview-2x.webp",
+  "prompt": "Northwind B2B 数据分析 SaaS 官网首页，shadcn/ui 风格：黑白为主，细边框卡片，首屏居中大标题和产品仪表盘界面，客户 logo 墙，三个功能区块，月付/年付可切换的三列价格，FAQ 手风琴。",
+  "summary": "用产品界面本身做首屏主视觉，信息克制、留白充足，适合需要建立专业信任感的 B2B 软件。",
+  "bestFor": "B2B SaaS、数据工具、开发者产品、企业软件官网",
+  "tags": [
+    "网页",
+    "黑白极简",
+    "产品官网"
+  ],
+  "palette": "墨黑 / 纯白 / 锌灰 / 状态绿",
+  "layout": "导航 + 首屏标题与产品截图 + 客户墙 + 功能区块 + 价格对比 + FAQ + 页脚",
+  "recipe": {
+    "principle": "让产品界面本身成为最有说服力的视觉，其余元素退后。",
+    "image": "不用插画，首屏放真实感的仪表盘界面截图。",
+    "type": "大标题紧凑、字重 600，正文 14–16px 灰色，层级靠字号和灰度拉开。",
+    "components": "细边框卡片、黑色主按钮、描边次按钮、分段切换、手风琴。",
+    "motion": "只在价格切换、手风琴展开时有即时状态变化。",
+    "avoid": "大面积渐变、多种强调色、营销口号堆叠。"
+  },
+  "locales": {
+    "en": {
+      "style": "Data SaaS website",
+      "reference": "A monochrome B2B product site: the product dashboard is the hero visual, followed by a customer wall, feature blocks, pricing and FAQ",
+      "prompt": "Northwind B2B analytics SaaS homepage in shadcn/ui style: mostly black and white, hairline cards, centered hero headline with a product dashboard, logo wall, three feature blocks, three-column pricing with a monthly/yearly switch, FAQ accordion.",
+      "summary": "The product UI itself is the hero; restrained information and generous white space build trust for B2B software.",
+      "bestFor": "B2B SaaS, data tools, developer products, enterprise software sites",
+      "tags": [
+        "Web",
+        "Monochrome minimal",
+        "Product site"
+      ],
+      "palette": "Ink / White / Zinc / Status green",
+      "layout": "Nav + hero headline with product screenshot + customer wall + features + pricing + FAQ + footer",
+      "recipe": {
+        "principle": "Let the product UI be the most convincing visual and keep everything else quiet.",
+        "image": "No illustrations; the hero shows a realistic dashboard screen.",
+        "type": "Tight, semibold headlines; 14–16px gray body text; hierarchy from size and tone.",
+        "components": "Hairline cards, black primary button, outline secondary button, segmented switch, accordion.",
+        "motion": "Immediate state changes only for the pricing switch and accordion.",
+        "avoid": "Large gradients, several accent colors, stacked marketing slogans."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "minimal-tech"
+  ],
+  "previewImage": "./demo/northwind-analytics/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

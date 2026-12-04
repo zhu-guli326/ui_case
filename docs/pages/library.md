@@ -1,6 +1,6 @@
 # Library Page Requirements
 
-Last updated: 2026-11-09
+Last updated: 2026-12-04
 
 ## Page identity
 
@@ -39,13 +39,19 @@ A user should be able to find a relevant case, understand what makes it useful, 
 6. Focused preview / detail.
 7. Source / demo / relevant next action.
 
+## Web cases
+
+- Cases with `"device": "web"` (category `web`, chip 网页 / Web) are desktop websites: Northwind (data SaaS), 拾光咖啡 (coffee store), 远山旅行 (travel), 城市美术馆 (museum) and 轻盈健身 (fitness booking), generated with the Design arena and reviewed before publishing; their demos live in `demo/<name>/index.html`.
+- Their preview profile in `library-preview-config.mjs` is `presentation: "artboard"` at 1440×900. Cards and the spotlight show them in a browser frame (`.browser-frame`: window dots, name bar, 16:10 screenshot) instead of a phone; the detail view uses a 16:10 artboard up to 980px wide where the live page renders at 1440px and is scaled to fit, and the screenshot mode steps through three sections (`library-preview-2x.webp`, `web-screen-2.webp`, `web-screen-3.webp`; `.gitignore` publishes these names).
+- Phone cases are unchanged.
+
 ## Copy direction
 
 - The Library page should avoid a large hero headline; users should reach the knowledge-directory navigation, the case wall and real previews quickly.
 - The knowledge destinations are visible together as a light first-screen directory integrated with the page background; do not hide them in a dropdown menu.
 - Global navigation exposes one Knowledge Library entry linking here. Vocabulary and Skills remain reachable from this unified entry page.
 - Use `案例库` for the page heading and `案例墙 / The wall` for the collection section.
-- Chinese category labels should stay short: `全部 / 文化 / 电商 / 阅读 / 旅行 / 工具 / 健康`.
+- Chinese category labels should stay short: `全部 / 网页 / 文化 / 电商 / 阅读 / 旅行 / 工具 / 健康`.
 - The showcase uses `此刻聚焦`, `进入界面体验`, `浏览案例墙` and `打开 Demo`. The English page mirrors the same hierarchy rather than translating older product-documentation wording literally.
 - Keep `用这个风格`, copy and demo actions. Remove the action into Start Designing while Launcher is retained as an unlisted backup.
 - Detail explanation should use conversational copy: `为什么它看起来舒服？` with `色彩、排版、组件、动效` as the supporting scope.

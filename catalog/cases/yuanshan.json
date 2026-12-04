@@ -1,0 +1,59 @@
+{
+  "id": "yuanshan",
+  "category": "web",
+  "device": "web",
+  "name": "远山旅行",
+  "style": "旅行目的地网站",
+  "liveDemo": "./demo/yuanshan-travel/index.html",
+  "poster": "./demo/yuanshan-travel/screenshots/library-preview-2x.webp",
+  "preview": "#cfdde3",
+  "reference": "全宽风景照首屏叠加搜索框，下面是精选目的地卡片、行程时间线和旅行者评价",
+  "referenceImage": "./demo/yuanshan-travel/screenshots/library-preview-2x.webp",
+  "prompt": "远山旅行目的地网站首页，Apple 网页风格：全宽风景照首屏，压在照片上的白色搜索框（目的地、日期、人数），精选目的地照片卡片，行程亮点时间线，旅行者评价，订阅表单。",
+  "summary": "一张大风景照先把人带进情绪，搜索框紧跟着把情绪变成行动，适合旅行和体验类产品。",
+  "bestFor": "旅行社、目的地营销、户外活动、体验预订",
+  "tags": [
+    "网页",
+    "全宽摄影",
+    "搜索首屏"
+  ],
+  "palette": "雾蓝 / 森林绿 / 白 / 系统蓝",
+  "layout": "导航 + 全宽风景首屏与搜索 + 精选目的地 + 行程时间线 + 评价 + 订阅 + 页脚",
+  "recipe": {
+    "principle": "先用风景照制造向往，再用搜索框接住行动。",
+    "image": "首屏一张高质量全宽风景照，目的地卡片同一种色调。",
+    "type": "标题白色粗体压在照片上，正文使用系统字体。",
+    "components": "悬浮搜索框、目的地卡片、时间线、评价卡、订阅输入框。",
+    "motion": "卡片悬停轻微上浮，表单即时反馈。",
+    "avoid": "首屏堆叠多个按钮或文字压在杂乱照片区域。"
+  },
+  "locales": {
+    "en": {
+      "style": "Travel destination site",
+      "reference": "A full-width landscape hero with a search bar on top, followed by featured destinations, an itinerary timeline and traveler reviews",
+      "prompt": "Yuanshan Travel destination homepage in Apple's web style: full-width landscape hero, white search bar over the photo (destination, dates, travelers), destination photo cards, itinerary timeline, traveler reviews, newsletter form.",
+      "summary": "One big landscape creates the longing; the search bar right after turns it into action. Suits travel and experience products.",
+      "bestFor": "Travel agencies, destination marketing, outdoor activities, experience booking",
+      "tags": [
+        "Web",
+        "Full-bleed photo",
+        "Search hero"
+      ],
+      "palette": "Mist blue / Forest green / White / System blue",
+      "layout": "Nav + full-width hero with search + destinations + itinerary timeline + reviews + newsletter + footer",
+      "recipe": {
+        "principle": "Create desire with landscape first, then catch the action with search.",
+        "image": "One high-quality full-width landscape; destination cards share its tone.",
+        "type": "Bold white headline over the photo, system font for body text.",
+        "components": "Floating search bar, destination cards, timeline, review cards, newsletter field.",
+        "motion": "Cards lift slightly on hover; forms give instant feedback.",
+        "avoid": "Several buttons in the hero or text over busy parts of the photo."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "soft-lifestyle"
+  ],
+  "previewImage": "./demo/yuanshan-travel/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "shiguang",
+  "category": "web",
+  "device": "web",
+  "name": "拾光咖啡",
+  "style": "精品咖啡电商网站",
+  "liveDemo": "./demo/shiguang-coffee/index.html",
+  "poster": "./demo/shiguang-coffee/screenshots/library-preview-2x.webp",
+  "preview": "#e8dccd",
+  "reference": "温暖的咖啡品牌电商首页：真实咖啡照片撑起首屏，当季豆子按烘焙度筛选，订阅计划和门店信息收尾",
+  "referenceImage": "./demo/shiguang-coffee/screenshots/library-preview-2x.webp",
+  "prompt": "拾光咖啡精品咖啡电商首页，Chakra UI 风格：友好的圆角和阴影，首屏左文右图，当季豆子网格可按烘焙度筛选，每张卡片有产地、风味标签、价格和加入购物车，订阅计划和门店信息。",
+  "summary": "照片负责氛围，商品网格负责转化：筛选、风味标签和价格一眼可读，适合小而美的消费品牌。",
+  "bestFor": "咖啡与茶饮、精品零售、订阅制商品、品牌电商",
+  "tags": [
+    "网页",
+    "品牌电商",
+    "暖色摄影"
+  ],
+  "palette": "咖啡棕 / 奶白 / 蓝色点缀 / 暖灰",
+  "layout": "导航与购物车 + 图文首屏 + 商品网格与筛选 + 订阅计划 + 门店信息 + 页脚",
+  "recipe": {
+    "principle": "用真实照片建立味道和温度，用整齐的网格完成购买。",
+    "image": "首屏和商品卡都用真实咖啡摄影，统一暖色调。",
+    "type": "品牌主张用大号粗体，商品信息 14px，价格加粗。",
+    "components": "筛选标签、商品卡、加入购物车按钮、订阅方案卡、购物车角标。",
+    "motion": "筛选即时切换，加入购物车时购物车数量变化。",
+    "avoid": "商品卡信息过多、每张卡不同风格的图片。"
+  },
+  "locales": {
+    "en": {
+      "style": "Specialty coffee store",
+      "reference": "A warm coffee-brand storefront: real coffee photography carries the hero, seasonal beans filter by roast, and subscriptions and store info close the page",
+      "prompt": "Shiguang Coffee specialty coffee storefront in Chakra UI style: friendly radii and shadows, hero with copy left and photo right, seasonal bean grid filtered by roast, each card with origin, flavor tags, price and add to cart, subscription plans and store info.",
+      "summary": "Photos set the mood and the product grid converts: filters, flavor tags and prices read at a glance. Suits small consumer brands.",
+      "bestFor": "Coffee and tea, boutique retail, subscriptions, brand e-commerce",
+      "tags": [
+        "Web",
+        "Brand commerce",
+        "Warm photography"
+      ],
+      "palette": "Coffee brown / Cream / Blue accent / Warm gray",
+      "layout": "Nav and cart + image hero + product grid with filters + subscription plans + store info + footer",
+      "recipe": {
+        "principle": "Real photos create taste and warmth; a tidy grid completes the purchase.",
+        "image": "Real coffee photography in the hero and product cards, in one warm tone.",
+        "type": "Large bold brand line, 14px product details, bold prices.",
+        "components": "Filter chips, product cards, add-to-cart buttons, plan cards, cart badge.",
+        "motion": "Filters switch instantly; the cart count changes on add.",
+        "avoid": "Overloaded product cards or images in mixed styles."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "soft-lifestyle"
+  ],
+  "previewImage": "./demo/shiguang-coffee/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

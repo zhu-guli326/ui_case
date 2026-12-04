@@ -24,12 +24,40 @@ export const libraryPreviewCaseIds = Object.freeze([
   "softly-reflections",
   "still-form",
   "volt-route",
+  // Web cases: desktop pages shown in a browser frame (see webPreviewDevice).
+  "northwind",
+  "shiguang",
+  "yuanshan",
+  "city-gallery",
+  "qingying",
 ]);
+
+export const webPreviewDevice = Object.freeze({ width: 1440, height: 900 });
+export const webCaseIds = new Set(["northwind", "shiguang", "yuanshan", "city-gallery", "qingying"]);
+export const isWebCase = (id) => webCaseIds.has(id);
 
 const staticCaseIds = new Set(["fashion", "museum", "news"]);
 const sequencePreferredCaseIds = new Set(["museum", "organique", "fithub"]);
 
 function createPreviewProfile(id) {
+  if (webCaseIds.has(id)) {
+    return Object.freeze({
+      id,
+      // "artboard": the shared device preview drops the phone bezel and sizes
+      // the frame from the media's own 16:10 ratio.
+      presentation: "artboard",
+      frameOwner: "library",
+      allowBakedDevice: false,
+      sourceKind: "live",
+      motionKind: "screen",
+      screen: webPreviewDevice,
+      canonical: Object.freeze({ width: 1800, height: 1125 }),
+      detailWidth: 960,
+      image: webPreviewDevice,
+      video: webPreviewDevice,
+      live: webPreviewDevice,
+    });
+  }
   return Object.freeze({
     id,
     presentation: "device",
