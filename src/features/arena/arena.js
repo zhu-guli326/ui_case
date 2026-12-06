@@ -13,12 +13,27 @@ const ENDPOINT = "./api/design-arena";
 const STORAGE_KEY = "ondesign-arena-session";
 const SYSTEMS_KEY = "ondesign-arena-systems";
 const DEVICE_KEY = "ondesign-arena-device";
+const SKILLS_KEY = "ondesign-arena-skills";
+const MAX_SKILLS = 4;
 // Web designs are previewed at this width and scaled down to fit their card.
 const WEB_WIDTH = 1280;
 const MAX_SYSTEMS = 3;
 const MAX_CONVERSATIONS = 8;
 const PAINT_MS = 700;
 const MARK = "./assets/branding/ondesign-mark.png";
+
+// Generation skills: extra expert rules for the AI. The ids match SKILLS in
+// api/design-arena.js. Motion and component states are on by default.
+const SKILLS = [
+  { id: "motion", icon: "M3 12c3-6 6-6 9 0s6 6 9 0", zh: ["动效", "入场错落、悬停按压、滑动指示器、数字滚动，尊重减少动态效果设置"], en: ["Motion", "Staggered entrances, hover and press, sliding indicators, count-ups; respects reduced motion"] },
+  { id: "components", icon: "M4 5h16v5H4zM4 14h7v5H4zM15 14h5v5h-5z", zh: ["组件状态", "按钮、输入框的全部状态，加上空状态、骨架屏、错误重试和提示条"], en: ["Component states", "Every button and input state, plus empty, skeleton, error-retry and toast"] },
+  { id: "delight", icon: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z", zh: ["微交互", "收藏弹跳、复制变勾、进度填满等 3–5 个有回应的小细节"], en: ["Micro-interactions", "3–5 responsive details: bouncy saves, copy-to-check, filling progress"] },
+  { id: "typography", icon: "M4 19 9 5l5 14M6 14h6M15 19v-6a3 3 0 0 1 6 0v6M15 16h6", zh: ["排版", "清晰字号阶梯、舒适行长、等宽数字，用字重和灰度拉开层级"], en: ["Typography", "A clear type scale, comfortable line length, tabular numbers, hierarchy from weight and tone"] },
+  { id: "layout", icon: "M4 4h16v16H4zM4 10h16M10 10v10", zh: ["布局留白", "8px 间距、12 栏网格、稳定的区块节奏，每屏一个主操作"], en: ["Layout & spacing", "8px spacing, 12-column grid, steady section rhythm, one primary action"] },
+  { id: "color", icon: "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18", zh: ["配色", "60-30-10 比例、带色调的中性色、对比度达标"], en: ["Color", "60-30-10 balance, tinted neutrals, accessible contrast"] },
+  { id: "a11y", icon: "M12 4.5a1.5 1.5 0 1 0 0 .01M5 8l7 2 7-2M12 10v4l-3 6M12 14l3 6", zh: ["无障碍", "语义标签、44px 点击区域、键盘操作和焦点环"], en: ["Accessibility", "Semantic HTML, 44px targets, keyboard support and focus rings"] },
+];
+const DEFAULT_SKILLS = ["motion", "components"];
 
 // The ids match DESIGN_SYSTEMS in api/design-arena.js.
 // group: "global" | "china" | "mobile" (headings in the picker).
@@ -89,6 +104,11 @@ const copy = {
     switchedMobile: "你要的是手机界面，已切换为手机设计",
     systemsHint: (n) => `已选 ${n} / ${MAX_SYSTEMS}，最多同时对比 ${MAX_SYSTEMS} 个`,
     systemsLimit: `最多选 ${MAX_SYSTEMS} 个，先取消一个再选`,
+    skillsButton: "技能",
+    skillsLabel: "生成技能",
+    skillsLead: "打开后，AI 生成时会额外遵守这些专业规则，让效果更进一步。",
+    skillsHint: (n) => n ? `已开启 ${n} / ${MAX_SKILLS} 个，下一次生成和修改时生效` : "未开启技能，只按设计系统生成",
+    skillsLimit: `最多同时开启 ${MAX_SKILLS} 个，先关掉一个`,
     send: "发送",
     stop: "停止生成",
     note: "你输入的文字和截图会发送给 DeepSeek 的模型生成设计。",
@@ -166,6 +186,11 @@ const copy = {
     switchedMobile: "You asked for a phone screen, so this is designed for phones",
     systemsHint: (n) => `${n} of ${MAX_SYSTEMS} selected. Compare up to ${MAX_SYSTEMS} at once`,
     systemsLimit: `You can pick up to ${MAX_SYSTEMS}. Deselect one first`,
+    skillsButton: "Skills",
+    skillsLabel: "Generation skills",
+    skillsLead: "When on, the AI follows these expert rules on top of the design system to push the result further.",
+    skillsHint: (n) => n ? `${n} of ${MAX_SKILLS} on. Used from the next design or change` : "No skills on: designs follow the design system only",
+    skillsLimit: `Up to ${MAX_SKILLS} at once. Turn one off first`,
     send: "Send",
     stop: "Stop generating",
     note: "Your text and screenshots are sent to DeepSeek's model to generate the designs.",
@@ -234,6 +259,7 @@ const t = () => copy[language];
 let store = readStore();
 let selectedSystems = readSelectedSystems();
 let device = readDevice();
+let selectedSkills = readSelectedSkills();
 let pendingImage = null;
 const controllers = new Map(); // `${roundId}:${systemId}` → AbortController
 const paintTimers = new Map();
@@ -281,6 +307,14 @@ function readSelectedSystems() {
     return valid.length ? valid : [...DEFAULT_SYSTEMS];
   } catch {
     return [...DEFAULT_SYSTEMS];
+  }
+}
+function readSelectedSkills() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SKILLS_KEY) || "null");
+    return Array.isArray(saved) ? saved.filter((id) => SKILLS.some((skill) => skill.id === id)).slice(0, MAX_SKILLS) : [...DEFAULT_SKILLS];
+  } catch {
+    return [...DEFAULT_SKILLS];
   }
 }
 function readDevice() {
@@ -625,6 +659,38 @@ function renderPicker() {
   $("[data-systems-toggle]").setAttribute("aria-label", `${text.systemsLabel}: ${chosen.map((system) => system.name).join(", ")}`);
 }
 
+function renderSkills() {
+  const text = t();
+  const full = selectedSkills.length >= MAX_SKILLS;
+  $("[data-skills]").innerHTML = SKILLS.map((skill) => {
+    const on = selectedSkills.includes(skill.id);
+    const [name, desc] = skill[language];
+    return `<button type="button" class="arena-system" data-skill="${skill.id}" aria-pressed="${on}"${!on && full ? ` aria-disabled="true" title="${escapeHtml(text.skillsLimit)}"` : ""}>
+      <span class="arena-skill-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${skill.icon}"/></svg><strong>${escapeHtml(name)}</strong></span>
+      <span class="arena-system-desc">${escapeHtml(desc)}</span>
+      <span class="arena-system-check" aria-hidden="true">${on ? "✓" : ""}</span>
+    </button>`;
+  }).join("");
+  $("[data-skills-hint]").textContent = text.skillsHint(selectedSkills.length);
+  $("[data-skills-count]").textContent = selectedSkills.length || "";
+  const names = selectedSkills.map((id) => SKILLS.find((skill) => skill.id === id)[language][0]);
+  $("[data-skills-toggle]").setAttribute("aria-label", `${text.skillsLabel}: ${names.join(", ") || "—"}`);
+}
+
+function toggleSkill(id) {
+  if (selectedSkills.includes(id)) selectedSkills = selectedSkills.filter((item) => item !== id);
+  else if (selectedSkills.length >= MAX_SKILLS) { $("[data-skills-hint]").textContent = t().skillsLimit; return; }
+  else selectedSkills = SKILLS.map((skill) => skill.id).filter((item) => item === id || selectedSkills.includes(item));
+  try { sessionStorage.setItem(SKILLS_KEY, JSON.stringify(selectedSkills)); } catch {}
+  renderSkills();
+}
+
+function setSkillsOpen(open) {
+  $("[data-skills-pop]").hidden = !open;
+  $("[data-skills-toggle]").setAttribute("aria-expanded", String(open));
+  if (open) setSystemsOpen(false);
+}
+
 function renderAll() {
   renderHistory();
   renderThread();
@@ -644,6 +710,7 @@ function renderStatic(nextLanguage) {
   document.querySelectorAll("[data-zh-label][data-en-label]").forEach((node) => node.setAttribute("aria-label", language === "en" ? node.dataset.enLabel : node.dataset.zhLabel));
   $("[data-examples]").innerHTML = text.examples.map((example, index) => `<button type="button" class="arena-suggestion" data-example="${index}"><strong>${escapeHtml(example.title)}</strong><span>${escapeHtml(example.text)}</span></button>`).join("");
   renderPicker();
+  renderSkills();
   setDevice(device);
   renderAll();
 }
@@ -665,6 +732,7 @@ function toggleSystem(id) {
 }
 
 function setSystemsOpen(open) {
+  if (open) setSkillsOpen(false);
   $("[data-systems-pop]").hidden = !open;
   $("[data-systems-toggle]").setAttribute("aria-expanded", String(open));
 }
@@ -729,6 +797,7 @@ async function generate(conversation, round, systemId, change = null) {
         baseSystem: change ? systemId : round.baseSystem || undefined,
         image: round.image || undefined,
         device: round.device || "mobile",
+        skills: round.skills || [],
         language,
       }),
     });
@@ -819,6 +888,7 @@ function send() {
     ...request,
     systems,
     device: roundDevice,
+    skills: [...selectedSkills],
     focused: Boolean(source),
     results: Object.fromEntries(systems.map((id) => [id, { status: "waiting", html: "" }])),
   };
@@ -828,6 +898,7 @@ function send() {
   pendingImage = null;
   autoresize();
   setSystemsOpen(false);
+  setSkillsOpen(false);
   saveStore();
   renderAll();
   $(`[data-turn="${round.id}"]`)?.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
@@ -906,15 +977,19 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key !== "Escape") return;
   if (!$("[data-systems-pop]").hidden) { setSystemsOpen(false); $("[data-systems-toggle]").focus(); }
+  if (!$("[data-skills-pop]").hidden) { setSkillsOpen(false); $("[data-skills-toggle]").focus(); }
   if ($("[data-app]").classList.contains("is-sidebar-open")) setSidebarOpen(false);
 });
 
 document.addEventListener("click", async (event) => {
   if (!event.target.closest("[data-systems-menu]")) setSystemsOpen(false);
+  if (!event.target.closest("[data-skills-menu]")) setSkillsOpen(false);
   const target = event.target.closest("button, a[data-jump]");
   if (!target) return;
   const data = target.dataset;
   if (data.system) return toggleSystem(data.system);
+  if (data.skill) return toggleSkill(data.skill);
+  if (target.matches("[data-skills-toggle]")) return setSkillsOpen($("[data-skills-pop]").hidden);
   if (data.device) return setDevice(data.device);
   if (target.matches("[data-systems-toggle]")) return setSystemsOpen($("[data-systems-pop]").hidden);
   if (target.matches("[data-sidebar-toggle]")) return setSidebarOpen(!$("[data-app]").classList.contains("is-sidebar-open"));

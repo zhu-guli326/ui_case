@@ -172,13 +172,52 @@ Components: navbar (light or dark), hero / jumbotron, cards with header and foot
   },
 };
 
+// Generation skills: expert rules the visitor can switch on in the arena to
+// push one quality further. Each is appended to the task as extra
+// requirements; ids match SKILLS in src/features/arena/arena.js.
+export const SKILLS = {
+  motion: `Motion skill: give the screen purposeful, polished motion.
+- Entrance: sections and cards fade and rise 8–16px into place with a 40–60ms stagger, 300–500ms, easing cubic-bezier(.2,.7,.2,1). Use an IntersectionObserver so content further down animates when it scrolls into view.
+- Interaction: buttons scale to .97 when pressed; cards lift 2–4px with a deeper shadow on hover; tabs move a sliding indicator instead of jumping; drawers and modals slide and fade (200–300ms), with the backdrop fading separately.
+- Feedback: numbers and progress rings count up once on first view; a toast slides in and out.
+- Keep durations under 500ms, animate only transform and opacity, and wrap all motion in @media (prefers-reduced-motion: no-preference) so it is off for people who ask for less motion.`,
+  components: `Component skill: build every component with its full set of states, like a production component library.
+- Buttons: primary, secondary and ghost variants with default, hover, pressed, focus-visible, disabled and loading (spinner plus label) states; one consistent height scale.
+- Inputs: label, placeholder, helper text, error state with message, and a focus ring; group related fields.
+- Show at least one realistic non-happy state somewhere: an empty state with an illustration and an action, a skeleton loading row, or an inline error with a retry.
+- Use consistent building blocks: badges, avatars, tags, segmented controls, tooltips on icon-only buttons, a toast for confirmations. Reuse the same component instead of restyling it per section.`,
+  typography: `Typography skill: make the type do the design work.
+- Use a clear type scale (ratio about 1.25) with at most two families; headings tight (line-height 1.1–1.2, slight negative tracking on large sizes), body 1.5–1.7.
+- Limit body line length to 60–75 characters; use tabular figures for numbers, prices and tables.
+- Build hierarchy with size, weight and color contrast, not with many colors; give each section one clear headline and a short supporting line.
+- For Chinese text, avoid letter-spacing on body copy and keep line-height at least 1.6.`,
+  layout: `Layout skill: clean structure and generous rhythm.
+- Use an 8px spacing scale and a 12-column grid (desktop) with consistent gutters; align everything to it.
+- Give sections a steady vertical rhythm (64–120px between sections on desktop) and group related items closely (proximity).
+- One clear focal point per section and one primary call to action per screen; secondary actions are visually quieter.
+- Prefer asymmetric, editorial compositions over identical card rows where the content allows; make sure nothing feels crowded at 390px.`,
+  color: `Color skill: a deliberate, accessible palette.
+- Follow 60-30-10: a neutral base, a supporting tone and one accent used only for primary actions and key highlights.
+- Tint neutrals slightly toward the brand hue instead of pure gray; use the design system's semantic colors for success, warning and error.
+- Text contrast at least 4.5:1 (3:1 for large text); never put body text on busy photos without an overlay.
+- Use soft tinted surfaces to separate areas instead of heavy borders.`,
+  a11y: `Accessibility skill: usable by everyone.
+- Semantic HTML: header, nav, main, section with headings in order, button for actions and a for links, label for every input, alt text for every meaningful image.
+- Touch targets at least 44×44px; visible focus rings on every interactive element; keyboard support for tabs (arrow keys), menus and dialogs (Escape closes, focus returns).
+- Use aria-pressed, aria-expanded, aria-selected and aria-live where state changes; never rely on color alone to convey state.`,
+  delight: `Micro-interaction skill: small moments that make the screen feel alive and crafted.
+- Add 3–5 tasteful details, for example: a heart or bookmark that pops and fills when tapped, a copy button that turns into a check, a progress bar that fills on completion, a like counter that ticks up, a pull of the magnetic primary button toward the cursor, a confetti-free success check animation.
+- Each detail must respond to a real action, finish in under 600ms and respect prefers-reduced-motion.`,
+};
+const MAX_SKILLS = 4;
+
 const SYSTEM_PROMPT = `You are a senior product designer and front-end engineer working in the ONDesign design arena.
 You produce ONE complete, self-contained HTML document for the screen the user describes, strictly in the design system given below.
 
 Output rules:
 - Reply with the HTML document only: start with <!doctype html> and end with </html>. No markdown fences, no explanation.
 - All CSS goes in one <style> element.
-- Make the screen interactive like a real prototype: add ONE small inline <script> at the end of <body> (plain JavaScript, about 80 lines at most) so controls work: tabs and segmented controls switch, switches and checkboxes toggle, menus, dropdowns, modals and drawers open and close, accordions expand, carousels move, forms show validation, and every button gives visible feedback (for actions with no real target, such as 下载简历 / Download CV, show a small toast like 「简历下载已开始（演示）」). Prefer native controls (checkbox switches, <details>) where they are enough. No external scripts, no network requests (fetch, XHR, WebSocket), no alert/confirm/prompt, no storage APIs, no timers that run forever.
+- Make the screen interactive like a real prototype: add ONE small inline <script> at the end of <body> (plain JavaScript, about 80 lines at most, or about 140 when a motion or micro-interaction skill is requested) so controls work: tabs and segmented controls switch, switches and checkboxes toggle, menus, dropdowns, modals and drawers open and close, accordions expand, carousels move, forms show validation, and every button gives visible feedback (for actions with no real target, such as 下载简历 / Download CV, show a small toast like 「简历下载已开始（演示）」). Prefer native controls (checkbox switches, <details>) where they are enough. No external scripts, no network requests (fetch, XHR, WebSocket), no alert/confirm/prompt, no storage APIs, no timers that run forever.
 - You may load only Google Fonts with a <link> tag, and photos from the list below. No other external files.
 - Where a real photo makes the screen better (avatars, food, products, places, hero images), use <img> from the photo list below, choosing ones whose description fits; set width/height or aspect-ratio, object-fit: cover and a meaningful alt. Change the w= value to the size you need. Never invent other image URLs. Draw icons, charts and illustrations with inline SVG or CSS.
 - Give every button and link visible :hover, :active (pressed) and :focus-visible states, so the design feels clickable even without JavaScript.
@@ -206,6 +245,8 @@ export function buildRequest(body) {
   const base = typeof body.base === "string" ? body.base : "";
   if (base.length > MAX_BASE_CHARS) return "base_too_long";
   const language = body.language === "en" ? "English" : "Simplified Chinese";
+  // Unknown ids are ignored, so older pages and new skills stay compatible.
+  const skills = Array.isArray(body.skills) ? [...new Set(body.skills.filter((id) => Object.hasOwn(SKILLS, id)))].slice(0, MAX_SKILLS) : [];
   // "web" (default) or "mobile": what kind of screen the visitor wants.
   const device = body.device === "mobile" ? "mobile" : "web";
   const target = device === "web"
@@ -213,6 +254,7 @@ export function buildRequest(body) {
     : "Target: a mobile app screen designed for 390px wide, like a phone app: app bar at the top, single-column content and mobile navigation such as a bottom tab bar.";
 
   let task = `Design system: ${system.name}\n\n${system.spec}\n\nContent language: ${language}.\n\n${target}\n\nThe screen to design:\n${prompt || "The screen shown in the attached screenshot."}`;
+  if (skills.length) task += `\n\nGeneration skills to apply on top of the design system (they never override its colors, type or components):\n\n${skills.map((id) => SKILLS[id]).join("\n\n")}`;
   if (feedback.length) task += `\n\nChanges the user asked for, oldest first (apply all of them, the latest wins on conflicts):\n${feedback.map((item, index) => `${index + 1}. ${item}`).join("\n")}`;
   if (base) {
     const baseSystem = DESIGN_SYSTEMS[body.baseSystem]?.name || "another design system";

@@ -401,6 +401,12 @@ body.project-home > .site-header { top: 0; width: 100%; margin: 0; border-top: 0
   .site-nav-community > .site-nav-start { min-height: 36px; padding-inline: 3px; font-size: 10px; }
   .site-nav .global-language-switch { position: static; }
   .site-nav .global-language-switch button { min-width: 38px; min-height: 32px; padding-inline: 5px; font-size: 9px; }
+  /* Phones: the switch becomes one button that offers the other language, so
+   * every tab fits beside it; the tabs scroll sideways instead of sliding under it. */
+  .site-nav .global-language-switch { grid-template-columns: 1fr; }
+  .site-nav .global-language-switch button[aria-pressed="true"] { display: none; }
+  .site-nav-community { overflow-x: auto; scrollbar-width: none; }
+  .site-nav-community::-webkit-scrollbar { display: none; }
 
   .site-nav-menu {
     position: fixed;
@@ -421,6 +427,8 @@ body.project-home > .site-header { top: 0; width: 100%; margin: 0; border-top: 0
   .site-nav-primary, .site-nav-community { gap: 7px; }
   nav.site-nav.site-nav > a, .site-nav-primary > a, .site-nav-community > a, .site-nav-more > summary { font-size: 9px; }
   .site-nav-community > .site-nav-start { font-size: 9px; }
+  .site-nav-community > a { padding-inline: 2px !important; }
+  .site-nav .global-language-switch button { min-width: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

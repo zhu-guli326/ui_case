@@ -76,6 +76,19 @@
               <span data-text="deviceMobile">手机</span>
             </button>
           </div>
+          <div class="arena-skills-menu" data-skills-menu>
+            <button class="arena-systems-toggle arena-skills-toggle" type="button" data-skills-toggle aria-expanded="false" aria-controls="arenaSkills">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+              <span data-text="skillsButton">技能</span>
+              <b class="arena-skills-count" data-skills-count></b>
+            </button>
+            <div class="arena-systems-pop arena-skills-pop" id="arenaSkills" data-skills-pop hidden>
+              <p class="arena-systems-title" data-text="skillsLabel">生成技能</p>
+              <p class="arena-systems-hint" data-text="skillsLead">打开后，AI 生成时会额外遵守这些专业规则，让效果更进一步。</p>
+              <div class="arena-systems arena-skills" data-skills role="group"></div>
+              <p class="arena-systems-hint" data-skills-hint aria-live="polite"></p>
+            </div>
+          </div>
           <div class="arena-systems-menu" data-systems-menu>
             <button class="arena-systems-toggle" type="button" data-systems-toggle aria-expanded="false" aria-controls="arenaSystems">
               <span class="arena-systems-dots" data-systems-dots aria-hidden="true"></span>

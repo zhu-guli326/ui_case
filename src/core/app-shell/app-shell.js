@@ -113,7 +113,7 @@
   function resourceNavigationItems() {
     return [
       { href: "https://x.com/JGuli49724", label: '<svg class="site-social-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.967 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>', external: true, className: "site-nav-social site-nav-x", ariaLabel: language === "en" ? "Open JGuli49724's profile on X" : "在 X 查看 JGuli49724 的主页" },
-      { href: "https://github.com/zhu-guli326/image2_UI_skill", label: `GitHub <span class="site-nav-star-glyph" aria-hidden="true">★</span><span class="site-nav-stars">${githubStars ?? "…"}</span>`, external: true, className: "site-nav-github", ariaLabel: language === "en" ? "Open GitHub repository" : "打开 GitHub 仓库" },
+      { href: "https://github.com/zhu-guli326/image2_UI_skill", label: `GitHub <span class="site-nav-star-glyph" aria-hidden="true"${githubStars == null ? " hidden" : ""}>★</span><span class="site-nav-stars"${githubStars == null ? " hidden" : ""}>${githubStars ?? ""}</span>`, external: true, className: "site-nav-github", ariaLabel: language === "en" ? "Open GitHub repository" : "打开 GitHub 仓库" },
       { href: "https://www.xiaohongshu.com/user/profile/57b3456c82ec3947f79496e9", label: '<svg class="site-social-svg site-xhs-svg" viewBox="0 0 42 28" aria-hidden="true"><rect x="1" y="3" width="40" height="22" rx="8"/><text x="21" y="18.2" text-anchor="middle">RED</text></svg>', external: true, className: "site-nav-social site-nav-xhs", ariaLabel: language === "en" ? "Open the creator profile on Xiaohongshu" : "打开作者的小红书主页" },
     ];
   }
@@ -202,7 +202,9 @@
   function updateSiteStars(value) {
     if (Number.isFinite(value)) githubStars = value;
     const formatted = Number.isFinite(githubStars) ? new Intl.NumberFormat(language === "en" ? "en" : "zh-CN").format(githubStars) : "…";
-    document.querySelectorAll(".site-nav-stars, [data-github-stars], #githubStars").forEach((element) => { element.textContent = formatted; });
+    // Until the count is known the header shows plain "GitHub" (no star, no placeholder).
+    document.querySelectorAll(".site-nav-stars, [data-github-stars], #githubStars").forEach((element) => { element.textContent = Number.isFinite(githubStars) ? formatted : ""; element.hidden = !Number.isFinite(githubStars); });
+    document.querySelectorAll(".site-nav-star-glyph").forEach((element) => { element.hidden = !Number.isFinite(githubStars); });
     window.dispatchEvent(new CustomEvent("image2:githubstars", { detail: { value: githubStars, formatted } }));
   }
 

@@ -286,8 +286,17 @@
 .arena-device button svg { width: 16px; height: 16px; }
 .arena-device button[aria-pressed="true"] { background: var(--ds-color-bg-container); color: var(--ds-color-text); box-shadow: var(--ds-shadow-sm); }
 .arena-systems-menu { position: relative; flex: 1; min-width: 0; }
+/* Generation skills menu: same toggle and pop as the systems menu. */
+.arena-skills-menu { position: relative; flex: 0 0 auto; }
+.arena-skills-toggle > svg { fill: currentColor; stroke: none; }
+.arena-skills-count { min-width: 18px; padding: 1px 6px; border-radius: var(--ds-radius-pill); background: var(--ds-color-bg-dark); color: var(--ds-color-text-inverse); font-size: var(--ds-font-size-xs); font-weight: var(--ds-font-weight-semibold); line-height: 16px; text-align: center; }
+.arena-skills-count:empty { display: none; }
+.arena-skills-pop { width: min(560px, calc(100vw - 32px)); }
+.arena-skill-name { display: flex; align-items: center; gap: var(--ds-space-2); padding-right: var(--ds-space-6); font-size: var(--ds-font-size-sm); }
+.arena-skill-name svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .arena-device[hidden],
-.arena-systems-menu[hidden] { display: none; }
+.arena-systems-menu[hidden],
+.arena-skills-menu[hidden] { display: none; }
 .arena-systems-toggle {
   display: inline-flex;
   align-items: center;
@@ -456,6 +465,7 @@
   .arena-system-desc { display: none; }
   .arena-device button { padding: 0 var(--ds-space-2); }
   .arena-device button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .arena-skills-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .arena-app[data-state] .arena-systems-pop { position: fixed; top: auto; right: var(--ds-space-3); bottom: var(--ds-space-24); left: var(--ds-space-3); width: auto; max-height: 70vh; }
 }
 
