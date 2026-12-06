@@ -1,0 +1,59 @@
+{
+  "id": "ines-moreau",
+  "category": "web",
+  "device": "web",
+  "name": "Inès Moreau",
+  "style": "杂志感摄影作品集",
+  "liveDemo": "./demo/ines-moreau/index.html",
+  "poster": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+  "preview": "#e9dccb",
+  "reference": "Awwwards 常见的摄影师作品集：奶油底、优雅衬线斜体，拱形人像首屏，错落的照片拼贴，章节筛选，故事区块和灯箱浏览",
+  "referenceImage": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+  "prompt": "虚构摄影师 Inès Moreau 的作品集，杂志编辑风格：#f3ede3 奶油底，Cormorant Garamond 衬线大标题配锈红斜体强调；居中斜体字标的三段式导航；首屏左侧大标题、右侧拱形顶部人像缓慢放大；章节筛选（人像 / 空间 / 餐桌），不相关照片变淡；12 栏错落照片拼贴，悬停显示图注；编号故事区块配引语和错位双图；客户名单；点击照片打开可左右切换的灯箱。",
+  "summary": "衬线和留白营造杂志感，照片错落排布像版面设计，适合摄影师、艺术指导和生活方式品牌。",
+  "bestFor": "摄影师、艺术指导、室内与美食摄影、生活方式品牌",
+  "tags": [
+    "网页",
+    "杂志衬线",
+    "摄影作品集"
+  ],
+  "palette": "奶油 / 深棕 / 锈红",
+  "layout": "三段式导航 + 标题与拱形人像 + 章节筛选 + 错落照片拼贴 + 编号故事 + 客户名单 + 联系 + 灯箱",
+  "recipe": {
+    "principle": "像排杂志一样排网页：大衬线、留白和不对称的图片节奏。",
+    "image": "照片是主角，尺寸大小错落，首屏人像用拱形裁切。",
+    "type": "Cormorant Garamond 大字与斜体强调，Inter 小号大写做导航和标签。",
+    "components": "章节筛选、拼贴网格、悬停图注、故事区块、引语、灯箱。",
+    "motion": "首屏照片缓慢放大，悬停照片轻微放大，筛选时其他照片淡出。",
+    "avoid": "满屏整齐的同尺寸网格，会失去编辑排版的呼吸感。"
+  },
+  "locales": {
+    "en": {
+      "style": "Editorial photography portfolio",
+      "reference": "A photographer's portfolio common on Awwwards: cream, elegant serif italics, an arched portrait hero, a staggered photo collage, chapter filters, a story block and a lightbox",
+      "prompt": "Portfolio for the fictional photographer Inès Moreau in editorial style: #f3ede3 cream, large Cormorant Garamond headlines with rust italic accents; three-part navigation around a centered italic wordmark; hero with a big headline left and an arch-topped portrait slowly zooming right; chapter filters (portraits / places / table) that fade other photos; a staggered 12-column photo collage with captions on hover; a numbered story with a quote and offset image pair; client list; a lightbox with previous/next.",
+      "summary": "Serif type and white space feel like a magazine, with photos laid out like a spread. Suits photographers, art directors and lifestyle brands.",
+      "bestFor": "Photographers, art directors, interior and food photography, lifestyle brands",
+      "tags": [
+        "Web",
+        "Editorial serif",
+        "Photo portfolio"
+      ],
+      "palette": "Cream / Dark brown / Rust",
+      "layout": "Three-part nav + headline and arched portrait + chapter filters + staggered collage + numbered story + clients + contact + lightbox",
+      "recipe": {
+        "principle": "Lay out the page like a magazine: big serifs, space and an asymmetric image rhythm.",
+        "image": "Photos lead, in varied sizes; the hero portrait uses an arch crop.",
+        "type": "Large Cormorant Garamond with italic accents; small uppercase Inter for nav and labels.",
+        "components": "Chapter filters, collage grid, hover captions, story block, quote, lightbox.",
+        "motion": "The hero photo slowly zooms, hovered photos scale slightly, filtered-out photos fade.",
+        "avoid": "A uniform grid of same-size images, which loses the editorial breathing room."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "soft-lifestyle"
+  ],
+  "previewImage": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

@@ -27,10 +27,13 @@ export const libraryPreviewCaseIds = Object.freeze([
   // Web cases: desktop pages shown in a browser frame (see webPreviewDevice).
   "milo-hart",
   "skill-shelf",
+  "noa-index",
+  "kaito-mori",
+  "ines-moreau",
 ]);
 
 export const webPreviewDevice = Object.freeze({ width: 1440, height: 900 });
-export const webCaseIds = new Set(["milo-hart", "skill-shelf"]);
+export const webCaseIds = new Set(["milo-hart", "skill-shelf", "noa-index", "kaito-mori", "ines-moreau"]);
 export const isWebCase = (id) => webCaseIds.has(id);
 
 const staticCaseIds = new Set(["fashion", "museum", "news"]);

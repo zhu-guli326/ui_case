@@ -234,6 +234,124 @@ export const styleGuides = [
     "previewImage": "./demo/fufu-bakery/screenshots/library-preview-2x.webp"
   },
   {
+    "id": "ines-moreau",
+    "category": "web",
+    "device": "web",
+    "name": "Inès Moreau",
+    "style": "杂志感摄影作品集",
+    "liveDemo": "./demo/ines-moreau/index.html",
+    "poster": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+    "preview": "#e9dccb",
+    "reference": "Awwwards 常见的摄影师作品集：奶油底、优雅衬线斜体，拱形人像首屏，错落的照片拼贴，章节筛选，故事区块和灯箱浏览",
+    "referenceImage": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+    "prompt": "虚构摄影师 Inès Moreau 的作品集，杂志编辑风格：#f3ede3 奶油底，Cormorant Garamond 衬线大标题配锈红斜体强调；居中斜体字标的三段式导航；首屏左侧大标题、右侧拱形顶部人像缓慢放大；章节筛选（人像 / 空间 / 餐桌），不相关照片变淡；12 栏错落照片拼贴，悬停显示图注；编号故事区块配引语和错位双图；客户名单；点击照片打开可左右切换的灯箱。",
+    "summary": "衬线和留白营造杂志感，照片错落排布像版面设计，适合摄影师、艺术指导和生活方式品牌。",
+    "bestFor": "摄影师、艺术指导、室内与美食摄影、生活方式品牌",
+    "tags": [
+      "网页",
+      "杂志衬线",
+      "摄影作品集"
+    ],
+    "palette": "奶油 / 深棕 / 锈红",
+    "layout": "三段式导航 + 标题与拱形人像 + 章节筛选 + 错落照片拼贴 + 编号故事 + 客户名单 + 联系 + 灯箱",
+    "recipe": {
+      "principle": "像排杂志一样排网页：大衬线、留白和不对称的图片节奏。",
+      "image": "照片是主角，尺寸大小错落，首屏人像用拱形裁切。",
+      "type": "Cormorant Garamond 大字与斜体强调，Inter 小号大写做导航和标签。",
+      "components": "章节筛选、拼贴网格、悬停图注、故事区块、引语、灯箱。",
+      "motion": "首屏照片缓慢放大，悬停照片轻微放大，筛选时其他照片淡出。",
+      "avoid": "满屏整齐的同尺寸网格，会失去编辑排版的呼吸感。"
+    },
+    "locales": {
+      "en": {
+        "style": "Editorial photography portfolio",
+        "reference": "A photographer's portfolio common on Awwwards: cream, elegant serif italics, an arched portrait hero, a staggered photo collage, chapter filters, a story block and a lightbox",
+        "prompt": "Portfolio for the fictional photographer Inès Moreau in editorial style: #f3ede3 cream, large Cormorant Garamond headlines with rust italic accents; three-part navigation around a centered italic wordmark; hero with a big headline left and an arch-topped portrait slowly zooming right; chapter filters (portraits / places / table) that fade other photos; a staggered 12-column photo collage with captions on hover; a numbered story with a quote and offset image pair; client list; a lightbox with previous/next.",
+        "summary": "Serif type and white space feel like a magazine, with photos laid out like a spread. Suits photographers, art directors and lifestyle brands.",
+        "bestFor": "Photographers, art directors, interior and food photography, lifestyle brands",
+        "tags": [
+          "Web",
+          "Editorial serif",
+          "Photo portfolio"
+        ],
+        "palette": "Cream / Dark brown / Rust",
+        "layout": "Three-part nav + headline and arched portrait + chapter filters + staggered collage + numbered story + clients + contact + lightbox",
+        "recipe": {
+          "principle": "Lay out the page like a magazine: big serifs, space and an asymmetric image rhythm.",
+          "image": "Photos lead, in varied sizes; the hero portrait uses an arch crop.",
+          "type": "Large Cormorant Garamond with italic accents; small uppercase Inter for nav and labels.",
+          "components": "Chapter filters, collage grid, hover captions, story block, quote, lightbox.",
+          "motion": "The hero photo slowly zooms, hovered photos scale slightly, filtered-out photos fade.",
+          "avoid": "A uniform grid of same-size images, which loses the editorial breathing room."
+        }
+      }
+    },
+    "styleProfileIds": [
+      "soft-lifestyle"
+    ],
+    "previewImage": "./demo/ines-moreau/screenshots/library-preview-2x.webp",
+    "defaultPreviewMode": "live"
+  },
+  {
+    "id": "kaito-mori",
+    "category": "web",
+    "device": "web",
+    "name": "Kaito Mori",
+    "style": "暗色创意开发者作品集",
+    "liveDemo": "./demo/kaito-mori/index.html",
+    "poster": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+    "preview": "#2a2a33",
+    "reference": "Awwwards 常见的创意开发者作品集：黑底荧光绿，变形渐变光球，自定义光标，横向拖动的项目轨道，描边文字跑马灯和磁吸按钮",
+    "referenceImage": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+    "prompt": "虚构创意开发者 Kaito Mori 的作品集：#0a0a0c 黑底，荧光绿 #c8ff3d 强调；首屏超大大写标题逐行上滑出现，背后是不断变形旋转的彩色渐变光球和细点噪点；自定义圆形光标，悬停项目放大并显示 VIEW；实心/描边交替的技术跑马灯；横向拖动或滚轮滑动的项目轨道，图片默认黑白、悬停变彩色，带奖项标签和进度条；技术栈列表；奖项数字滚动计数；磁吸圆形按钮。",
+    "summary": "动效和光标就是作品本身的展示，适合开发者、动效设计师和数字工作室。",
+    "bestFor": "创意开发者、动效设计师、数字工作室、WebGL 作品",
+    "tags": [
+      "网页",
+      "暗色动效",
+      "作品集"
+    ],
+    "palette": "近黑 / 荧光绿 / 渐变光球",
+    "layout": "混合模式顶栏 + 光球首屏 + 技术跑马灯 + 横向项目轨道 + 技术栈 + 奖项计数 + 磁吸按钮 CTA + 页脚",
+    "recipe": {
+      "principle": "把交互本身当作品展示：光标、拖动、磁吸都在证明「我会做动效」。",
+      "image": "项目图默认黑白统一画面，悬停才恢复色彩。",
+      "type": "Space Grotesk 大写超大标题，等宽字做标签和说明。",
+      "components": "自定义光标、横向轨道与进度条、描边跑马灯、计数器、磁吸按钮。",
+      "motion": "标题逐行上滑，光球持续变形，光标缓动跟随，按钮被指针吸引。",
+      "avoid": "动效没有节制会拖慢页面，要尊重减少动态效果的系统设置。"
+    },
+    "locales": {
+      "en": {
+        "style": "Dark creative-developer portfolio",
+        "reference": "A creative-developer portfolio common on Awwwards: black with neon lime, a morphing gradient orb, a custom cursor, a draggable horizontal project track, an outlined-text marquee and a magnetic button",
+        "prompt": "Portfolio for the fictional creative developer Kaito Mori: #0a0a0c black with neon lime #c8ff3d; a huge uppercase headline that slides up line by line over a constantly morphing, rotating gradient orb and fine dot noise; a custom round cursor that grows and shows VIEW over projects; a marquee alternating solid and outlined words; a horizontal project track you drag or wheel through, images grayscale until hover, with award tags and a progress bar; a stack list; award counters; a magnetic round button.",
+        "summary": "Motion and the cursor are the showcase itself. Suits developers, motion designers and digital studios.",
+        "bestFor": "Creative developers, motion designers, digital studios, WebGL work",
+        "tags": [
+          "Web",
+          "Dark motion",
+          "Portfolio"
+        ],
+        "palette": "Near black / Neon lime / Gradient orb",
+        "layout": "Blend-mode top bar + orb hero + tech marquee + horizontal project track + stack + award counters + magnetic CTA + footer",
+        "recipe": {
+          "principle": "Treat the interactions as the portfolio: cursor, drag and magnetism all prove motion skills.",
+          "image": "Project images are grayscale for a unified look and regain color on hover.",
+          "type": "Huge uppercase Space Grotesk headlines, monospace labels.",
+          "components": "Custom cursor, horizontal track with progress, outlined marquee, counters, magnetic button.",
+          "motion": "Lines slide up, the orb morphs, the cursor eases after the pointer, the button is pulled toward it.",
+          "avoid": "Unrestrained motion slows the page; respect the reduced-motion setting."
+        }
+      }
+    },
+    "styleProfileIds": [
+      "minimal-tech"
+    ],
+    "previewImage": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+    "defaultPreviewMode": "live"
+  },
+  {
     "id": "milo-hart",
     "category": "web",
     "device": "web",
@@ -601,6 +719,65 @@ export const styleGuides = [
     "styleProfileIds": [
       "soft-lifestyle"
     ]
+  },
+  {
+    "id": "noa-index",
+    "category": "web",
+    "device": "web",
+    "name": "Noa Lindqvist",
+    "style": "瑞士网格作品集",
+    "liveDemo": "./demo/noa-index/index.html",
+    "poster": "./demo/noa-index/screenshots/library-preview-2x.webp",
+    "preview": "#dcd8cf",
+    "reference": "Awwwards 常见的瑞士风个人作品集：暖灰纸色底、满屏超粗名字，12 栏网格，项目用索引表格列出，悬停整行反色并浮出项目图",
+    "referenceImage": "./demo/noa-index/screenshots/library-preview-2x.webp",
+    "prompt": "虚构独立设计师 Noa Lindqvist 的个人作品集，瑞士国际主义风格：#efede8 暖灰底，黑色 Inter 800 满宽名字和红色句点；12 栏网格；顶栏显示实时时钟；项目索引表（编号 / 项目 / 客户 / 领域 / 年份），可按类型筛选，悬停整行变黑并在指针旁浮出项目图；精选案例大图；关于和客户列表；页脚超大邮箱，点击复制。",
+    "summary": "信息像表格一样整齐，名字和邮箱用最大的字，适合设计师、建筑师和工作室的作品集。",
+    "bestFor": "设计师作品集、建筑与工作室、品牌设计、自由职业者",
+    "tags": [
+      "网页",
+      "瑞士网格",
+      "作品集"
+    ],
+    "palette": "暖灰纸色 / 墨黑 / 信号红",
+    "layout": "顶栏与时钟 + 满宽名字 + 简介 + 筛选与项目索引表 + 精选案例 + 关于与名单 + 超大邮箱页脚",
+    "recipe": {
+      "principle": "用严格的 12 栏网格和表格组织一切，装饰只留一个红点。",
+      "image": "项目图平时隐藏，只在悬停索引行时出现，案例区才放大图。",
+      "type": "Inter 800 超大字号、字距收紧，元信息全部用大写等宽小字。",
+      "components": "索引表格行、筛选胶囊、实时时钟、可复制邮箱、提示条。",
+      "motion": "悬停行整行反色并右移，项目图跟随指针浮现。",
+      "avoid": "圆角卡片和阴影，会破坏网格的平面感。"
+    },
+    "locales": {
+      "en": {
+        "style": "Swiss grid portfolio",
+        "reference": "A Swiss-style personal portfolio common on Awwwards: warm paper gray, a full-width extra-bold name, a 12-column grid and an index table of projects where hovering a row inverts it and floats a project image",
+        "prompt": "Portfolio for the fictional designer Noa Lindqvist in International Swiss style: #efede8 warm gray, a full-width black Inter 800 name with a red period; 12-column grid; live clock in the top bar; a project index table (no. / project / client / discipline / year) with type filters, where hovering inverts the row and floats an image by the pointer; a featured case with large images; about and client lists; a giant email in the footer that copies on click.",
+        "summary": "Information as tidy as a table, with the name and email set largest. Suits designers, architects and studios.",
+        "bestFor": "Designer portfolios, architecture and studios, brand design, freelancers",
+        "tags": [
+          "Web",
+          "Swiss grid",
+          "Portfolio"
+        ],
+        "palette": "Warm paper / Ink / Signal red",
+        "layout": "Top bar with clock + full-width name + intro + filters and project index + featured case + about and lists + giant email footer",
+        "recipe": {
+          "principle": "Organize everything with a strict 12-column grid and tables; the only ornament is a red dot.",
+          "image": "Project images stay hidden until a row is hovered; only the case section shows large images.",
+          "type": "Huge, tightly tracked Inter 800; all metadata in small uppercase monospace.",
+          "components": "Index rows, filter pills, live clock, copyable email, toast.",
+          "motion": "Hovered rows invert and shift right; a project image follows the pointer.",
+          "avoid": "Rounded cards and shadows, which break the flat grid."
+        }
+      }
+    },
+    "styleProfileIds": [
+      "minimal-tech"
+    ],
+    "previewImage": "./demo/noa-index/screenshots/library-preview-2x.webp",
+    "defaultPreviewMode": "live"
   },
   {
     "id": "notebook",

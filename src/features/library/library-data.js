@@ -34,6 +34,21 @@ export const previewImageSets = Object.freeze({
     { src: "./demo/skill-shelf/screenshots/library-preview-2x.webp", label: { zh: "首屏与筛选", en: "Hero and filters" } },
     { src: "./demo/skill-shelf/screenshots/web-screen-2.webp", label: { zh: "卡片墙", en: "Card wall" } },
     { src: "./demo/skill-shelf/screenshots/web-screen-3.webp", label: { zh: "更多 Skill", en: "More skills" } }
+  ],
+  "noa-index": [
+    { src: "./demo/noa-index/screenshots/library-preview-2x.webp", label: { zh: "名字首屏", en: "Name hero" } },
+    { src: "./demo/noa-index/screenshots/web-screen-2.webp", label: { zh: "项目索引", en: "Project index" } },
+    { src: "./demo/noa-index/screenshots/web-screen-3.webp", label: { zh: "精选案例", en: "Featured case" } }
+  ],
+  "kaito-mori": [
+    { src: "./demo/kaito-mori/screenshots/library-preview-2x.webp", label: { zh: "光球首屏", en: "Orb hero" } },
+    { src: "./demo/kaito-mori/screenshots/web-screen-2.webp", label: { zh: "项目轨道", en: "Project track" } },
+    { src: "./demo/kaito-mori/screenshots/web-screen-3.webp", label: { zh: "技术栈与奖项", en: "Stack and awards" } }
+  ],
+  "ines-moreau": [
+    { src: "./demo/ines-moreau/screenshots/library-preview-2x.webp", label: { zh: "拱形人像首屏", en: "Arched hero" } },
+    { src: "./demo/ines-moreau/screenshots/web-screen-2.webp", label: { zh: "照片拼贴", en: "Photo collage" } },
+    { src: "./demo/ines-moreau/screenshots/web-screen-3.webp", label: { zh: "故事", en: "Story" } }
   ]
 });
 

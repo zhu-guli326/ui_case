@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa Lindqvist · Designer</title>
+<!-- ONDesign Library demo. Noa Lindqvist is a fictional designer; every
+     name, client and project on this page is made up. Photos: Unsplash. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #efede8; --ink: #111; --mid: #77746c; --line: #cfccc4; --red: #ff3b1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.45 Inter, Helvetica, Arial, sans-serif; letter-spacing: -.01em; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  h1, h2, p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .mono { font: 12px/1.4 "JetBrains Mono", monospace; letter-spacing: .02em; text-transform: uppercase; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 20px; padding: 0 28px; }
+  .top { position: sticky; top: 0; z-index: 10; padding-top: 18px; padding-bottom: 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top > * { grid-column: span 3; }
+  .top .clock { font-variant-numeric: tabular-nums; }
+  .top nav { display: flex; gap: 18px; grid-column: span 3; justify-content: flex-end; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--red); }
+
+  .name { padding: 48px 28px 0; font-size: clamp(90px, 15.6vw, 240px); font-weight: 800; line-height: .82; letter-spacing: -.075em; white-space: nowrap; }
+  .name span { color: var(--red); }
+  .intro { padding-top: 36px; padding-bottom: 80px; }
+  .intro p { grid-column: 7 / span 5; font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+  .intro .mono { grid-column: 1 / span 3; padding-top: 8px; color: var(--mid); }
+  .avail { display: inline-flex; align-items: center; gap: 8px; }
+  .avail i { width: 8px; height: 8px; border-radius: 50%; background: #2bd16b; box-shadow: 0 0 0 4px rgba(43, 209, 107, .2); }
+
+  .index-head { padding-top: 14px; padding-bottom: 14px; border-top: 1px solid var(--ink); color: var(--mid); }
+  .index-head > :nth-child(1) { grid-column: span 1; }
+  .index-head > :nth-child(2) { grid-column: span 5; }
+  .index-head > :nth-child(3) { grid-column: span 3; }
+  .index-head > :nth-child(4) { grid-column: span 2; }
+  .index-head > :nth-child(5) { grid-column: span 1; text-align: right; }
+  .filters { display: flex; gap: 6px; padding: 0 28px 18px; }
+  .filters button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  .filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .row { position: relative; align-items: baseline; padding-top: 18px; padding-bottom: 18px; border-top: 1px solid var(--line); cursor: pointer; transition: background .2s, color .2s; }
+  .row[hidden] { display: none; }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row > :nth-child(1) { grid-column: span 1; color: var(--mid); }
+  .row > :nth-child(2) { grid-column: span 5; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.05em; transition: transform .3s; }
+  .row > :nth-child(3) { grid-column: span 3; }
+  .row > :nth-child(4) { grid-column: span 2; color: var(--mid); }
+  .row > :nth-child(5) { grid-column: span 1; text-align: right; font-variant-numeric: tabular-nums; }
+  .row:hover { background: var(--ink); color: var(--paper); }
+  .row:hover > :nth-child(2) { transform: translateX(14px); }
+  .row:hover > :nth-child(1), .row:hover > :nth-child(4) { color: #aaa; }
+  .reveal { position: fixed; z-index: 20; width: 320px; aspect-ratio: 4 / 5; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .2s, transform .25s; }
+  .reveal.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .reveal img { width: 100%; height: 100%; object-fit: cover; }
+
+  .case { padding-top: 120px; }
+  .case h2 { grid-column: 1 / span 6; font-size: 64px; font-weight: 600; line-height: .95; letter-spacing: -.06em; }
+  .case .facts { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 10px; }
+  .case .facts p:first-child { color: var(--mid); margin-bottom: 6px; }
+  .case figure { margin: 48px 0 0; }
+  .case .big { grid-column: 1 / -1; aspect-ratio: 21 / 9; overflow: hidden; }
+  .case .half { grid-column: span 6; aspect-ratio: 4 / 3; overflow: hidden; margin-top: 20px; }
+  .case img { width: 100%; height: 100%; object-fit: cover; }
+
+  .about { padding-top: 140px; padding-bottom: 40px; }
+  .about .mono { grid-column: span 3; color: var(--mid); }
+  .about p.lead { grid-column: 4 / span 8; font-size: 44px; font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+  .about p.lead em { font-style: normal; color: var(--red); }
+  .lists { padding-top: 60px; }
+  .lists > div { grid-column: span 3; }
+  .lists > div:first-child { grid-column: 4 / span 3; }
+  .lists ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .lists li { padding: 7px 0; border-top: 1px solid var(--line); }
+
+  .contact { margin-top: 160px; padding-top: 28px; padding-bottom: 28px; border-top: 1px solid var(--ink); }
+  .contact a.mail { grid-column: 1 / -1; font-size: clamp(56px, 9.4vw, 150px); font-weight: 800; line-height: .9; letter-spacing: -.07em; }
+  .contact a.mail:hover { color: var(--red); }
+  .contact .mono { grid-column: span 3; padding-top: 48px; color: var(--mid); }
+  .toast { position: fixed; left: 28px; bottom: 28px; padding: 10px 14px; background: var(--ink); color: var(--paper); opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 18px; }
+    .top > *, .top nav { grid-column: span 2; }
+    .top .clock, .top > :nth-child(3) { display: none; }
+    .name { padding-inline: 18px; font-size: 22vw; white-space: normal; }
+    .intro p, .intro .mono, .case h2, .case .facts, .about .mono, .about p.lead, .lists > div, .lists > div:first-child { grid-column: 1 / -1; }
+    .index-head { display: none; }
+    .row > :nth-child(1) { grid-column: span 1; } .row > :nth-child(2) { grid-column: span 3; font-size: 28px; }
+    .row > :nth-child(3), .row > :nth-child(4) { grid-column: span 2; padding-top: 8px; } .row > :nth-child(5) { display: none; }
+    .case .half { grid-column: 1 / -1; } .contact .mono { grid-column: 1 / -1; padding-top: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top grid mono">
+  <a href="#">Noa Lindqvist</a>
+  <span>Independent designer, Stockholm</span>
+  <span class="clock" data-clock>STO 00:00:00</span>
+  <nav aria-label="Main"><a href="#work" aria-current="page">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <h1 class="name">Noa Lindqvist<span>.</span></h1>
+  <section class="intro grid">
+    <p class="mono"><span class="avail"><i></i>Booking projects from March 2027</span></p>
+    <p>Identity and interface designer making quiet, systematic work for cultural institutions, publishers and tools people use every day.</p>
+  </section>
+
+  <section id="work">
+    <div class="filters mono" role="group" aria-label="Filter projects" data-filters>
+      <button type="button" aria-pressed="true" data-f="all">All (10)</button>
+      <button type="button" aria-pressed="false" data-f="identity">Identity</button>
+      <button type="button" aria-pressed="false" data-f="digital">Digital</button>
+      <button type="button" aria-pressed="false" data-f="print">Print</button>
+    </div>
+    <div class="index-head grid mono"><span>No.</span><span>Project</span><span>Client</span><span>Discipline</span><span>Year</span></div>
+    <ul class="rows" data-rows></ul>
+  </section>
+
+  <section class="case grid" aria-label="Featured case">
+    <h2>Nordic Hall of Sound — a living identity</h2>
+    <div class="facts mono">
+      <div><p>Role</p><p>Lead designer</p></div>
+      <div><p>Scope</p><p>Identity, web, signage</p></div>
+      <div><p>Year</p><p>2026</p></div>
+    </div>
+    <figure class="big"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&q=80&auto=format&fit=crop" alt="Concert hall stage in smoke and light"></figure>
+    <figure class="half"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=900&q=80&auto=format&fit=crop" alt="Library shelves with warm lights"></figure>
+    <figure class="half"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&q=80&auto=format&fit=crop" alt="Colorful abstract painting"></figure>
+  </section>
+
+  <section class="about grid" id="about">
+    <p class="mono">(About)</p>
+    <p class="lead">Ten years of turning messy briefs into <em>clear systems</em>: grids that hold, type that reads and rules a team can keep using after I leave.</p>
+  </section>
+  <section class="lists grid mono">
+    <div><p>Clients</p><ul><li>Nordic Hall of Sound</li><li>Arkiv Press</li><li>Field Tools</li><li>City of Malmö Library</li></ul></div>
+    <div><p>Recognition</p><ul><li>Type Directors Club 2025</li><li>Berlin Type Award 2024</li><li>European Design Awards 2023</li></ul></div>
+    <div><p>Elsewhere</p><ul><li>Instagram ↗</li><li>Read.cv ↗</li><li>Newsletter ↗</li></ul></div>
+  </section>
+</main>
+
+<footer class="contact grid" id="contact">
+  <a class="mail" href="#contact" data-copy="hello@noa.studio">hello@noa.studio</a>
+  <p class="mono">© 2026 · A fictional portfolio for the ONDesign case library</p>
+  <p class="mono">Set in Inter &amp; JetBrains Mono</p>
+  <p class="mono" data-clock-2></p>
+  <a class="mono" href="#">Back to top ↑</a>
+</footer>
+<div class="reveal" aria-hidden="true" data-reveal><img alt=""></div>
+<div class="toast mono" role="status" data-toast>Email copied</div>
+
+<script>
+  const photo = (id) => `https://images.unsplash.com/photo-${id}?w=640&q=80&auto=format&fit=crop`;
+  const projects = [
+    ['Nordic Hall of Sound', 'Concert hall', 'identity', 'Identity', 2026, '1493225457124-a3eb161ffa5f'],
+    ['Arkiv Press', 'Publisher', 'print', 'Editorial', 2026, '1512820790803-83ca734da794'],
+    ['Field Tools', 'Software', 'digital', 'Product UI', 2025, '1460925895917-afdab827c52f'],
+    ['Malmö Library', 'Public library', 'identity', 'Wayfinding', 2025, '1481627834876-b7833e8f5570'],
+    ['Halvmåne', 'Restaurant', 'identity', 'Identity', 2024, '1517248135467-4c7edcad34c4'],
+    ['Kontur Atlas', 'Mapping app', 'digital', 'Web, app', 2024, '1469474968028-56623f02e42e'],
+    ['Studio Vinter', 'Architects', 'digital', 'Website', 2023, '1600585154340-be6161a56a0c'],
+    ['Sal Gallery', 'Gallery', 'print', 'Catalogues', 2023, '1578301978693-85fa9c0320b9'],
+    ['Ljud Records', 'Record label', 'print', 'Sleeves', 2022, '1511671782779-c97d3d27a1d4'],
+    ['Nattbuss', 'Transit pilot', 'digital', 'Service design', 2021, '1449824913935-59a10b8d2000'],
+  ];
+  const rows = document.querySelector('[data-rows]');
+  rows.innerHTML = projects.map(([name, client, type, disc, year, img], i) => `
+    <li class="row grid" data-type="${type}" data-img="${img}" tabindex="0">
+      <span class="mono">${String(i + 1).padStart(3, '0')}</span><span>${name}</span><span>${client}</span><span class="mono">${disc}</span><span class="mono">${year}</span>
+    </li>`).join('');
+
+  const reveal = document.querySelector('[data-reveal]');
+  rows.addEventListener('pointermove', (e) => {
+    const row = e.target.closest('.row'); if (!row) return;
+    const src = photo(row.dataset.img);
+    if (reveal.firstElementChild.getAttribute('src') !== src) reveal.firstElementChild.src = src;
+    reveal.style.left = `${e.clientX + 180}px`; reveal.style.top = `${e.clientY}px`;
+    reveal.classList.add('show');
+  });
+  rows.addEventListener('pointerleave', () => reveal.classList.remove('show'));
+
+  document.querySelector('[data-filters]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.querySelectorAll('.row').forEach((r) => { r.hidden = b.dataset.f !== 'all' && r.dataset.type !== b.dataset.f; });
+  });
+
+  const clock = document.querySelector('[data-clock]');
+  const tick = () => {
+    const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Stockholm', hour12: false });
+    clock.textContent = `STO ${t}`; document.querySelector('[data-clock-2]').textContent = `Local time ${t}`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  const toast = document.querySelector('[data-toast]');
+  document.querySelector('[data-copy]').addEventListener('click', (e) => {
+    e.preventDefault(); navigator.clipboard?.writeText(e.currentTarget.dataset.copy).catch(() => {});
+    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+</script>
+</body>
+</html>

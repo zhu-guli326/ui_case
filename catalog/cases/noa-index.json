@@ -1,0 +1,59 @@
+{
+  "id": "noa-index",
+  "category": "web",
+  "device": "web",
+  "name": "Noa Lindqvist",
+  "style": "瑞士网格作品集",
+  "liveDemo": "./demo/noa-index/index.html",
+  "poster": "./demo/noa-index/screenshots/library-preview-2x.webp",
+  "preview": "#dcd8cf",
+  "reference": "Awwwards 常见的瑞士风个人作品集：暖灰纸色底、满屏超粗名字，12 栏网格，项目用索引表格列出，悬停整行反色并浮出项目图",
+  "referenceImage": "./demo/noa-index/screenshots/library-preview-2x.webp",
+  "prompt": "虚构独立设计师 Noa Lindqvist 的个人作品集，瑞士国际主义风格：#efede8 暖灰底，黑色 Inter 800 满宽名字和红色句点；12 栏网格；顶栏显示实时时钟；项目索引表（编号 / 项目 / 客户 / 领域 / 年份），可按类型筛选，悬停整行变黑并在指针旁浮出项目图；精选案例大图；关于和客户列表；页脚超大邮箱，点击复制。",
+  "summary": "信息像表格一样整齐，名字和邮箱用最大的字，适合设计师、建筑师和工作室的作品集。",
+  "bestFor": "设计师作品集、建筑与工作室、品牌设计、自由职业者",
+  "tags": [
+    "网页",
+    "瑞士网格",
+    "作品集"
+  ],
+  "palette": "暖灰纸色 / 墨黑 / 信号红",
+  "layout": "顶栏与时钟 + 满宽名字 + 简介 + 筛选与项目索引表 + 精选案例 + 关于与名单 + 超大邮箱页脚",
+  "recipe": {
+    "principle": "用严格的 12 栏网格和表格组织一切，装饰只留一个红点。",
+    "image": "项目图平时隐藏，只在悬停索引行时出现，案例区才放大图。",
+    "type": "Inter 800 超大字号、字距收紧，元信息全部用大写等宽小字。",
+    "components": "索引表格行、筛选胶囊、实时时钟、可复制邮箱、提示条。",
+    "motion": "悬停行整行反色并右移，项目图跟随指针浮现。",
+    "avoid": "圆角卡片和阴影，会破坏网格的平面感。"
+  },
+  "locales": {
+    "en": {
+      "style": "Swiss grid portfolio",
+      "reference": "A Swiss-style personal portfolio common on Awwwards: warm paper gray, a full-width extra-bold name, a 12-column grid and an index table of projects where hovering a row inverts it and floats a project image",
+      "prompt": "Portfolio for the fictional designer Noa Lindqvist in International Swiss style: #efede8 warm gray, a full-width black Inter 800 name with a red period; 12-column grid; live clock in the top bar; a project index table (no. / project / client / discipline / year) with type filters, where hovering inverts the row and floats an image by the pointer; a featured case with large images; about and client lists; a giant email in the footer that copies on click.",
+      "summary": "Information as tidy as a table, with the name and email set largest. Suits designers, architects and studios.",
+      "bestFor": "Designer portfolios, architecture and studios, brand design, freelancers",
+      "tags": [
+        "Web",
+        "Swiss grid",
+        "Portfolio"
+      ],
+      "palette": "Warm paper / Ink / Signal red",
+      "layout": "Top bar with clock + full-width name + intro + filters and project index + featured case + about and lists + giant email footer",
+      "recipe": {
+        "principle": "Organize everything with a strict 12-column grid and tables; the only ornament is a red dot.",
+        "image": "Project images stay hidden until a row is hovered; only the case section shows large images.",
+        "type": "Huge, tightly tracked Inter 800; all metadata in small uppercase monospace.",
+        "components": "Index rows, filter pills, live clock, copyable email, toast.",
+        "motion": "Hovered rows invert and shift right; a project image follows the pointer.",
+        "avoid": "Rounded cards and shadows, which break the flat grid."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "minimal-tech"
+  ],
+  "previewImage": "./demo/noa-index/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

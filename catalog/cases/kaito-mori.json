@@ -1,0 +1,59 @@
+{
+  "id": "kaito-mori",
+  "category": "web",
+  "device": "web",
+  "name": "Kaito Mori",
+  "style": "暗色创意开发者作品集",
+  "liveDemo": "./demo/kaito-mori/index.html",
+  "poster": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+  "preview": "#2a2a33",
+  "reference": "Awwwards 常见的创意开发者作品集：黑底荧光绿，变形渐变光球，自定义光标，横向拖动的项目轨道，描边文字跑马灯和磁吸按钮",
+  "referenceImage": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+  "prompt": "虚构创意开发者 Kaito Mori 的作品集：#0a0a0c 黑底，荧光绿 #c8ff3d 强调；首屏超大大写标题逐行上滑出现，背后是不断变形旋转的彩色渐变光球和细点噪点；自定义圆形光标，悬停项目放大并显示 VIEW；实心/描边交替的技术跑马灯；横向拖动或滚轮滑动的项目轨道，图片默认黑白、悬停变彩色，带奖项标签和进度条；技术栈列表；奖项数字滚动计数；磁吸圆形按钮。",
+  "summary": "动效和光标就是作品本身的展示，适合开发者、动效设计师和数字工作室。",
+  "bestFor": "创意开发者、动效设计师、数字工作室、WebGL 作品",
+  "tags": [
+    "网页",
+    "暗色动效",
+    "作品集"
+  ],
+  "palette": "近黑 / 荧光绿 / 渐变光球",
+  "layout": "混合模式顶栏 + 光球首屏 + 技术跑马灯 + 横向项目轨道 + 技术栈 + 奖项计数 + 磁吸按钮 CTA + 页脚",
+  "recipe": {
+    "principle": "把交互本身当作品展示：光标、拖动、磁吸都在证明「我会做动效」。",
+    "image": "项目图默认黑白统一画面，悬停才恢复色彩。",
+    "type": "Space Grotesk 大写超大标题，等宽字做标签和说明。",
+    "components": "自定义光标、横向轨道与进度条、描边跑马灯、计数器、磁吸按钮。",
+    "motion": "标题逐行上滑，光球持续变形，光标缓动跟随，按钮被指针吸引。",
+    "avoid": "动效没有节制会拖慢页面，要尊重减少动态效果的系统设置。"
+  },
+  "locales": {
+    "en": {
+      "style": "Dark creative-developer portfolio",
+      "reference": "A creative-developer portfolio common on Awwwards: black with neon lime, a morphing gradient orb, a custom cursor, a draggable horizontal project track, an outlined-text marquee and a magnetic button",
+      "prompt": "Portfolio for the fictional creative developer Kaito Mori: #0a0a0c black with neon lime #c8ff3d; a huge uppercase headline that slides up line by line over a constantly morphing, rotating gradient orb and fine dot noise; a custom round cursor that grows and shows VIEW over projects; a marquee alternating solid and outlined words; a horizontal project track you drag or wheel through, images grayscale until hover, with award tags and a progress bar; a stack list; award counters; a magnetic round button.",
+      "summary": "Motion and the cursor are the showcase itself. Suits developers, motion designers and digital studios.",
+      "bestFor": "Creative developers, motion designers, digital studios, WebGL work",
+      "tags": [
+        "Web",
+        "Dark motion",
+        "Portfolio"
+      ],
+      "palette": "Near black / Neon lime / Gradient orb",
+      "layout": "Blend-mode top bar + orb hero + tech marquee + horizontal project track + stack + award counters + magnetic CTA + footer",
+      "recipe": {
+        "principle": "Treat the interactions as the portfolio: cursor, drag and magnetism all prove motion skills.",
+        "image": "Project images are grayscale for a unified look and regain color on hover.",
+        "type": "Huge uppercase Space Grotesk headlines, monospace labels.",
+        "components": "Custom cursor, horizontal track with progress, outlined marquee, counters, magnetic button.",
+        "motion": "Lines slide up, the orb morphs, the cursor eases after the pointer, the button is pulled toward it.",
+        "avoid": "Unrestrained motion slows the page; respect the reduced-motion setting."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "minimal-tech"
+  ],
+  "previewImage": "./demo/kaito-mori/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}
