@@ -18,38 +18,15 @@ html:has(.info-body) { scroll-behavior: smooth; scroll-padding-top: calc(var(--d
   font-family: var(--ds-font-sans);
 }
 
+/* Width from .page-frame; the header is the shared .page-head. */
 .info-page {
-  width: min(1120px, calc(100% - 2 * var(--ds-page-gutter)));
-  margin: 0 auto;
-  padding-block: calc(var(--ds-space-24) + var(--ds-space-8)) var(--ds-space-24);
+  padding-block: var(--ds-space-8) var(--ds-space-16);
 }
 
 /* ---- Hero ---------------------------------------------------------------- */
 .info-hero {
   max-width: 760px;
-  margin-bottom: var(--ds-space-16);
-}
-.info-kicker {
-  margin: 0 0 var(--ds-space-4);
-  color: var(--ds-color-primary-active);
-  font: var(--ds-font-weight-semibold) var(--ds-font-size-xs) / 1.2 var(--ds-font-mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.info-hero h1 {
-  margin: 0;
-  font-size: clamp(var(--ds-font-size-display-sm), 5vw, 56px);
-  font-weight: var(--ds-font-weight-semibold);
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.info-lead {
-  max-width: 62ch;
-  margin: var(--ds-space-5) 0 0;
-  color: var(--ds-color-text-secondary);
-  font-size: var(--ds-font-size-title-sm);
-  line-height: var(--ds-line-height-relaxed);
+  margin-bottom: var(--ds-space-4);
 }
 .info-updated {
   display: inline-flex;
@@ -268,7 +245,6 @@ a.info-card:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
 
 /* ---- Responsive ---------------------------------------------------------- */
 @media (max-width: 900px) {
-  .info-page { width: calc(100% - 2 * var(--ds-page-gutter-tablet)); }
   .info-layout { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-8); }
   .info-rail { position: static; }
   .info-rail-group--sections { display: none; }
@@ -280,12 +256,6 @@ a.info-card:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
 }
 
 @media (max-width: 600px) {
-  .info-page {
-    width: calc(100% - 2 * var(--ds-page-gutter-mobile));
-    padding-block: calc(var(--ds-space-20) + var(--ds-space-4)) var(--ds-space-16);
-  }
-  .info-hero { margin-bottom: var(--ds-space-10); }
-  .info-lead { font-size: var(--ds-font-size-body-lg); }
   .info-cards,
   .info-facts { grid-template-columns: minmax(0, 1fr); }
   .info-section { padding-block: var(--ds-space-8); }

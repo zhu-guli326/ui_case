@@ -1,0 +1,102 @@
+/* Shared page header for content pages (knowledge pages, drills, info pages):
+ * a small mono label, the page title and one intro sentence, left aligned in
+ * the shared page width. The knowledge pages add a compact tab bar above it.
+ * Tool pages (arena, taste) and the home page keep their own heroes. */
+
+.page-head {
+  width: var(--ds-page-width);
+  margin: 0 auto;
+  padding: var(--ds-space-10) 0 var(--ds-space-8);
+}
+
+.page-head-kicker {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-color-primary-active);
+  font: var(--ds-font-weight-semibold) var(--ds-font-size-xs) / 1.2 var(--ds-font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.page-head h1 {
+  margin: 0;
+  color: var(--ds-color-text);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.page-head-lead {
+  max-width: 62ch;
+  margin: var(--ds-space-3) 0 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-relaxed);
+}
+
+/* Compact tab bar between the knowledge pages. */
+.page-tabs {
+  display: flex;
+  width: var(--ds-page-width);
+  gap: var(--ds-space-1);
+  margin: var(--ds-space-6) auto 0;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-bg-muted);
+  scrollbar-width: none;
+}
+
+.page-tabs::-webkit-scrollbar { display: none; }
+
+.page-tabs a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 36px;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: 0 var(--ds-space-4);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.page-tabs a:hover { color: var(--ds-color-text); }
+.page-tabs a[aria-current="page"] { background: var(--ds-color-bg-container); color: var(--ds-color-text); box-shadow: var(--ds-shadow-sm); }
+.page-tabs a small { color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); font-weight: var(--ds-font-weight-regular); }
+.page-tabs a:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
+
+@media (min-width: 900px) {
+  .page-tabs { width: fit-content; max-width: var(--ds-page-width); margin-left: max(var(--ds-page-gutter), calc((100% - var(--ds-page-max)) / 2)); }
+}
+
+@media (max-width: 640px) {
+  .page-head { padding: var(--ds-space-8) 0 var(--ds-space-6); }
+  .page-tabs { margin-top: var(--ds-space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-tabs a { transition: none; }
+}
+
+/* .page-frame: a content page's main container in the shared width. A page
+ * header or tab bar inside it simply fills the frame. */
+.page-frame {
+  width: var(--ds-page-width);
+  margin-inline: auto;
+}
+
+.page-frame .page-head,
+.page-frame .page-tabs {
+  width: auto;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+.page-frame .page-tabs {
+  width: fit-content;
+  margin-inline: 0;
+}

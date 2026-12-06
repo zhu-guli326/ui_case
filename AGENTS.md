@@ -91,8 +91,8 @@ Canonical shared files:
 
 ## 3. Single Source of Truth
 
-- Knowledge Library, Skills (SKILL / WEB) and Vocabulary share one persistent content-level navigation: `src/components/knowledge-nav/knowledge-nav.js` and `knowledge-nav.css`. Mount `<image2-knowledge-nav>` inside each page's `<main>`; preserve it across destination changes and highlight the active route / mode. This component does not replace or alter the global App Shell. The knowledge-directory navigation introduces each knowledge page — do not add a separate page masthead or hero below it.
-- Each knowledge-directory column is clickable through its primary destination link, including its description and blank space. Secondary links retain independent targets. Skills mode switching may prevent native navigation only after the page runtime handles the request; modified clicks retain native browser behavior.
+- Content pages share one structure (see Page structure in `docs/DESIGN_SYSTEM.md`): `<main class="… page-frame">`, a `.page-head` header (kicker, one h1, lead) and the empty shared `<footer class="site-footer" data-site-footer></footer>`, which `app-shell.js` fills. Do not hand-write footer markup or add page-level width rules.
+- Knowledge Library, Skills (SKILL / WEB) and Vocabulary mount `<image2-knowledge-nav>` (`src/components/knowledge-nav/knowledge-nav.js`) at the top of `<main>`. It renders the `.page-tabs` bar between the four destinations and the current page's `.page-head`; do not add another hero below it. Skills mode switching may prevent native navigation only after the page runtime handles the request; modified clicks keep native browser behavior.
 
 - Each public page has one current production implementation on `main`.
 - `docs/pages/manifest.json` is the only route-to-requirement mapping; `docs/pages/README.md` explains the contract but does not duplicate the route list.

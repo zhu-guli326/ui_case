@@ -88,7 +88,7 @@ button { cursor: pointer; }
 }
 
 /* Skill result cards. Column counts belong to the mode-specific stylesheets:
- * skills-visual-cards.css owns the SKILL grid, skills-web-masonry.css owns the
+ * skills-visual-cards.css owns the SKILL grid, skills-web-grid.css owns the
  * WEB flow. This base rule is only the shared list container. */
 .repo-list { display: grid; gap: 18px; align-items: start; }
 .repo-row { display: flex; min-width: 0; overflow: hidden; flex-direction: column; border: 1px solid var(--ant-border); border-radius: var(--ant-radius); background: var(--ant-surface); box-shadow: var(--ant-shadow); transition: .18s ease; }
@@ -110,8 +110,8 @@ button { cursor: pointer; }
 .repo-more button:hover { border-color: var(--directory-primary); color: var(--directory-primary); }
 .repo-more button:focus-visible { outline: 2px solid var(--directory-primary); outline-offset: 3px; }
 
-/* Website mode. The WEB list is a natural-height masonry flow owned by
- * skills-web-masonry.css, which flattens the group wrappers and hides their
+ /* Website mode. The WEB list is an even grid owned by
+ * skills-web-grid.css, which flattens the group wrappers and hides their
  * headers, so this file only styles the WEB card content. */
 .web-reference-card { display: flex; min-width: 0; overflow: hidden; align-self: start; flex-direction: column; border: 1px solid var(--ant-border); border-radius: var(--ant-radius); background: #fff; box-shadow: var(--ant-shadow); transition: .18s ease; }
 .web-reference-card:hover { border-color: #cfcfcf; box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
@@ -174,7 +174,7 @@ body.skills-document {
   --ant-shadow:none;
   --nd-accent:#d71921;
   --nd-success:#4a9e5c;
-  background:#f5f6f7;
+  background: var(--ds-color-bg-page);
   color:#111;
   font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;
 }

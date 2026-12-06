@@ -11,17 +11,15 @@
 
 .drills-body { margin: 0; background: var(--ds-color-bg-page); color: var(--ds-color-text); font-family: var(--ds-font-sans); }
 
+/* Width from .page-frame; the header is the shared .page-head plus stats. */
 .drills-page {
   display: grid;
   gap: var(--ds-space-6);
-  width: min(1080px, calc(100% - 2 * var(--ds-page-gutter-mobile)));
-  margin: 0 auto;
-  padding: var(--ds-space-10) 0 var(--ds-space-24);
+  padding-bottom: var(--ds-space-8);
 }
 
-.drills-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-6); }
+.drills-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-6); padding-bottom: 0; }
 .drills-kicker { margin: 0 0 var(--ds-space-2); color: var(--ds-color-primary-active); font: var(--ds-font-weight-semibold) var(--ds-font-size-xs) / 1.2 var(--ds-font-mono); letter-spacing: .14em; }
-.drills-head h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: var(--ds-font-weight-semibold); line-height: 1.25; letter-spacing: -.02em; }
 .drills-lead { max-width: 56ch; margin: var(--ds-space-2) 0 0; color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-body-lg); line-height: var(--ds-line-height-relaxed); }
 
 .drills-stats { display: flex; gap: var(--ds-space-2); margin: 0; }
@@ -104,7 +102,6 @@
 .drills-body a:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
 
 @media (max-width: 720px) {
-  .drills-page { padding-top: var(--ds-space-6); }
   .drills-stats { width: 100%; }
   .drills-stats div { flex: 1; min-width: 0; }
   .drills-stage,

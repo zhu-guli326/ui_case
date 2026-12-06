@@ -122,7 +122,22 @@ The canonical header typography implementation lives in `src/components/site-hea
 - Readable copy width: `--ds-content-readable`
 - Directory/sidebar width: `--ds-sidebar-width`
 
+- Shared page width: `--ds-page-width` (`min(--ds-page-max, 100% - 2 × gutter)`, max 1280px)
+
 Do not create page-specific horizontal gutter systems unless the page is a deliberate immersive/edge-to-edge experience.
+
+## Page structure
+
+Every content page (Library, Skills, UI dictionary, Taste drills, About, Contact, Privacy, Skill detail) opens and closes the same way, so moving between pages feels like one site:
+
+1. The global header (`<image2-site-header>`).
+2. `<main class="… page-frame">`: the shared page width, aligned with the header and footer. Page-specific width rules are not allowed on top of it.
+3. Optional `.page-tabs`: a compact pill tab bar between sibling pages (the knowledge pages use it for 案例库 / 设计 Skills / 设计工具 / UI 词典). It scrolls sideways on phones.
+4. `.page-head`: a small green mono kicker (`.page-head-kicker`), one `h1` (30–42px, weight 600, start-aligned) and one lead line (`.page-head-lead`). A page may put extra content beside it (for example drill stats), but not a second hero.
+5. The page's own content on `--ds-color-bg-page`.
+6. The shared footer: `<footer class="site-footer" data-site-footer></footer>`, left empty. `app-shell.js` fills it with the brand, a three-group site map and the legal / social row.
+
+Styles live in `src/components/page-head/page-head.css` (imported by `site-shell.css`) and `src/components/site-header/site-footer.css`. Tool pages (Design arena, Taste coach) keep their full-screen app layout, and the home page keeps its marketing layout and own footer.
 
 ## New page checklist
 
@@ -140,6 +155,7 @@ Before merging a new page, verify:
 10. Focus, hover, active, disabled and selected states are visible and consistent.
 11. Shared header typography is inherited from `site-header-typography.css`; pages must not override navigation font family, size, weight, line-height, or tracking.
 12. Alternate page/design-system fonts are scoped below the App Shell and cannot leak into Header / Footer.
+13. Content pages follow **Page structure**: `page-frame` main, `.page-head` header and the empty shared footer.
 
 ## Allowed exceptions
 

@@ -42,7 +42,7 @@ A user should be able to:
 
 Preferred structure:
 
-1. Persistent shared knowledge-directory navigation (whose UI 词典 group is highlighted as the current destination and introduces the page), followed by category navigation / filtering
+1. The shared knowledge tab bar (案例库 / 设计 Skills / 设计工具 / UI 词典, with UI 词典 current) and the page header (kicker, title, one-line intro), both rendered by `<image2-knowledge-nav>`, followed by category navigation / filtering
 2. Lightweight utility row for useful secondary actions such as sort / share when needed
 3. Visual vocabulary list / cards
 4. Focused preview / example area
@@ -57,7 +57,7 @@ The page should behave more like a visual directory + learning reference than a 
 
 - The knowledge-page shell is intentionally flat: page-level hero, overview and filter containers must not use card-style borders, rounded white panels or shadows.
 - The page no longer keeps an independent hero or hero count; the shared knowledge-directory navigation stays visible on this route above vocabulary content.
-- The knowledge-directory navigation introduces the page; no separate masthead or hero is rendered on this route. The filter-driven results heading stays visually hidden and keeps updating for assistive technology.
+- The shared page header from `<image2-knowledge-nav>` introduces the page; no other masthead or hero is rendered on this route. The filter-driven results heading stays visually hidden and keeps updating for assistive technology.
 - Vocabulary items themselves may remain cards when the card represents a real interactive learning object or visual example.
 - A vocabulary item should reveal its meaning primarily through visuals.
 - Large example imagery / previews should receive more emphasis than long body copy.

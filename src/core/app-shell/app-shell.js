@@ -456,9 +456,47 @@
     }
   });
 
+  // One footer for every content page: any <footer data-site-footer> is filled
+  // from here, so pages never keep their own footer copies.
+  const footerGroups = [
+    { title: { zh: "看参考", en: "References" }, links: [["./library.html", "案例库", "Case library"], ["./skills.html", "设计 Skills", "Design skills"], ["./vocabulary.html", "UI 词典", "UI dictionary"]] },
+    { title: { zh: "AI 工具", en: "AI tools" }, links: [["./arena.html", "设计竞技场", "Design arena"], ["./taste.html", "品味教练", "Taste coach"], ["./drills.html", "眼力训练", "Taste drills"]] },
+    { title: { zh: "关于", en: "About" }, links: [["./about.html", "关于 ONDesign", "About ONDesign"], ["./contact.html", "联系我们", "Contact"], ["./privacy.html", "隐私政策", "Privacy"]] },
+  ];
+  function renderSiteFooter() {
+    const isEn = language === "en";
+    const localHref = (path) => {
+      const url = new URL(resolveLocalHref(path), window.location.href);
+      url.searchParams.set("lang", language);
+      return `${url.pathname.split("/").pop()}${url.search}`;
+    };
+    document.querySelectorAll("footer[data-site-footer]").forEach((footer) => {
+      footer.innerHTML = `<div class="site-footer-inner">
+        <div class="site-footer-main">
+          <div class="site-footer-brand-block">
+            <p class="site-footer-brand">ONDesign</p>
+            <p class="site-footer-tagline">${isEn ? "Find references. Break down the design. Build with AI." : "看参考，拆设计，交给 AI 做。"}</p>
+          </div>
+          <nav class="site-footer-nav" aria-label="${isEn ? "Footer" : "页脚导航"}">
+            ${footerGroups.map((group) => `<div class="site-footer-group"><p class="site-footer-group-title">${group.title[language]}</p>${group.links.map(([href, zh, en]) => `<a href="${localHref(href)}">${isEn ? en : zh}</a>`).join("")}</div>`).join("")}
+          </nav>
+        </div>
+        <div class="site-footer-bottom">
+          <p class="site-footer-copyright">© 2026 ONDesign · ${isEn ? "AI × UI design learning studio" : "AI × UI 设计学习工作室"}</p>
+          <p class="site-footer-social">
+            <a href="https://x.com/JGuli49724" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://github.com/zhu-guli326/image2_UI_skill" target="_blank" rel="noopener noreferrer">GitHub <span data-github-stars>${githubStars ?? "…"}</span></a>
+            <a href="https://www.xiaohongshu.com/user/profile/57b3456c82ec3947f79496e9" target="_blank" rel="noopener noreferrer">${isEn ? "RED" : "小红书"}</a>
+          </p>
+        </div>
+      </div>`;
+    });
+  }
+
   function refresh() {
     setHtmlLanguage();
     renderSiteHeader();
+    renderSiteFooter();
     document.querySelectorAll("[data-site-nav]").forEach(renderSiteNavigation);
     mountSwitches();
     applyDataTranslations();

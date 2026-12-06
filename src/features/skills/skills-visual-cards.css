@@ -3,7 +3,7 @@
  * first, and operational metadata stays in the detail view instead of
  * competing with the cover. Cards are sized by their own media and flow in
  * staggered columns rather than forming a uniform row grid. The WEB list is
- * owned by skills-web-masonry.css.
+ * owned by skills-web-grid.css.
  */
 
 .repo-list:not(.is-web-list) {

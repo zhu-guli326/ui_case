@@ -17,7 +17,7 @@ body.directory-page {
   --directory-floating-search-width: 420px;
   --directory-floating-search-rest: 46px;
   margin: 0;
-  background: #f5f6f7;
+  background: var(--ds-color-bg-page);
   color: var(--directory-text);
 }
 
@@ -25,10 +25,9 @@ body.directory-page *,
 body.directory-page *::before,
 body.directory-page *::after { box-sizing: border-box; }
 
+/* Width comes from .page-frame; the knowledge header (tabs + page head) opens it. */
 body.directory-page .directory-page-main {
-  width: 100%;
-  margin: 0;
-  padding: 20px 36px 96px;
+  padding: 0 0 var(--ds-space-16);
 }
 
 /* Canonical hero ------------------------------------------------------- */

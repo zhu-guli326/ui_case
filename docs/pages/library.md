@@ -31,9 +31,9 @@ A user should be able to find a relevant case, understand what makes it useful, 
 
 ## Information structure
 
-1. Compact light knowledge directory with four numbered columns: Design Tools, Design Skills, UI Dictionary and Case Library. Each has one short description and supporting links; no repeated destination tabs or decorative dot-pattern transition.
-2. No separate page masthead — the knowledge-directory navigation already introduces the page (the 04 案例库 group is highlighted as current). There is no large hero, statistics panel or secondary headline block.
-3. One sticky scene-filter bar directly below the directory: short category chips with live counts, the current result count, a clear-filters action and one inline search field. There is no category sidebar and no floating search on this route.
+1. The shared knowledge tab bar (案例库 current) and page header (kicker, 案例库 title, one-line intro), rendered by `<image2-knowledge-nav>`.
+2. No other masthead — the shared page header introduces the page. There is no large hero, statistics panel or secondary headline block.
+3. One sticky scene-filter bar directly below the page header: short category chips with live counts, the current result count, a clear-filters action and one inline search field. There is no category sidebar and no floating search on this route.
 4. A full-width spotlight exhibit for the focused case: authored screens, a short style explanation, scene/use chips, one primary demo action, a browse-the-wall link and previous/next controls.
 5. The case wall: three columns on standard desktop, four on very wide screens, two on tablet and one on mobile. Each case keeps a large authored cover inside a tinted exhibit frame with a museum-label caption beneath it.
 6. Focused preview / detail.
@@ -48,7 +48,7 @@ A user should be able to find a relevant case, understand what makes it useful, 
 ## Copy direction
 
 - The Library page should avoid a large hero headline; users should reach the knowledge-directory navigation, the case wall and real previews quickly.
-- The knowledge destinations are visible together as a light first-screen directory integrated with the page background; do not hide them in a dropdown menu.
+- The four knowledge destinations are always visible together in the shared tab bar; do not hide them in a dropdown menu.
 - Global navigation exposes one Knowledge Library entry linking here. Vocabulary and Skills remain reachable from this unified entry page.
 - Use `案例库` for the page heading and `案例墙 / The wall` for the collection section.
 - Chinese category labels should stay short: `全部 / 网页 / 文化 / 电商 / 阅读 / 旅行 / 工具 / 健康`.
@@ -80,7 +80,7 @@ A user should be able to find a relevant case, understand what makes it useful, 
 - Detail views should add information rather than repeat the card.
 - The knowledge-page shell is intentionally flat: filter bar and wall heading must not use card-style borders, rounded white panels or shadows. The tinted exhibit frames and wall cards are content objects, not page chrome.
 - Avoid excessive blank space on desktop browsing views. The wall may use four columns on very wide screens instead of stretching three oversized cards.
-- The desktop knowledge directory stays compact (roughly 220–250px tall) so real case previews appear in the first viewport. On small screens it uses two columns with clearly differentiated destination titles.
+- The tab bar and page header stay compact so real case previews appear in the first viewport. On phones the tab bar scrolls sideways.
 - On mobile the filter bar keeps its inline search and the wall becomes one column.
 - Touch layouts should remain directly usable without requiring hover and must not overflow horizontally.
 - Chinese and English versions preserve equivalent functionality and component geometry.

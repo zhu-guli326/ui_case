@@ -143,6 +143,9 @@
   --ds-page-gutter-mobile: 16px;
   --ds-content-max: 1440px;
   --ds-content-readable: 720px;
+  /* Content pages (knowledge pages, drills, info pages), their page header and the footer share this width. */
+  --ds-page-max: 1280px;
+  --ds-page-width: min(var(--ds-page-max), calc(100% - 2 * var(--ds-page-gutter)));
   --ds-sidebar-width: 224px;
   --ds-header-height: 68px;
 

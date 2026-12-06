@@ -409,7 +409,6 @@ function applyLibraryLanguage() {
   document.documentElement.style.setProperty("--unavailable-label", `"${copy.unavailable}"`);
   document.querySelector(".skip-link").textContent = copy.skip;
 
-  document.querySelector("#catalogTitle").textContent = copy.pageTitle;
   elements.categoryNav.setAttribute("aria-label", copy.filterLabel);
   elements.categoryNav.querySelectorAll("[data-filter]").forEach((button) => {
     button.querySelector("span").textContent = copy.categories[button.dataset.filter];

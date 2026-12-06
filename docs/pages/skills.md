@@ -58,7 +58,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 
 ## Information structure
 
-1. Persistent shared knowledge-directory navigation (whose 设计 Skills group is highlighted as the current destination and introduces the page), followed by filter controls
+1. The shared knowledge tab bar (案例库 / 设计 Skills / 设计工具 / UI 词典, with 设计 Skills / 设计工具 current) and the page header (kicker, title, one-line intro), both rendered by `<image2-knowledge-nav>`, followed by filter controls
 2. Lightweight sorting controls
 3. Resource list / visual cards, revealed in progressive batches with an explicit load-more action in Skill mode
 4. One Skill's detail on `skill-detail.html`; a Web card opens the site itself
@@ -83,7 +83,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 - The Skill wall caps at three columns on desktop. Wider windows grow the cards instead of adding a fourth column, so one screen remains a three-column wall. It drops to two columns below 1180px and one below 720px.
 - The Skill wall is a staggered three-column flow with free card sizes: cards keep their own media-driven height and move up independently, so the wall never reads as a set of identical boxes. Image covers keep their intrinsic ratio; a cover height cap only trims unusually tall artwork. Video covers carry the ratio recorded in the catalog data, so a card has its final height before the recording loads its metadata.
 - Skill mode reveals the directory in batches, starting with 24 cards and offering an explicit load-more action with the remaining count. The revealed batch follows the query: a new search, filter or sort starts from the first batch again, while background data refreshes keep the batch the user already revealed.
-- Web mode keeps its full masonry flow instead of batching, because its cards are much taller and the list is shorter.
+- Web mode shows the full list without batching in an even three-column grid (two on tablets, one on phones); every card has the same 16:10 preview frame, and a generated title tile shows while a recording loads or if it fails.
 - Website entries with a recording preview lead the Web wall, because a moving preview shows what a site actually does; the curated order still decides everything else, and the curated design-system group follows the website list.
 - Skill card descriptions clamp to two lines; the remaining detail stays on the skill detail page rather than pushing the cover wall taller.
 - Cards should prioritize the actual resource and its visual evidence over decorative chrome.
@@ -104,7 +104,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 - The floating search uses the same shared geometry as Library and Vocabulary, while keeping Skills-specific placeholder text and filtering behavior.
 - Chinese and English modes should expose equivalent resources and functionality.
 - The directory no longer uses a Skills-scoped black hero; shared Library navigation handles the knowledge-directory context, while Skills focuses on filters and resource results.
-- The knowledge-directory navigation introduces the page; no separate masthead or hero is rendered on this route.
+- The shared page header from `<image2-knowledge-nav>` introduces the page; no other masthead or hero is rendered on this route.
 
 ## Keep
 

@@ -1,0 +1,49 @@
+/* WEB mode owns this grid: three equal columns (two on tablets, one on
+ * phones), and every card has the same 16:10 preview frame. Screenshots and
+ * recordings fill the frame from the top, and the generated title tile behind
+ * them shows while a recording loads or if it fails, so rows stay even and no
+ * card shows an empty strip. */
+body.skills-document .repo-list.is-web-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.skills-document .repo-list.is-web-list .web-reference-group,
+body.skills-document .repo-list.is-web-list .web-reference-group > .web-reference-grid {
+  display: contents;
+}
+
+body.skills-document .repo-list.is-web-list .web-reference-group > header {
+  display: none;
+}
+
+body.skills-document .repo-list.is-web-list .web-reference-card {
+  align-self: stretch;
+  width: 100%;
+  margin: 0;
+}
+
+body.skills-document .repo-list.is-web-list .web-reference-visual {
+  aspect-ratio: 16 / 10;
+}
+
+body.skills-document .repo-list.is-web-list .web-reference-visual > img,
+body.skills-document .repo-list.is-web-list .web-reference-visual > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+body.skills-document .repo-list.is-web-list .repo-empty {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1080px) {
+  body.skills-document .repo-list.is-web-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  body.skills-document .repo-list.is-web-list { grid-template-columns: minmax(0, 1fr); }
+}
