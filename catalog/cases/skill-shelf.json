@@ -1,0 +1,59 @@
+{
+  "id": "skill-shelf",
+  "category": "web",
+  "device": "web",
+  "name": "Skill Shelf",
+  "style": "设计 Skill 目录站",
+  "liveDemo": "./demo/skill-shelf/index.html",
+  "poster": "./demo/skill-shelf/screenshots/library-preview-2x.webp",
+  "preview": "#e6e3f2",
+  "reference": "AI 设计 Skill 目录：浅灰底、超大衬线标题，左侧勾选筛选带计数，右侧三列瀑布流卡片，每张卡有编号、样例预览、类型标签和安装按钮",
+  "referenceImage": "./demo/skill-shelf/screenshots/library-preview-2x.webp",
+  "prompt": "虚构的 AI 设计 Skill 目录站 Skill Shelf：#f9f9f9 浅灰背景，Instrument Serif 超大标题，大写字距导航；「支持的工具」横向滚动标签；胶囊搜索框，排序分段控件和网格/列表切换；左侧粘性筛选（类型、格式、用途，带数量）；右侧三列瀑布流卡片：编号徽标、样例预览、Aesthetic/Engineering 彩色标签、下载量、衬线名称、作者、字体与用途标签、安装按钮（点击复制命令并提示）。",
+  "summary": "衬线标题配等宽元信息，筛选、搜索、排序都即时生效，适合资源目录、模板市场和插件库。",
+  "bestFor": "资源目录、模板市场、插件与 Skill 库、开发者工具站",
+  "tags": [
+    "网页",
+    "目录筛选",
+    "衬线标题"
+  ],
+  "palette": "浅灰 / 墨黑 / 紫罗兰 / 青绿",
+  "layout": "粘性顶栏 + 大标题与说明 + 工具滚动条 + 搜索与排序 + 左侧筛选 + 瀑布流卡片",
+  "recipe": {
+    "principle": "让每张卡片自带一小块「样例」，用户先看效果再读信息。",
+    "image": "不用照片，样例预览用 CSS 画出不同风格的小海报和界面。",
+    "type": "Instrument Serif 做标题和名称，Inter 做正文，JetBrains Mono 做编号、下载量和作者。",
+    "components": "勾选筛选、分段控件、胶囊搜索、编号徽标、类型标签、复制安装按钮与提示条。",
+    "motion": "工具条匀速滚动、悬停暂停；卡片悬停轻微上浮；复制后按钮变绿。",
+    "avoid": "卡片之间风格统一过头，样例预览就失去了对比价值。"
+  },
+  "locales": {
+    "en": {
+      "style": "Design skill directory",
+      "reference": "A directory of AI design skills: light gray, a huge serif headline, checkbox filters with counts on the left and a three-column masonry of cards with numbers, sample previews, type tags and install buttons",
+      "prompt": "Skill Shelf, a fictional directory of AI design skills: #f9f9f9 background, huge Instrument Serif headline, uppercase tracked nav; a scrolling row of supported tools; pill search, sort segmented control and grid/list toggle; sticky left filters (type, format, use case, with counts); a three-column masonry of cards with a number badge, sample preview, Aesthetic/Engineering colored tag, downloads, serif name, author, font and use-case tags and an Install button that copies a command and shows a toast.",
+      "summary": "Serif titles over monospaced metadata, with filters, search and sorting that respond instantly. Suits resource directories, template markets and plugin libraries.",
+      "bestFor": "Resource directories, template markets, plugin and skill libraries, developer tool sites",
+      "tags": [
+        "Web",
+        "Directory filters",
+        "Serif display"
+      ],
+      "palette": "Light gray / Ink / Violet / Teal",
+      "layout": "Sticky top bar + big headline and intro + tool marquee + search and sort + left filters + masonry cards",
+      "recipe": {
+        "principle": "Give every card its own small sample, so people see the result before reading.",
+        "image": "No photos: the sample previews are small posters and screens drawn in CSS.",
+        "type": "Instrument Serif for titles and names, Inter for body, JetBrains Mono for numbers, downloads and authors.",
+        "components": "Checkbox filters, segmented control, pill search, number badges, type tags, copy-to-install button and toast.",
+        "motion": "The tool row scrolls steadily and pauses on hover; cards lift slightly; the button turns green after copying.",
+        "avoid": "Making every sample look alike, which removes the point of previews."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "minimal-tech"
+  ],
+  "previewImage": "./demo/skill-shelf/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

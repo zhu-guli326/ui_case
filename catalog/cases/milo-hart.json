@@ -1,0 +1,59 @@
+{
+  "id": "milo-hart",
+  "category": "web",
+  "device": "web",
+  "name": "Milo Hart",
+  "style": "个人媒体作品页",
+  "liveDemo": "./demo/milo-hart/index.html",
+  "poster": "./demo/milo-hart/screenshots/library-preview-2x.webp",
+  "preview": "#c9cde0",
+  "reference": "喜剧演员的「看与听」个人页：深海军蓝底、粉色名字，超大紧排无衬线标题，播客区块、节目列表行和视频墙",
+  "referenceImage": "./demo/milo-hart/screenshots/library-preview-2x.webp",
+  "prompt": "虚构喜剧演员 Milo Hart 的个人网站「Watch & Listen」页：深海军蓝背景，粉色字标和强调色，奶白色胶囊按钮；首屏居中超大紧排无衬线标题；最新专场卡片；播客区块用「标签 | 说明」两栏和计数大数字；往期专场用列表行（标题 / 年份 / Watch Now），悬停显示跟随指针的缩略图；视频墙可按类型筛选；页脚是超大粉色名字。",
+  "summary": "两种颜色、一种字体，全靠字号和留白制造节奏，适合个人品牌、创作者和播客主页。",
+  "bestFor": "个人品牌、创作者主页、播客与节目、艺人作品集",
+  "tags": [
+    "网页",
+    "大字排版",
+    "个人品牌"
+  ],
+  "palette": "海军蓝 / 樱花粉 / 奶白",
+  "layout": "粘性顶栏 + 超大标题 + 最新专场 + 播客区块与计数 + 平台按钮 + 专场列表 + 引语 + 视频墙 + 超大字页脚",
+  "recipe": {
+    "principle": "用极少的颜色和一种字体，让字号对比本身成为视觉。",
+    "image": "照片只出现在专场卡片、播客封面和视频缩略图里，其余全是文字。",
+    "type": "标题 600–700 字重、字距收紧到 -0.06em，行高小于 1；正文 17px。",
+    "components": "奶白胶囊按钮、两栏说明、列表行、筛选标签、视频卡片、播放弹窗。",
+    "motion": "计数器滚动到位时累加，列表悬停时缩略图跟随指针，贴纸缓慢旋转。",
+    "avoid": "多种强调色和卡片阴影，会冲淡大字排版的力量。"
+  },
+  "locales": {
+    "en": {
+      "style": "Personal media page",
+      "reference": "A comedian's Watch & Listen page: deep navy, pink name, huge tightly set sans headlines, a podcast block, list rows of specials and a video wall",
+      "prompt": "Watch & Listen page for the fictional comedian Milo Hart: deep navy background, pink wordmark and accent, cream pill buttons; a huge, tightly set centered sans headline; a latest-special card; a podcast block with a label | text split and a big episode counter; past specials as list rows (title / year / Watch Now) with a pointer-following thumbnail on hover; a filterable video wall; a giant pink name in the footer.",
+      "summary": "Two colors and one typeface: rhythm comes from type size and space alone. Suits personal brands, creators and podcasts.",
+      "bestFor": "Personal brands, creator sites, podcasts and shows, performer portfolios",
+      "tags": [
+        "Web",
+        "Big type",
+        "Personal brand"
+      ],
+      "palette": "Navy / Blossom pink / Cream",
+      "layout": "Sticky top bar + giant headline + latest special + podcast block with counter + platform buttons + specials list + quote + video wall + giant-type footer",
+      "recipe": {
+        "principle": "Few colors and one typeface, so the contrast in type size becomes the visual.",
+        "image": "Photos appear only in the special card, the podcast cover and video thumbnails; everything else is type.",
+        "type": "Headlines at 600–700 weight with -0.06em tracking and line height under 1; 17px body.",
+        "components": "Cream pill buttons, two-column intro, list rows, filter tabs, video cards, player dialog.",
+        "motion": "The counter counts up on arrival, a thumbnail follows the pointer on the list, the sticker slowly spins.",
+        "avoid": "Extra accent colors and card shadows, which dilute the big type."
+      }
+    }
+  },
+  "styleProfileIds": [
+    "editorial-commerce"
+  ],
+  "previewImage": "./demo/milo-hart/screenshots/library-preview-2x.webp",
+  "defaultPreviewMode": "live"
+}

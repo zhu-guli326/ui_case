@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Shelf · Design skills for AI agents</title>
+<!-- ONDesign Library demo. Skill Shelf is a fictional directory; every
+     skill, author and number on this page is made up. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f9f9f9;
+    --card: #fff;
+    --ink: #0b0b0b;
+    --ink-2: #555;
+    --ink-3: #9a9a9a;
+    --line: #e7e7e7;
+    --line-2: #d6d6d6;
+    --violet: #6b4eff;
+    --violet-soft: #ece8ff;
+    --teal: #0b7a6c;
+    --teal-soft: #dff3ef;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; border-bottom: 1px solid var(--line); background: rgba(249, 249, 249, .88); backdrop-filter: blur(12px); }
+  .brand { font-size: 17px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .brand span { color: var(--ink-3); }
+  .nav { display: flex; align-items: center; gap: 32px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .nav a { padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav a[aria-current] { border-color: var(--violet); }
+  .nav a:hover { color: var(--violet); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 22px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .15s, border-color .15s, color .15s; }
+  .btn:hover { border-color: var(--ink); }
+  .btn-dark { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #333; }
+
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 56px 24px 24px; }
+  .hero h1 { font: 400 clamp(56px, 6vw, 84px)/.95 var(--serif); letter-spacing: -.02em; }
+  .hero h1 em { color: var(--violet); }
+  .hero p { max-width: 640px; color: var(--ink-2); font-size: 15px; text-align: right; }
+  .hero p a { color: var(--ink); font-weight: 600; border-bottom: 1px solid; }
+
+  .works { display: flex; align-items: center; gap: 16px; padding: 4px 24px 28px; overflow: hidden; }
+  .works small { flex: 0 0 auto; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .marquee-mask { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .marquee { display: flex; gap: 10px; width: max-content; animation: slide 40s linear infinite; }
+  .works:hover .marquee { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #efefef; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .chip i { width: 14px; height: 14px; border-radius: 4px; }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px 24px; }
+  .search { display: flex; align-items: center; gap: 12px; width: min(400px, 100%); height: 54px; padding: 0 22px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; }
+  .search:focus-within { border-color: var(--ink); }
+  .search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 15px; }
+  .seg { display: flex; padding: 4px; border-radius: 999px; background: #efefef; }
+  .seg button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+  .tools { display: flex; gap: 12px; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; padding: 0 24px 80px; }
+  .filters { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; }
+  .filters h2 { margin: 0 0 10px; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  .filters fieldset { margin: 0 0 22px; padding: 0; border: 0; }
+  .filters legend { margin-bottom: 10px; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  .filters label { display: flex; align-items: center; gap: 12px; padding: 5px 0; font-size: 14px; cursor: pointer; }
+  .filters label span { margin-left: auto; color: var(--ink-3); font: 12px var(--mono); }
+  .filters input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+  .clear { padding: 0; border: 0; background: none; color: var(--violet); font-size: 13px; font-weight: 600; }
+
+  .results { min-width: 0; }
+  .result-line { margin-bottom: 16px; color: var(--ink-3); font: 12px var(--mono); }
+  .masonry { columns: 3 300px; column-gap: 20px; }
+  .masonry.is-list { columns: 1; }
+  .card { position: relative; display: inline-block; width: 100%; margin: 0 0 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--card); break-inside: avoid; transition: border-color .15s, box-shadow .2s, transform .2s; }
+  .card:hover { border-color: var(--line-2); box-shadow: 0 14px 40px rgba(0, 0, 0, .07); transform: translateY(-2px); }
+  .card[hidden] { display: none; }
+  .num { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 12px var(--mono); }
+  .sample { position: absolute; right: 14px; top: 14px; z-index: 2; padding: 3px 12px; border-radius: 999px; background: rgba(255, 255, 255, .9); color: #444; font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+  .preview { position: relative; overflow: hidden; }
+  .body { padding: 20px 22px 22px; }
+  .card.has-preview .body { border-top: 1px solid var(--line); }
+  .card:not(.has-preview) .body { padding-top: 52px; }
+  .meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .type { padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .type.aesthetic { background: var(--violet-soft); color: var(--violet); }
+  .type.engineering { background: var(--teal-soft); color: var(--teal); }
+  .dl { color: var(--ink-2); font: 500 13px var(--mono); }
+  .card h3 { font: 400 30px/1.05 var(--serif); }
+  .card h3 small { color: var(--ink-3); font-size: 18px; }
+  .author { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--ink-2); font: 13px var(--mono); }
+  .avatar { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; font: 700 10px Inter, sans-serif; }
+  .desc { margin-top: 14px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+  .fonts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .fonts span { padding: 2px 8px; border: 1px dashed var(--line-2); border-radius: 6px; color: var(--ink-2); font-size: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span { padding: 3px 10px; border-radius: 999px; background: #f3f3f3; color: var(--ink-2); font-size: 12px; }
+  .install { width: 100%; margin-top: 18px; min-height: 46px; border: 0; background: #f3f3f3; }
+  .install:hover { background: var(--ink); color: #fff; }
+  .install.done { background: var(--teal); color: #fff; }
+  .masonry.is-list .card { display: grid; grid-template-columns: 260px 1fr; }
+  .masonry.is-list .preview { height: 100%; }
+  .masonry.is-list .card.has-preview .body { border-top: 0; border-left: 1px solid var(--line); }
+  .empty { padding: 80px 20px; border: 1px dashed var(--line-2); border-radius: 22px; color: var(--ink-3); text-align: center; }
+
+  /* Mini previews drawn in CSS, one look per skill */
+  .pv { height: 230px; padding: 48px 22px 22px; }
+  .pv-ink { background: #0e0e0e; color: #fff; }
+  .pv-ink b { display: block; margin-top: 14px; font: 400 40px/.95 var(--serif); }
+  .pv-ink i { color: #ff6a3d; }
+  .pv-ink .row { display: flex; gap: 22px; margin-top: 24px; font: 11px var(--mono); color: #aaa; }
+  .pv-ink .row strong { display: block; color: #fff; font: 400 20px var(--serif); }
+  .pv-cream { background: linear-gradient(160deg, #fbf6ee, #f1e6d8); color: #2b2118; }
+  .pv-cream b { display: block; margin-top: 16px; font: 400 44px/.92 var(--serif); }
+  .pv-cream em { color: #b9774a; }
+  .pv-cream hr { margin: 22px 0 10px; border: 0; border-top: 1px solid #d9c6b0; }
+  .pv-cream small { font: 10px var(--mono); letter-spacing: .1em; }
+  .pv-bold { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; background: #fff; }
+  .pv-bold b { font: 800 34px/.9 Inter, sans-serif; letter-spacing: -.05em; }
+  .pv-bold b i { font-family: var(--serif); font-weight: 400; }
+  .pv-bold div { display: grid; align-content: start; gap: 8px; padding: 12px; background: #ef4b2b; color: #fff; font: 800 22px Inter, sans-serif; }
+  .pv-bold div small { font: 9px var(--mono); opacity: .8; }
+  .pv-grad { display: grid; align-content: end; background: radial-gradient(circle at 20% 20%, #ffb6d9, transparent 45%), radial-gradient(circle at 80% 30%, #8fd3ff, transparent 50%), radial-gradient(circle at 50% 90%, #ffd36b, transparent 50%), #f3efff; color: #1b1440; }
+  .pv-grad b { font: 400 34px/1 var(--serif); }
+  .pv-grad span { margin-top: 10px; font: 11px var(--mono); }
+  .pv-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 8px; background: #f4f6fb; }
+  .pv-grid i { border: 1px solid #c9d2e6; border-radius: 8px; background: #fff; }
+  .pv-grid i:nth-child(3n) { background: #dfe6ff; }
+  .pv-grid i:nth-child(5) { grid-column: span 2; background: #3754ff; border-color: #3754ff; }
+  .pv-motion { position: relative; display: grid; place-items: center; background: #101418; }
+  .pv-motion span { position: absolute; width: 60px; height: 60px; border-radius: 18px; background: #6bffb8; animation: bounce 2.4s cubic-bezier(.5, 0, .2, 1) infinite alternate; }
+  .pv-motion span:nth-child(2) { background: #6b4eff; animation-delay: .3s; }
+  .pv-motion span:nth-child(3) { background: #ff9fb8; animation-delay: .6s; }
+  @keyframes bounce { from { transform: translateX(-90px) rotate(0); } to { transform: translateX(90px) rotate(180deg); } }
+  .pv-deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #e9e4dc; }
+  .pv-deck i { aspect-ratio: 16 / 10; border-radius: 6px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+  .pv-deck i:first-child { grid-column: span 3; aspect-ratio: auto; height: 96px; background: #1d2a44; }
+  .pv-review { background: #fff; font: 11px var(--mono); color: #333; }
+  .pv-review p { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .pv-review p b { min-width: 26px; padding: 0 6px; border-radius: 4px; background: #ffe2dc; color: #c33; text-align: center; }
+  .pv-review p b.ok { background: #dff3ef; color: var(--teal); }
+
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 30; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font: 13px var(--mono); opacity: 0; transform: translate(-50%, 12px); transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .hero p { text-align: left; }
+    .layout { grid-template-columns: 1fr; }
+    .filters { position: static; max-height: none; display: flex; gap: 24px; overflow-x: auto; }
+    .filters fieldset { flex: 0 0 auto; }
+    .masonry.is-list .card { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Skill Shelf <span>Hub</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#" aria-current="page">All skills</a>
+    <a href="#">About</a>
+    <a href="#">Convert</a>
+  </nav>
+  <div class="tools"><a class="btn btn-dark" href="#">Publish skills</a><a class="btn" href="#">Sign in</a></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Discover <em data-total>24</em> Skills</h1>
+    <p>Every skill here is written by a designer: a design system, a brand voice, a deck style or a review checklist your AI agent can follow. <a href="#">Why that matters →</a></p>
+  </section>
+
+  <div class="works" aria-label="Works with">
+    <small>Works with</small>
+    <div class="marquee-mask"><div class="marquee" data-marquee></div></div>
+  </div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search by color, font, style or name…" aria-label="Search skills" data-search>
+    </label>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Sort" data-sort>
+        <button type="button" aria-pressed="true" data-value="popular">All time</button>
+        <button type="button" aria-pressed="false" data-value="newest">Newest</button>
+        <button type="button" aria-pressed="false" data-value="az">A–Z</button>
+      </div>
+      <div class="seg" role="group" aria-label="View" data-view>
+        <button type="button" aria-pressed="true" data-value="grid" aria-label="Grid view">▦</button>
+        <button type="button" aria-pressed="false" data-value="list" aria-label="List view">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="filters" aria-label="Filters" data-filters></aside>
+    <section class="results" aria-live="polite">
+      <p class="result-line" data-line></p>
+      <div class="masonry" data-cards></div>
+    </section>
+  </div>
+</main>
+<div class="toast" role="status" data-toast></div>
+
+<script>
+  const tools = [['Claude', '#d97757'], ['Cursor', '#222'], ['Figma', '#a259ff'], ['v0', '#000'], ['Windsurf', '#14b8a6'], ['Gemini', '#4285f4'], ['Codex', '#555'], ['Lovable', '#ff5e5e'], ['Replit', '#f26207'], ['Copilot', '#6e40c9']];
+  const marquee = document.querySelector('[data-marquee]');
+  marquee.innerHTML = [...tools, ...tools].map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join('');
+
+  const P = {
+    ink: '<div class="pv pv-ink"><small style="font:10px var(--mono);color:#888">STUDIO NORTH · EST. 2019</small><b>Design for the <i>next</i> season.</b><div class="row"><span><strong>420+</strong>projects</span><span><strong>98%</strong>repeat</span><span><strong>NYC</strong>based</span></div></div>',
+    cream: '<div class="pv pv-cream"><small>A QUIET JOURNAL · ISSUE 12</small><b>Slow pages, <em>soft</em> light.</b><hr><small>ESSAYS · OBJECTS · INTERVIEWS</small></div>',
+    bold: '<div class="pv pv-bold"><b>Make it <i>loud</i>, make it last.</b><div>3×<small>FASTER LAUNCHES</small>92%<small>KEEP USING IT</small></div></div>',
+    grad: '<div class="pv pv-grad"><b>Soft gradients for calm AI products</b><span>GRAIN · GLASS · BLOOM</span></div>',
+    grid: '<div class="pv pv-grid">' + '<i></i>'.repeat(11) + '</div>',
+    motion: '<div class="pv pv-motion"><span></span><span></span><span></span></div>',
+    deck: '<div class="pv pv-deck">' + '<i></i>'.repeat(4) + '</div>',
+    review: '<div class="pv pv-review"><p><b>P1</b>Two primary buttons compete in the hero</p><p><b>P2</b>Body text contrast is 3.1:1</p><p><b class="ok">OK</b>Spacing follows an 8px scale</p><p><b>P2</b>Card radius changes between sections</p></div>',
+  };
+  const colors = ['#6b4eff', '#0b7a6c', '#ef4b2b', '#1d2a44', '#b9774a', '#3754ff'];
+  const skills = [
+    ['Quiet Editorial', 'studio-north/quiet-editorial', 'aesthetic', 'skill', ['Website & Landing', 'Branding'], 182400, 3, 'ink', ['Fraunces', 'Inter'], ''],
+    ['Grid Systems', 'lena-ortiz/grid-systems', 'engineering', 'skill', ['Design System', 'UI/UX'], 129600, 9, 'grid', ['Geist', 'Geist Mono'], ''],
+    ['Soft Journal', 'paper-and-ink/soft-journal', 'aesthetic', 'skill', ['Docs & Articles', 'Branding'], 98100, 14, 'cream', ['Instrument Serif'], ''],
+    ['Motion Vocabulary', 'kit-lau/motion-vocabulary', 'aesthetic', 'skill', ['Motion Design'], 76200, 6, null, [], 'Gives your agent names for easing, overshoot, stagger and spring, so "make it feel lighter" turns into concrete timing values.'],
+    ['Loud Launch', 'brightside/loud-launch', 'aesthetic', 'skill', ['Website & Landing', 'Marketing'], 61400, 2, 'bold', ['Clash Display', 'Satoshi'], ''],
+    ['Calm Gradients', 'nova-lab/calm-gradients', 'aesthetic', 'prompt', ['Illustration', 'UI/UX'], 58800, 1, 'grad', [], ''],
+    ['Interface Review', 'mira-chen/interface-review', 'engineering', 'skill', ['Design Review', 'UI/UX'], 51300, 5, 'review', [], 'Reviews a screen like a senior designer: hierarchy, contrast, spacing and states, each finding ranked P1 to P3 with a fix.'],
+    ['Spring Physics', 'kit-lau/spring-physics', 'engineering', 'skill', ['Motion Design'], 44700, 11, 'motion', ['Inter'], ''],
+    ['Board Deck', 'slides-co/board-deck', 'aesthetic', 'skill', ['PPT & Deck'], 39900, 8, 'deck', ['Söhne', 'Tiempos'], ''],
+    ['Accessible Forms', 'a11y-guild/accessible-forms', 'engineering', 'skill', ['UI/UX', 'Design System'], 35200, 20, null, [], 'Labels, errors, focus order and keyboard paths for every form pattern, checked against WCAG 2.2 AA.'],
+    ['Isometric Machines', 'ryo-tanaka/isometric', 'aesthetic', 'skill', ['Illustration', 'Diagrams'], 29900, 17, null, ['IBM Plex Mono'], 'Explains a technical idea as a small isometric machine drawn in SVG, with four-tone shading and calm eased motion.'],
+    ['Pitch in Ten', 'slides-co/pitch-in-ten', 'aesthetic', 'prompt', ['PPT & Deck', 'Marketing'], 27100, 4, null, [], 'A ten-slide story arc for a seed pitch, with layouts for problem, traction and the ask.'],
+    ['Token Builder', 'lena-ortiz/token-builder', 'engineering', 'mcp', ['Design System'], 24800, 7, null, ['Geist Mono'], 'Turns a palette and a type scale into named design tokens and exports them as CSS variables or JSON.'],
+    ['Zine Poster', 'paper-and-ink/zine-poster', 'aesthetic', 'skill', ['Illustration', 'Branding'], 19300, 12, null, ['Archivo Black'], 'Photocopy texture, tilted type and two-color print for event posters that look handmade.'],
+    ['Mobile Patterns', 'mira-chen/mobile-patterns', 'engineering', 'skill', ['Mobile App', 'UI/UX'], 17600, 10, null, ['SF Pro'], 'Tab bars, sheets, lists and empty states that follow platform conventions on iOS and Android.'],
+    ['Diagram Studio', 'ryo-tanaka/diagram-studio', 'engineering', 'skill', ['Diagrams'], 12200, 15, null, [], 'Clean flowcharts and architecture diagrams with consistent arrows, labels and a calm palette.'],
+  ];
+
+  const filterGroups = [
+    ['Type', 'type', [['aesthetic', 'Aesthetic'], ['engineering', 'Engineering']]],
+    ['Format', 'format', [['skill', 'Skills'], ['prompt', 'Prompts'], ['mcp', 'MCP']]],
+    ['Use case', 'use', [...new Set(skills.flatMap((s) => s[4]))].map((u) => [u, u])],
+  ];
+  const index = { type: 2, format: 3 };
+  const count = (key, value) => skills.filter((s) => key === 'use' ? s[4].includes(value) : s[index[key]] === value).length;
+  const filters = document.querySelector('[data-filters]');
+  filters.innerHTML = `<h2>Filters</h2>` + filterGroups.map(([title, key, options]) => `
+    <fieldset><legend>${title}</legend>
+      ${options.map(([value, label]) => `<label><input type="checkbox" data-key="${key}" value="${value}">${label}<span>${count(key, value)}</span></label>`).join('')}
+    </fieldset>`).join('') + '<button class="clear" type="button" data-clear>Clear filters</button>';
+
+  const cards = document.querySelector('[data-cards]');
+  const fmt = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : n;
+  const render = (list) => {
+    cards.innerHTML = list.map(([name, repo, type, format, uses, dl, age, pv, fonts, desc], i) => {
+      const initial = repo[0].toUpperCase();
+      const color = colors[repo.length % colors.length];
+      return `<article class="card${pv ? ' has-preview' : ''}">
+        <span class="num">${String(i + 1).padStart(2, '0')}</span>
+        ${pv ? `<div class="preview">${P[pv]}<span class="sample">SAMPLE</span></div>` : ''}
+        <div class="body">
+          <div class="meta"><span class="type ${type}">${type}</span><span class="dl">↓ ${fmt(dl)}</span></div>
+          <h3>${name} <small>↗</small></h3>
+          <p class="author"><span class="avatar" style="background:${color}">${initial}</span>${repo}</p>
+          ${desc ? `<p class="desc">${desc}</p>` : ''}
+          ${fonts.length ? `<div class="fonts">${fonts.map((f) => `<span>${f}</span>`).join('')}</div>` : ''}
+          <div class="tags">${uses.map((u) => `<span>${u}</span>`).join('')}</div>
+          <button class="btn install" type="button" data-install="${repo}">Install</button>
+        </div>
+      </article>`;
+    }).join('') || '<p class="empty">No skills match. Try fewer filters or another word.</p>';
+  };
+
+  let sort = 'popular';
+  const update = () => {
+    const query = document.querySelector('[data-search]').value.trim().toLowerCase();
+    const checked = [...filters.querySelectorAll('input:checked')];
+    const byKey = (key) => checked.filter((c) => c.dataset.key === key).map((c) => c.value);
+    let list = skills.filter((s) => {
+      const text = [s[0], s[1], s[2], s[3], ...s[4], ...s[8], s[9]].join(' ').toLowerCase();
+      if (query && !text.includes(query)) return false;
+      const types = byKey('type'), formats = byKey('format'), uses = byKey('use');
+      if (types.length && !types.includes(s[2])) return false;
+      if (formats.length && !formats.includes(s[3])) return false;
+      if (uses.length && !uses.some((u) => s[4].includes(u))) return false;
+      return true;
+    });
+    list = [...list].sort((a, b) => sort === 'az' ? a[0].localeCompare(b[0]) : sort === 'newest' ? a[6] - b[6] : b[5] - a[5]);
+    render(list);
+    document.querySelector('[data-line]').textContent = `${list.length} of ${skills.length} skills${checked.length ? ` · ${checked.length} filter${checked.length > 1 ? 's' : ''}` : ''}${query ? ` · “${query}”` : ''}`;
+  };
+  document.querySelector('[data-total]').textContent = skills.length;
+
+  document.querySelector('[data-search]').addEventListener('input', update);
+  filters.addEventListener('change', update);
+  filters.querySelector('[data-clear]').addEventListener('click', () => { filters.querySelectorAll('input').forEach((i) => { i.checked = false; }); update(); });
+  const segment = (selector, onChange) => document.querySelector(selector).addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    button.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    onChange(button.dataset.value);
+  });
+  segment('[data-sort]', (value) => { sort = value; update(); });
+  segment('[data-view]', (value) => cards.classList.toggle('is-list', value === 'list'));
+
+  const toast = document.querySelector('[data-toast]');
+  let toastTimer;
+  cards.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-install]');
+    if (!button) return;
+    const command = `npx skills add ${button.dataset.install}`;
+    navigator.clipboard?.writeText(command).catch(() => {});
+    button.textContent = 'Copied ✓';
+    button.classList.add('done');
+    setTimeout(() => { button.textContent = 'Install'; button.classList.remove('done'); }, 1600);
+    toast.textContent = `Copied: ${command}`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+
+  update();
+</script>
+</body>
+</html>

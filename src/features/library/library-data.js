@@ -25,30 +25,15 @@ export const previewImageSets = Object.freeze({
   moodly: [{ src: "./demo/moodly-health/screenshots/library-preview-2x.webp", label: { zh: "情绪签到", en: "Mood check-in" } }],
   reflect: [{ src: "./demo/reflect-journal/screenshots/library-preview-2x.webp", label: { zh: "日记首页", en: "Journal home" } }],
   mimo: [{ src: "./demo/mimo-activities/screenshots/library-preview-2x.webp", label: { zh: "日程轮播", en: "Schedule carousel" } }],
-  "northwind": [
-    { src: "./demo/northwind-analytics/screenshots/library-preview-2x.webp", label: { zh: "首屏", en: "Hero" } },
-    { src: "./demo/northwind-analytics/screenshots/web-screen-2.webp", label: { zh: "功能与客户", en: "Features" } },
-    { src: "./demo/northwind-analytics/screenshots/web-screen-3.webp", label: { zh: "价格方案", en: "Pricing" } }
+  "milo-hart": [
+    { src: "./demo/milo-hart/screenshots/library-preview-2x.webp", label: { zh: "首屏", en: "Hero" } },
+    { src: "./demo/milo-hart/screenshots/web-screen-2.webp", label: { zh: "播客", en: "Podcast" } },
+    { src: "./demo/milo-hart/screenshots/web-screen-3.webp", label: { zh: "专场列表", en: "Specials" } }
   ],
-  "shiguang": [
-    { src: "./demo/shiguang-coffee/screenshots/library-preview-2x.webp", label: { zh: "品牌首屏", en: "Hero" } },
-    { src: "./demo/shiguang-coffee/screenshots/web-screen-2.webp", label: { zh: "当季豆子", en: "Seasonal beans" } },
-    { src: "./demo/shiguang-coffee/screenshots/web-screen-3.webp", label: { zh: "订阅与门店", en: "Plans and stores" } }
-  ],
-  "yuanshan": [
-    { src: "./demo/yuanshan-travel/screenshots/library-preview-2x.webp", label: { zh: "搜索首屏", en: "Search hero" } },
-    { src: "./demo/yuanshan-travel/screenshots/web-screen-2.webp", label: { zh: "精选目的地", en: "Destinations" } },
-    { src: "./demo/yuanshan-travel/screenshots/web-screen-3.webp", label: { zh: "行程与评价", en: "Itinerary and reviews" } }
-  ],
-  "city-gallery": [
-    { src: "./demo/city-gallery/screenshots/library-preview-2x.webp", label: { zh: "主展首屏", en: "Feature exhibition" } },
-    { src: "./demo/city-gallery/screenshots/web-screen-2.webp", label: { zh: "展览列表", en: "Exhibitions" } },
-    { src: "./demo/city-gallery/screenshots/web-screen-3.webp", label: { zh: "开放时间与票价", en: "Hours and tickets" } }
-  ],
-  "qingying": [
-    { src: "./demo/qingying-fitness/screenshots/library-preview-2x.webp", label: { zh: "照片首屏", en: "Hero" } },
-    { src: "./demo/qingying-fitness/screenshots/web-screen-2.webp", label: { zh: "本周课程", en: "Timetable" } },
-    { src: "./demo/qingying-fitness/screenshots/web-screen-3.webp", label: { zh: "教练与会员卡", en: "Coaches and plans" } }
+  "skill-shelf": [
+    { src: "./demo/skill-shelf/screenshots/library-preview-2x.webp", label: { zh: "首屏与筛选", en: "Hero and filters" } },
+    { src: "./demo/skill-shelf/screenshots/web-screen-2.webp", label: { zh: "卡片墙", en: "Card wall" } },
+    { src: "./demo/skill-shelf/screenshots/web-screen-3.webp", label: { zh: "更多 Skill", en: "More skills" } }
   ]
 });
 

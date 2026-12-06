@@ -36,12 +36,13 @@ A user should be able to find a relevant case, understand what makes it useful, 
 3. One sticky scene-filter bar directly below the page header: short category chips with live counts, the current result count, a clear-filters action and one inline search field. There is no category sidebar and no floating search on this route.
 4. A full-width spotlight exhibit for the focused case: authored screens, a short style explanation, scene/use chips, one primary demo action, a browse-the-wall link and previous/next controls.
 5. The case wall: three columns on standard desktop, four on very wide screens, two on tablet and one on mobile. Each case keeps a large authored cover inside a tinted exhibit frame with a museum-label caption beneath it.
+   Each card is one white bordered card: the tinted exhibit frame on top (number and category as small pills), then name, direction and uses, and a footer row pinned to the bottom with one row of tags (never wrapped) and a dark pill open action, so footers line up across a row.
 6. Focused preview / detail.
 7. Source / demo / relevant next action.
 
 ## Web cases
 
-- Cases with `"device": "web"` (category `web`, chip 网页 / Web) are desktop websites: Northwind (data SaaS), 拾光咖啡 (coffee store), 远山旅行 (travel), 城市美术馆 (museum) and 轻盈健身 (fitness booking), generated with the Design arena and reviewed before publishing; their demos live in `demo/<name>/index.html`.
+- Cases with `"device": "web"` (category `web`, chip 网页 / Web) are desktop websites, hand-built from reference sites the owner chose and rewritten with fictional names and original copy (never a real person's or brand's identity): Milo Hart (a comedian's Watch & Listen page: navy, pink, giant type, specials list, filterable clips) and Skill Shelf (a design-skill directory: serif headline, checkbox filters, masonry cards with CSS-drawn samples and copy-to-install). Their demos live in `demo/<name>/index.html`.
 - Their preview profile in `library-preview-config.mjs` is `presentation: "artboard"` at 1440×900. Cards and the spotlight show them in a browser frame (`.browser-frame`: window dots, name bar, 16:10 screenshot) instead of a phone; the detail view uses a 16:10 artboard up to 980px wide where the live page renders at 1440px and is scaled to fit, and the screenshot mode steps through three sections (`library-preview-2x.webp`, `web-screen-2.webp`, `web-screen-3.webp`; `.gitignore` publishes these names).
 - Phone cases are unchanged.
 

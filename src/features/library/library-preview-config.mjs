@@ -25,15 +25,12 @@ export const libraryPreviewCaseIds = Object.freeze([
   "still-form",
   "volt-route",
   // Web cases: desktop pages shown in a browser frame (see webPreviewDevice).
-  "northwind",
-  "shiguang",
-  "yuanshan",
-  "city-gallery",
-  "qingying",
+  "milo-hart",
+  "skill-shelf",
 ]);
 
 export const webPreviewDevice = Object.freeze({ width: 1440, height: 900 });
-export const webCaseIds = new Set(["northwind", "shiguang", "yuanshan", "city-gallery", "qingying"]);
+export const webCaseIds = new Set(["milo-hart", "skill-shelf"]);
 export const isWebCase = (id) => webCaseIds.has(id);
 
 const staticCaseIds = new Set(["fashion", "museum", "news"]);
