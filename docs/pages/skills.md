@@ -1,6 +1,6 @@
 # Skills Page Requirements
 
-Last updated: 2026-11-29
+Last updated: 2026-12-11
 
 ## Page identity
 
@@ -77,7 +77,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 - Skill and Web resource cards remain cards because they represent real independent resources; flattening the page shell must not remove their preview, hover, flip or direct actions.
 - Filters must remain understandable and compact.
 - The desktop filter sidebar is a narrow rail that leaves more width for visual resource cards while keeping category labels and counts readable. It stays sticky next to the results and scrolls inside its own capped height, so every filter remains reachable instead of being cropped or scrolled out of the page.
-- Narrow screens keep the same categories visible without turning the rail into a full-height list: categories sit in compact multi-column rows rather than one long column.
+- At 820px and narrower the category filters become one row of pill chips that swipes sideways (group headings hidden, counts kept, the selected chip filled black), so results start right below the filters instead of after a tall checkbox list.
 - Avoid large unused gutters; the directory should use available desktop width effectively.
 - Skill cards keep a readable minimum width. The flow drops a column before cards become too narrow, so a wider window never produces narrower cards.
 - The Skill wall caps at three columns on desktop. Wider windows grow the cards instead of adding a fourth column, so one screen remains a three-column wall. It drops to two columns below 1180px and one below 720px.

@@ -243,6 +243,16 @@ a.info-card:focus-visible { outline: none; box-shadow: var(--ds-focus-ring); }
 .info-table td { color: var(--ds-color-text-secondary); }
 .info-table code { font: var(--ds-font-size-xs) / 1.4 var(--ds-font-mono); color: var(--ds-color-text-tertiary); }
 
+/* Phones: each row becomes a small card so the "where" column is never cut off. */
+@media (max-width: 640px) {
+  .info-table { min-width: 0; }
+  .info-table thead { display: none; }
+  .info-table tr { display: grid; gap: var(--ds-space-1); padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-color-border-subtle); }
+  .info-table tr:last-child { border-bottom: 0; }
+  .info-table td { padding: 0; border-bottom: 0; }
+  .info-table td:first-child { white-space: normal; }
+}
+
 /* ---- Responsive ---------------------------------------------------------- */
 @media (max-width: 900px) {
   .info-layout { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-8); }

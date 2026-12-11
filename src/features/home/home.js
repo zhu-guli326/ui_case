@@ -324,13 +324,13 @@ function currentLanguage(event) {
 function applyLanguage(event) {
   const language = currentLanguage(event);
   document.documentElement.lang = language === "en" ? "en" : "zh-CN";
-  document.title = language === "en" ? "ONDesign — Design, Build, Create with AI" : "ONDesign · 不止于灵感，更进一步";
+  document.title = language === "en" ? "ONDesign · A free AI UI design workbench" : "ONDesign · 免费的 AI UI 设计工作台";
 
   const description = document.querySelector('meta[name="description"]');
   if (description) {
     description.content = language === "en"
-      ? "ONDesign helps you find real UI references, break down the design, and hand clearer decisions to AI coding."
-      : "ONDesign：看真实参考，拆字体、颜色、组件和设计规则，再交给 AI Coding 去做。";
+      ? "ONDesign: real app and web design cases, UIs generated in several design systems from one sentence, and practice that trains your design eye."
+      : "ONDesign：真实 App 和网页设计案例，一句话生成多种设计系统的界面，再用眼力训练和品味教练练出设计判断。";
   }
 
   document.querySelectorAll("[data-zh][data-en]").forEach((element) => {

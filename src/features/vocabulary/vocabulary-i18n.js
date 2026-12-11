@@ -2,7 +2,7 @@ export const vocabularyTranslations = {
   "vocabulary.metaDescription": { zh: "UI 词典：按类别浏览页面结构、导航、内容、控件和反馈形式。", en: "A UI dictionary for browsing page structures, navigation, content, controls, and feedback patterns." },
   "vocabulary.pageTitle": { zh: "UI 词典 · ONDesign", en: "UI Vocabulary · ONDesign" },
   "vocabulary.skipResults": { zh: "跳到词条列表", en: "Skip to term list" },
-  "vocabulary.backLibrary": { zh: "返回 image2 UI 案例库", en: "Back to the image2 UI library" },
+  "vocabulary.backLibrary": { zh: "返回案例库", en: "Back to the Library" },
   "vocabulary.mainNav": { zh: "主要导航", en: "Main navigation" },
   "vocabulary.heading": { zh: "UI 词典", en: "UI Vocabulary" },
   "vocabulary.heroEyebrow": { zh: "UI 词汇 / 从需求到代码", en: "UI WORDS / FROM REQUEST TO CODE" },

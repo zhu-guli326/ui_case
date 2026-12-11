@@ -58,8 +58,8 @@ export const libraryCopy = Object.freeze({
   zh: {
     modes: { image: "效果图", video: "Demo 视频", live: "可点击 Demo" },
     categories: { all: "全部", web: "网页", culture: "文化", commerce: "电商", editorial: "阅读", travel: "旅行", creative: "工具", wellness: "健康" },
-    title: "image2 UI 风格案例库",
-    description: "image2 UI 风格案例库。",
+    title: "案例库 · ONDesign",
+    description: "ONDesign 案例库：真实的 App 和网页界面，可打开可点击 Demo，看懂它为什么好看，再拿去当参考。",
     pageTitle: "案例库",
     skip: "跳到案例墙",
     search: "搜索案例、场景或风格",
@@ -104,8 +104,8 @@ export const libraryCopy = Object.freeze({
   en: {
     modes: { image: "Screens", video: "Demo video", live: "Interactive demo" },
     categories: { all: "All", web: "Web", culture: "Culture", commerce: "Commerce", editorial: "Editorial", travel: "Travel", creative: "Tools", wellness: "Wellness" },
-    title: "image2 UI Style Library",
-    description: "A visual style library of image2 UI cases.",
+    title: "Case library · ONDesign",
+    description: "ONDesign case library: real app and web interfaces with clickable demos, so you can see why they work and use them as references.",
     pageTitle: "Case library",
     skip: "Skip to the case wall",
     search: "Search cases, scenes or styles",

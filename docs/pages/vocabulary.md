@@ -1,6 +1,6 @@
 # Vocabulary Page Requirements
 
-Last updated: 2026-11-28
+Last updated: 2026-12-11
 
 ## Page identity
 
@@ -65,7 +65,7 @@ The page should behave more like a visual directory + learning reference than a 
 - The primary search field is detached from the content toolbar and remains centered at the bottom of the viewport.
 - Useful secondary actions such as sorting or copying the current filtered view must remain available when they provide real functionality; present them as a lightweight, borderless utility row rather than another card container.
 - Do not keep result-count-only or empty toolbar chrome above the vocabulary content.
-- On desktop pointer devices, the floating search stays icon-sized while idle and expands only on hover or keyboard/input focus; this compact resting state must not block page content.
+- On desktop pointer devices, the floating search stays icon-sized while idle and expands only on hover or keyboard/input focus, also in narrow windows (≤820px); this compact resting state must not block page content. Touch screens always show the full bar with its placeholder.
 - Touch layouts should remain directly usable without requiring hover.
 - The floating search uses the same shared geometry as Library and Skills, while keeping Vocabulary-specific placeholder text, keyboard behavior and search logic.
 - Card behavior and preview behavior should remain consistent inside the page.

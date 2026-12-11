@@ -371,6 +371,8 @@ body.library-page .demo-card-body { background: var(--directory-surface); }
   body.directory-page .directory-toolbar { grid-template-columns: 1fr; border-radius: 10px; }
   body.directory-page .directory-toolbar-actions,
   body.directory-page .directory-result-count { justify-self: end; justify-content: flex-end; }
+  /* Touch screens get the full bar; a narrow window with a mouse keeps the
+   * small resting button until it is hovered or focused. */
   body.directory-page .directory-toolbar > .search-field {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: min(360px, calc(100vw - 24px));
@@ -388,6 +390,12 @@ body.library-page .demo-card-body { background: var(--directory-surface); }
   body.library-page .sidebar-social,
   body.library-page .sidebar-note,
   body.library-page .library-filter-note { display: none; }
+}
+@media (max-width:820px) and (hover:hover) and (pointer:fine) {
+  body.directory-page .directory-toolbar > .search-field:not(:hover):not(:focus-within) {
+    width: var(--directory-floating-search-rest);
+    min-height: var(--directory-floating-search-rest);
+  }
 }
 
 @media (max-width:620px) {
