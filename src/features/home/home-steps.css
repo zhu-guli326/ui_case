@@ -1,0 +1,149 @@
+/* Home "four steps": idea → interface. Each step is a card that shows the real
+ * screen of the tool used in that step and links to it. Phones swipe the cards
+ * sideways instead of stacking four tall cards. */
+.home-steps {
+  padding: var(--ds-space-20) 0 var(--ds-space-16);
+  background: var(--ds-color-bg-container);
+  color: var(--ds-color-text);
+}
+
+.home-steps-head { max-width: 720px; margin-bottom: var(--ds-space-10); }
+.home-steps-eyebrow {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-color-primary);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body.project-home .home-steps-head h2 {
+  margin: 0;
+  color: var(--ds-color-text);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.home-steps-lead {
+  margin: var(--ds-space-4) 0 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-relaxed);
+}
+
+.home-steps-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.home-steps-list > li { display: flex; min-width: 0; }
+
+.home-step {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-5);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-color-bg-container);
+  color: var(--ds-color-text);
+  text-decoration: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.home-step:hover,
+.home-step:focus-visible { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-md); transform: translateY(-4px); }
+
+.home-step-shot {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  margin-bottom: var(--ds-space-5);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-bg-subtle);
+}
+.home-step-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.home-step:hover .home-step-shot img { transform: scale(1.04); }
+
+.home-step-stage,
+.home-step > strong,
+.home-step-copy,
+.home-step-tool { padding-inline: var(--ds-space-2); }
+.home-step-stage {
+  color: var(--ds-color-text-tertiary);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-font-size-xs);
+  letter-spacing: .06em;
+}
+.home-step > strong {
+  margin-top: var(--ds-space-2);
+  font-size: var(--ds-font-size-title-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+.home-step-copy {
+  flex: 1;
+  margin-top: var(--ds-space-2);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-relaxed);
+}
+.home-step-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin-top: var(--ds-space-4);
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+.home-step-tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.home-step:hover .home-step-tool svg { transform: translateX(3px); }
+
+.home-steps-source { display: flex; justify-content: flex-end; margin-top: var(--ds-space-6); }
+.home-steps-source a {
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-sm);
+  text-decoration: none;
+}
+.home-steps-source a:hover { color: var(--ds-color-text); }
+
+@media (max-width: 980px) {
+  .home-steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .home-steps { padding: var(--ds-space-12) 0 var(--ds-space-10); }
+  .home-steps-head { margin-bottom: var(--ds-space-6); }
+  body.project-home .home-steps-head h2 { font-size: 28px; }
+  .home-steps-list {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(var(--ds-space-4) * -1);
+    padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-3);
+    scroll-padding-inline: var(--ds-space-4);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .home-steps-list::-webkit-scrollbar { display: none; }
+  .home-steps-list > li { flex: 0 0 80%; scroll-snap-align: start; }
+  .home-steps-source { justify-content: flex-start; margin-top: var(--ds-space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-step, .home-step-shot img, .home-step-tool svg { transition: none; }
+  .home-step:hover, .home-step:focus-visible { transform: none; }
+  .home-step:hover .home-step-shot img { transform: none; }
+}

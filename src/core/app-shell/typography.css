@@ -283,6 +283,37 @@ body.project-home .system-explainer-heading h2 {
   line-height: var(--type-display-leading);
 }
 
+body.project-home :where(
+  .section-heading > p:last-child,
+  .showcase-copy > p:last-child,
+  .system-explainer-heading > p:last-child,
+  .project-case p
+) {
+  font-family: var(--type-font-body);
+  font-weight: var(--type-body-weight);
+  letter-spacing: var(--type-body-tracking);
+  line-height: var(--type-body-leading);
+}
+
+body.project-home :where(.project-case h3) {
+  font-family: var(--type-font-display);
+  font-weight: var(--type-heading-weight);
+  letter-spacing: var(--type-heading-tracking);
+  line-height: var(--type-heading-leading);
+}
+
+/* Uppercase Latin labels intentionally use the label tracking token in both languages. */
+body.project-home :where(
+  .section-eyebrow,
+  .project-stats span,
+  .project-case > small,
+  .featured-carousel-footer
+) {
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-label-tracking);
+  line-height: var(--type-label-leading);
+}
+
 body.project-home .section-heading h2,
 body.project-home .project-cta h2,
 body.project-home .showcase-copy h2,
@@ -294,96 +325,4 @@ body.project-home .system-explainer-heading h2 {
   max-width: 920px;
   font-size: var(--type-display-size-lg);
   text-wrap: balance;
-}
-
-body.project-home :where(
-  .section-heading > p:last-child,
-  .showcase-copy > p:last-child,
-  .system-explainer-heading > p:last-child,
-  .capability-grid p,
-  .project-case p
-) {
-  font-family: var(--type-font-body);
-  font-weight: var(--type-body-weight);
-  letter-spacing: var(--type-body-tracking);
-  line-height: var(--type-body-leading);
-}
-
-body.project-home :where(.capability-grid strong, .project-case h3) {
-  font-family: var(--type-font-display);
-  font-weight: var(--type-heading-weight);
-  letter-spacing: var(--type-heading-tracking);
-  line-height: var(--type-heading-leading);
-}
-
-/* Uppercase Latin labels intentionally use the label tracking token in both languages. */
-body.project-home :where(
-  .section-eyebrow,
-  .project-stats span,
-  .capability-grid small,
-  .project-case > small,
-  .featured-carousel-footer
-) {
-  font-weight: var(--type-label-weight);
-  letter-spacing: var(--type-label-tracking);
-  line-height: var(--type-label-leading);
-}
-
-/* Learn workflow cards: readable by default, with the portrait sitting slightly lower. */
-body.project-home #capabilities .capability-grid > a > img {
-  object-position: center 58% !important;
-}
-
-body.project-home #capabilities .capability-grid > a > .capability-shade {
-  opacity: 1 !important;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.08) 44%, rgba(0,0,0,.58) 64%, rgba(0,0,0,.94) 82%, rgba(0,0,0,.995) 100%) !important;
-}
-
-body.project-home #capabilities .capability-grid > a > div {
-  bottom: 24px !important;
-  padding-inline: 22px !important;
-  opacity: 1 !important;
-  filter: none !important;
-}
-
-body.project-home #capabilities .capability-grid > a > div > p {
-  color: #fff !important;
-  font-size: 15px !important;
-  line-height: 1.55 !important;
-  text-shadow: 0 1px 12px rgba(0,0,0,.65) !important;
-}
-
-body.project-home #capabilities .capability-grid > a > div > p > span:first-child {
-  display: block !important;
-  margin-bottom: 10px !important;
-  color: #fff !important;
-  font-size: clamp(22px, 1.55vw, 25px) !important;
-  font-weight: 750 !important;
-  line-height: 1.18 !important;
-  text-shadow: 0 2px 16px rgba(0,0,0,.72) !important;
-}
-
-body.project-home #capabilities .capability-grid > a > div > p > span:nth-child(2) {
-  display: block !important;
-  margin-top: 0 !important;
-  color: rgba(255,255,255,.9) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  line-height: 1.45 !important;
-}
-
-body.project-home #capabilities .capability-grid > a > div > p > span:nth-child(3) {
-  display: block !important;
-  margin-top: 9px !important;
-  color: #fff !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  line-height: 1.55 !important;
-}
-
-body.project-home #capabilities .capability-grid > a > small,
-body.project-home #capabilities .capability-grid > a > div,
-body.project-home #capabilities .capability-grid > a > div > p {
-  opacity: 1 !important;
-  visibility: visible !important;
 }

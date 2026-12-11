@@ -78,7 +78,6 @@ body.project-home {
 }
 
 /* LIGHT SECTIONS */
-.project-capabilities,
 .project-cta {
   color-scheme: light;
   --home-section-bg: var(--home-light-bg);
@@ -91,17 +90,14 @@ body.project-home {
   color: var(--home-section-text);
 }
 
-.project-capabilities .section-heading h2,
 .project-cta h2 {
   color: var(--home-section-text);
 }
 
-.project-capabilities .section-heading > p:last-child,
 .project-cta p {
   color: var(--home-section-muted);
 }
 
-.project-capabilities .section-eyebrow,
 .project-cta .section-eyebrow {
   color: var(--ds-color-primary, #18a957);
 }

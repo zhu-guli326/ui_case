@@ -312,41 +312,6 @@ function renderDiscovery(index) {
   }
 }
 
-const CAPABILITY_FIGURES = [
-  {
-    stage: "01 · DEFINE",
-    image: "./assets/home/figures/steve-jobs.webp",
-    alt: { zh: "史蒂夫·乔布斯像素人物肖像", en: "Pixel portrait of Steve Jobs" },
-    name: { zh: "DEFINE", en: "DEFINE" },
-    person: { zh: "史蒂夫·乔布斯", en: "Steve Jobs" },
-    thinking: { zh: "确定目标 / 页面 / 参考", en: "Goal / Page / Reference" },
-  },
-  {
-    stage: "02 · CREATE",
-    image: "./assets/home/figures/leonardo-da-vinci.webp",
-    alt: { zh: "达·芬奇像素人物肖像", en: "Pixel portrait of Leonardo da Vinci" },
-    name: { zh: "CREATE", en: "CREATE" },
-    person: { zh: "达·芬奇", en: "Leonardo da Vinci" },
-    thinking: { zh: "拆解 / 组合 / 视觉方向", en: "Break down / Compose / Visual direction" },
-  },
-  {
-    stage: "03 · BUILD",
-    image: "./assets/home/figures/bill-gates.webp",
-    alt: { zh: "比尔·盖茨像素人物肖像", en: "Pixel portrait of Bill Gates" },
-    name: { zh: "BUILD", en: "BUILD" },
-    person: { zh: "比尔·盖茨", en: "Bill Gates" },
-    thinking: { zh: "Design DNA / AI Coding / Demo", en: "Design DNA / AI Coding / Demo" },
-  },
-  {
-    stage: "04 · ITERATE",
-    image: "./assets/home/figures/thomas-edison.webp",
-    alt: { zh: "爱迪生像素人物肖像", en: "Pixel portrait of Thomas Edison" },
-    name: { zh: "ITERATE", en: "ITERATE" },
-    person: { zh: "爱迪生", en: "Thomas Edison" },
-    thinking: { zh: "对照 / 调整 / 验证", en: "Compare / Refine / Validate" },
-  },
-];
-
 function currentLanguage(event) {
   const detail = event?.detail;
   const eventLanguage = typeof detail === "string" ? detail : detail?.language || detail?.lang || detail?.value;
@@ -354,46 +319,6 @@ function currentLanguage(event) {
   if (SUPPORTED_LANGUAGES.has(window.image2I18n?.language)) return window.image2I18n.language;
   const queryLanguage = new URLSearchParams(location.search).get("lang");
   return SUPPORTED_LANGUAGES.has(queryLanguage) ? queryLanguage : "zh";
-}
-
-function renderCapabilityFigures(language) {
-  const cards = [...document.querySelectorAll("#capabilities .capability-grid > a")];
-  cards.forEach((card, index) => {
-    const figure = CAPABILITY_FIGURES[index];
-    if (!figure) return;
-
-    const image = card.querySelector("img");
-    const shade = card.querySelector(".capability-shade");
-    const stage = card.querySelector("small");
-    const title = card.querySelector("strong");
-    const copy = card.querySelector("p");
-    const imageUrl = new URL(figure.image, location.href).href;
-
-    if (image) {
-      image.src = imageUrl;
-      image.alt = figure.alt[language];
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.style.display = "block";
-      image.style.opacity = "1";
-      image.style.visibility = "visible";
-    }
-    if (shade) {
-      shade.style.background = "linear-gradient(180deg, rgba(0,0,0,0) 38%, rgba(0,0,0,.16) 52%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.96) 100%)";
-    }
-    if (stage) stage.textContent = figure.stage;
-    if (title) {
-      title.removeAttribute("data-zh");
-      title.removeAttribute("data-en");
-      title.textContent = figure.name[language];
-    }
-    if (copy) {
-      copy.removeAttribute("data-zh");
-      copy.removeAttribute("data-en");
-      copy.style.minHeight = "0";
-      copy.innerHTML = `<span style="display:block;font-weight:650;color:#fff">${figure.person[language]}</span><span style="display:block;margin-top:4px">${figure.thinking[language]}</span>`;
-    }
-  });
 }
 
 function applyLanguage(event) {
@@ -412,19 +337,6 @@ function applyLanguage(event) {
     const value = element.dataset[language];
     if (value) element.textContent = value;
   });
-
-  const capabilityEyebrow = document.querySelector("#capabilities .section-eyebrow");
-  const capabilityHeading = document.querySelector("#capabilities .section-heading h2");
-  if (capabilityEyebrow) capabilityEyebrow.textContent = "image2 to ui";
-  if (capabilityHeading) {
-    capabilityHeading.removeAttribute("data-zh");
-    capabilityHeading.removeAttribute("data-en");
-    capabilityHeading.textContent = language === "en"
-      ? "From an idea to a demo, you move through four steps."
-      : "从一个 Idea 到一个 Demo，你需要经历这 4 步。";
-  }
-
-  renderCapabilityFigures(language);
 
   document.querySelectorAll("[data-smart-lang-link]").forEach((link) => {
     const target = new URL(link.dataset.smartLangLink, location.href);
@@ -639,160 +551,6 @@ function initStatsCounter() {
 }
 
 const clamp = (value, min = 0, max = 100) => Math.min(Math.max(value, min), max);
-const round = (value, precision = 3) => Number(value.toFixed(precision));
-const adjust = (value, fromMin, fromMax, toMin, toMax) =>
-  round(toMin + ((toMax - toMin) * (value - fromMin)) / (fromMax - fromMin));
-
-function setWorkflowTiltVars(card, x, y) {
-  const width = card.clientWidth || 1;
-  const height = card.clientHeight || 1;
-  const percentX = clamp((100 / width) * x);
-  const percentY = clamp((100 / height) * y);
-  const centerX = percentX - 50;
-  const centerY = percentY - 50;
-
-  const properties = {
-    "--pointer-x": `${percentX}%`,
-    "--pointer-y": `${percentY}%`,
-    "--background-x": `${adjust(percentX, 0, 100, 35, 65)}%`,
-    "--background-y": `${adjust(percentY, 0, 100, 35, 65)}%`,
-    "--pointer-from-center": `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`,
-    "--pointer-from-top": `${percentY / 100}`,
-    "--pointer-from-left": `${percentX / 100}`,
-    "--rotate-x": `${round(-(centerX / 6.25))}deg`,
-    "--rotate-y": `${round(centerY / 5)}deg`,
-  };
-
-  Object.entries(properties).forEach(([property, value]) => card.style.setProperty(property, value));
-}
-
-function createWorkflowTiltEngine(card) {
-  let rafId = null;
-  let running = false;
-  let lastTs = 0;
-  let currentX = card.clientWidth / 2;
-  let currentY = card.clientHeight / 2;
-  let targetX = currentX;
-  let targetY = currentY;
-
-  const step = (timestamp) => {
-    if (!running) return;
-    if (lastTs === 0) lastTs = timestamp;
-    const deltaSeconds = (timestamp - lastTs) / 1000;
-    lastTs = timestamp;
-    const smoothing = 1 - Math.exp(-deltaSeconds / .14);
-
-    currentX += (targetX - currentX) * smoothing;
-    currentY += (targetY - currentY) * smoothing;
-    setWorkflowTiltVars(card, currentX, currentY);
-
-    const stillMoving = Math.abs(targetX - currentX) > .05 || Math.abs(targetY - currentY) > .05;
-    if (stillMoving) {
-      rafId = requestAnimationFrame(step);
-    } else {
-      running = false;
-      lastTs = 0;
-      rafId = null;
-    }
-  };
-
-  const start = () => {
-    if (running) return;
-    running = true;
-    lastTs = 0;
-    rafId = requestAnimationFrame(step);
-  };
-
-  return {
-    setTarget(x, y) {
-      targetX = x;
-      targetY = y;
-      start();
-    },
-    toCenter() {
-      this.setTarget(card.clientWidth / 2, card.clientHeight / 2);
-    },
-    isSettled() {
-      return Math.hypot(targetX - currentX, targetY - currentY) < .6;
-    },
-    cancel() {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      running = false;
-      lastTs = 0;
-    },
-  };
-}
-
-function enhanceWorkflowCard(card) {
-  if (card.dataset.workflowTiltReady === "true") return;
-  card.dataset.workflowTiltReady = "true";
-
-  const engine = createWorkflowTiltEngine(card);
-  let enterTimer = null;
-  let settleRaf = null;
-
-  const canTilt = () => finePointer.matches && !reducedMotion.matches;
-  const pointerPosition = (event) => {
-    const rect = card.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-  };
-
-  const onPointerEnter = (event) => {
-    if (!canTilt()) return;
-    card.classList.add("workflow-card-active", "workflow-card-entering");
-    if (enterTimer) clearTimeout(enterTimer);
-    enterTimer = window.setTimeout(() => card.classList.remove("workflow-card-entering"), 180);
-    const { x, y } = pointerPosition(event);
-    engine.setTarget(x, y);
-  };
-
-  const onPointerMove = (event) => {
-    if (!canTilt()) return;
-    const { x, y } = pointerPosition(event);
-    engine.setTarget(x, y);
-  };
-
-  const onPointerLeave = () => {
-    if (!canTilt()) return;
-    engine.toCenter();
-    if (settleRaf) cancelAnimationFrame(settleRaf);
-
-    const waitForCenter = () => {
-      if (engine.isSettled()) {
-        card.classList.remove("workflow-card-active", "workflow-card-entering");
-        settleRaf = null;
-        return;
-      }
-      settleRaf = requestAnimationFrame(waitForCenter);
-    };
-
-    settleRaf = requestAnimationFrame(waitForCenter);
-  };
-
-  const reset = () => {
-    engine.cancel();
-    card.classList.remove("workflow-card-active", "workflow-card-entering");
-    card.style.setProperty("--pointer-x", "50%");
-    card.style.setProperty("--pointer-y", "50%");
-    card.style.setProperty("--pointer-from-center", "0");
-    card.style.setProperty("--pointer-from-top", ".5");
-    card.style.setProperty("--pointer-from-left", ".5");
-    card.style.setProperty("--rotate-x", "0deg");
-    card.style.setProperty("--rotate-y", "0deg");
-  };
-
-  card.addEventListener("pointerenter", onPointerEnter);
-  card.addEventListener("pointermove", onPointerMove);
-  card.addEventListener("pointerleave", onPointerLeave);
-  reducedMotion.addEventListener?.("change", reset);
-  finePointer.addEventListener?.("change", reset);
-}
-
-function initWorkflowCardMotion() {
-  document.querySelectorAll("#capabilities .capability-grid > a").forEach(enhanceWorkflowCard);
-}
-
 function loadMotionScript(src) {
   return new Promise((resolve, reject) => {
     const existing = [...document.scripts].find((script) => script.src === src);
@@ -922,32 +680,14 @@ function initHomeMotion() {
     });
   }
 
-  gsap.from("#capabilities .section-heading > *", {
+  gsap.from("#steps .home-steps-list > li", {
     autoAlpha: 0,
-    y: 30,
+    y: 28,
     stagger: .1,
     duration: .7,
     ease: "power3.out",
     clearProps: "opacity,visibility,transform",
-    scrollTrigger: { trigger: "#capabilities", start: "top 76%", once: true },
-  });
-  gsap.from("#capabilities .capability-grid > a", {
-    autoAlpha: 0,
-    filter: "blur(10px)",
-    clipPath: "inset(9% 0 0 0 round 8px)",
-    stagger: .12,
-    duration: .8,
-    ease: "power3.out",
-    clearProps: "opacity,visibility,filter,clipPath",
-    scrollTrigger: { trigger: "#capabilities .capability-grid", start: "top 82%", once: true },
-  });
-  gsap.from("#capabilities .workflow-source", {
-    autoAlpha: 0,
-    y: 12,
-    duration: .5,
-    ease: "power3.out",
-    clearProps: "opacity,visibility,transform",
-    scrollTrigger: { trigger: "#capabilities .capability-grid", start: "bottom 90%", once: true },
+    scrollTrigger: { trigger: "#steps .home-steps-list", start: "top 84%", once: true },
   });
 
   gsap.from("#design-system .showcase-copy > *", {
@@ -1058,7 +798,6 @@ ensureDiscoveryEnhancement();
 renderCarousel();
 scheduleAutoplay();
 initStatsCounter();
-initWorkflowCardMotion();
 
 applyLanguage();
 if (window.image2I18n?.registerPage) window.image2I18n.registerPage((language) => applyLanguage({ detail: language }));

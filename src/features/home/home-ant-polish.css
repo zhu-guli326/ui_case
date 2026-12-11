@@ -1,6 +1,5 @@
 /* Ant Design-inspired Chinese display typography + darker footer image edges. */
-html[lang="zh-CN"] body.project-home #templates .template-gallery-heading h2,
-html[lang="zh-CN"] body.project-home #capabilities .section-heading h2 {
+html[lang="zh-CN"] body.project-home #templates .template-gallery-heading h2 {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
   color: rgba(0, 0, 0, .78) !important;
   font-weight: 400 !important;

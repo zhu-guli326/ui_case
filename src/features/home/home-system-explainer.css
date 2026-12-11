@@ -3,8 +3,7 @@
 
 /* Final Chinese heading tone: intentionally lighter than Ant's default title color
  * because the Home page uses large display-scale headings. */
-html[lang="zh-CN"] .template-gallery-heading h2,
-html[lang="zh-CN"] #capabilities .section-heading h2 {
+html[lang="zh-CN"] .template-gallery-heading h2 {
   color: rgba(0, 0, 0, .68) !important;
   font-weight: 400 !important;
   letter-spacing: -.008em !important;
