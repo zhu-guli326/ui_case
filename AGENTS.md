@@ -88,6 +88,9 @@ Canonical shared files:
 - If navigation needs to change, change the shared shell once so the change applies to every page.
 - When the user asks to redesign one page, do not change the shared header/navigation/footer unless they explicitly ask for a global framework change.
 - Page-specific headers, toolbars, tabs and sidebars are allowed inside `<main>` when they are part of that page's content; they must not masquerade as or replace the global navigation.
+- Every listed public page carries a canonical link plus Open Graph and Twitter tags whose title and description match its `<title>` and meta description, and shares `assets/home/ondesign-social-card.jpg` (1200×630, the cover headline with real Library screens). Retake that image when the home cover changes.
+- `sitemap.xml` lists exactly the listed public pages with a `lastmod`; add a new page to it and drop retired ones. Launcher, Launcher Visual and `404.html` stay out.
+- `404.html` is served by Vercel for any missing path; it sets `<base href="/">` and is `noindex`.
 
 ## 3. Single Source of Truth
 

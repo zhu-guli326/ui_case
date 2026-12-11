@@ -13,7 +13,8 @@
     "privacy.html": "docs/pages/privacy.md",
     "arena.html": "docs/pages/arena.md",
     "taste.html": "docs/pages/taste.md",
-    "drills.html": "docs/pages/drills.md"
+    "drills.html": "docs/pages/drills.md",
+    "404.html": "docs/pages/404.md"
   },
   "redirects": {
     "index.html": "learn.html"
