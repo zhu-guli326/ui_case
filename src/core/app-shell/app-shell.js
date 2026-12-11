@@ -305,7 +305,7 @@
       const raw = link.getAttribute("href");
       if (!raw || raw.startsWith("#") || /^(?:https?:|mailto:|tel:|javascript:)/i.test(raw)) return;
       try {
-        const url = new URL(raw, window.location.href);
+        const url = new URL(raw, document.baseURI);
         if (url.origin !== window.location.origin || !pages.test(url.pathname.split("/").pop() || "")) return;
         url.searchParams.set("lang", language);
         if (new URL(window.location.href).searchParams.get("embed") === "1") url.searchParams.set("embed", "1");
@@ -344,7 +344,7 @@
 
   function routableUrl(value) {
     try {
-      const url = new URL(value, window.location.href);
+      const url = new URL(value, document.baseURI);
       return url.origin === window.location.origin && SHELL_PAGE_PATTERN.test(url.pathname) ? url : null;
     } catch { return null; }
   }
