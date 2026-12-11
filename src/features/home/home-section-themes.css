@@ -20,7 +20,6 @@ body.project-home {
 }
 
 /* DARK SECTIONS */
-.project-hero,
 .featured-cases,
 .project-stats,
 .project-showcase,
@@ -43,7 +42,6 @@ body.project-home {
   background: var(--home-section-bg);
 }
 
-.project-hero h1,
 .project-showcase h2,
 .project-editorial blockquote,
 .project-footer strong,
@@ -52,7 +50,6 @@ body.project-home {
   color: var(--home-section-text);
 }
 
-.project-hero-content > p:not(.project-eyebrow),
 .showcase-copy > p:last-child,
 .project-editorial .editorial-author,
 .project-footer p,
@@ -62,7 +59,6 @@ body.project-home {
   color: var(--home-section-muted);
 }
 
-.project-hero .project-eyebrow,
 .project-showcase .section-eyebrow,
 .project-editorial .section-eyebrow {
   color: rgba(255, 255, 255, .94);

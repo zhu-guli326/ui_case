@@ -1,6 +1,6 @@
 # Learn / Home Page Requirements
 
-Last updated: 2026-11-07
+Last updated: 2026-12-11
 
 ## Page identity
 
@@ -29,7 +29,8 @@ A visitor should quickly understand:
 
 ### Cover and interactive introduction
 
-- Keep the original full-bleed studio photograph and Design DNA title as the first-screen cover.
+- The first-screen cover (`src/features/home/home-cover.css`, imported by `home.css`) must say what ONDesign is and show real UI: on a light background, the left column has the eyebrow "ONDesign · 免费的 AI UI 设计工作台", the H1 "看懂好 UI，让 AI 做出来。" / "See great UI. Let AI build it.", one lead sentence, a primary "开始生成 UI" action (Design arena) and a secondary "浏览设计案例" action (Library), then three numbered tool links: Case library, Design arena, Taste coach. The right column is a decorative wall (`aria-hidden`) of Library screenshots (`demo/<id>/screenshots/library-preview-2x.webp`) in three columns that drift in opposite directions, pause on hover and stand still for reduced motion. Each column holds its screenshots twice so the loop is seamless. Below 980px the order is copy, wall, tools. The old studio photograph cover was replaced on 2026-12-11 because it showed no interface.
+- The home header uses the normal solid chrome from the first screen on (no transparent state).
 - Place the bilingual 3D introduction immediately below the cover, before featured cases. It explains the product in plain language and links to the case library and workflow. The cover scroll link targets this introduction.
 - The cover owns the page H1; the interactive introduction uses an H2.
 - Component source: `@heroui/react` 2.8.5 (official HeroUI), React 18.3.1; `Button` and `HeroUIProvider` are rendered in `src/features/home/home-hero.jsx`. Phosphor icons share the local `Icon` entry. `npm run build:home` emits the self-hosted JS/CSS loaded by `learn.html`.

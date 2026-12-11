@@ -26,24 +26,20 @@
  */
 
 /*
- * Home header has two explicit visual states:
- * 1. Hero / first screen: transparent and integrated into the artwork.
- * 2. After the hero: restore the original solid white navigation chrome.
- *
- * The state is driven by scroll-linked custom properties because the shared
- * header contract intentionally protects its core properties with !important.
+ * Home header: the cover is light, so the header uses the normal solid chrome
+ * from the first screen on (no transparent state over artwork).
  */
 body.project-home > .site-header {
-  --home-nav-bg: rgba(255, 254, 250, 0);
-  --home-nav-border: rgba(221, 217, 208, 0);
-  --home-nav-shadow: rgba(25, 28, 25, 0);
-  --home-nav-ink: #fff;
-  --home-nav-muted: rgba(255, 255, 255, .82);
-  --home-nav-switch-bg: rgba(0, 0, 0, .12);
-  --home-nav-switch-border: rgba(255, 255, 255, .3);
-  --home-nav-active-bg: #fff;
-  --home-nav-active-ink: #171a18;
-  --home-nav-logo-filter: brightness(0) invert(1);
+  --home-nav-bg: #fffefa;
+  --home-nav-border: rgba(221, 217, 208, .58);
+  --home-nav-shadow: rgba(25, 28, 25, .045);
+  --home-nav-ink: #24231f;
+  --home-nav-muted: #77746d;
+  --home-nav-switch-bg: #fffefa;
+  --home-nav-switch-border: #ddd9d0;
+  --home-nav-active-bg: #20231f;
+  --home-nav-active-ink: #fff;
+  --home-nav-logo-filter: none;
 
   position: fixed !important;
   z-index: 60;
@@ -104,61 +100,6 @@ body.project-home > .site-header .global-language-switch button[aria-pressed="tr
   color: var(--home-nav-active-ink) !important;
 }
 
-@supports (animation-timeline: scroll()) {
-  body.project-home > .site-header {
-    animation-name: home-nav-state;
-    animation-duration: 1ms;
-    animation-fill-mode: both;
-    animation-timing-function: steps(1, end);
-    animation-timeline: scroll(root block);
-    animation-range: 0 72vh;
-  }
-}
-
-@keyframes home-nav-state {
-  from {
-    --home-nav-bg: rgba(255, 254, 250, 0);
-    --home-nav-border: rgba(221, 217, 208, 0);
-    --home-nav-shadow: rgba(25, 28, 25, 0);
-    --home-nav-ink: #fff;
-    --home-nav-muted: rgba(255, 255, 255, .82);
-    --home-nav-switch-bg: rgba(0, 0, 0, .12);
-    --home-nav-switch-border: rgba(255, 255, 255, .3);
-    --home-nav-active-bg: #fff;
-    --home-nav-active-ink: #171a18;
-    --home-nav-logo-filter: brightness(0) invert(1);
-  }
-  to {
-    --home-nav-bg: #fffefa;
-    --home-nav-border: rgba(221, 217, 208, .58);
-    --home-nav-shadow: rgba(25, 28, 25, .045);
-    --home-nav-ink: #24231f;
-    --home-nav-muted: #77746d;
-    --home-nav-switch-bg: #fffefa;
-    --home-nav-switch-border: #ddd9d0;
-    --home-nav-active-bg: #20231f;
-    --home-nav-active-ink: #fff;
-    --home-nav-logo-filter: none;
-  }
-}
-
-/* Browsers without scroll timelines keep the normal white chrome below the
- * first screen via a conservative sticky fallback instead of staying transparent. */
-@supports not (animation-timeline: scroll()) {
-  body.project-home > .site-header {
-    --home-nav-bg: #fffefa;
-    --home-nav-border: rgba(221, 217, 208, .58);
-    --home-nav-shadow: rgba(25, 28, 25, .045);
-    --home-nav-ink: #24231f;
-    --home-nav-muted: #77746d;
-    --home-nav-switch-bg: #fffefa;
-    --home-nav-switch-border: #ddd9d0;
-    --home-nav-active-bg: #20231f;
-    --home-nav-active-ink: #fff;
-    --home-nav-logo-filter: none;
-  }
-}
-
 @media (max-width: 700px) {
   body.project-home > .site-header {
     top: 6px !important;
@@ -166,10 +107,6 @@ body.project-home > .site-header .global-language-switch button[aria-pressed="tr
     right: 8px;
     width: calc(100% - 16px) !important;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.project-home > .site-header { animation-timing-function: steps(1, end); }
 }
 
 /* Global first-level nav typography: active, dropdown, and Start Design must use

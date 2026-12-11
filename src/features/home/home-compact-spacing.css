@@ -1,24 +1,4 @@
-/* Home-only vertical rhythm override.
- * Keep the editorial hierarchy, but remove oversized blank bands between
- * sections. Loaded from site-shell before home.css, so !important is used
- * intentionally to protect this page contract from legacy spacing values. */
 
-body.project-home .project-hero {
-  height: 92vh !important;
-  min-height: 620px !important;
-}
-
-body.project-home .project-hero-content {
-  transform: translateY(-12px) !important;
-}
-
-body.project-home .project-hero h1 {
-  margin-bottom: 22px !important;
-}
-
-body.project-home .project-hero-actions {
-  margin-top: 28px !important;
-}
 
 body.project-home .project-stats-grid {
   padding-block: 56px !important;
@@ -152,9 +132,6 @@ body.project-home #templates .home-vocab-card .copy-prompt {
 }
 
 @media (max-width: 680px) {
-  body.project-home .project-hero {
-    min-height: 640px !important;
-  }
 
   body.project-home .project-section {
     padding-block: 56px !important;

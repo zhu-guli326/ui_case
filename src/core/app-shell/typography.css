@@ -272,7 +272,6 @@ html[lang^="zh"] body [data-zh] {
 }
 
 /* Homepage mappings keep its existing scale but consume only global tokens. */
-body.project-home .project-hero h1,
 body.project-home .section-heading h2,
 body.project-home .project-cta h2,
 body.project-home .showcase-copy h2,
@@ -282,10 +281,6 @@ body.project-home .system-explainer-heading h2 {
   font-weight: var(--type-display-weight);
   letter-spacing: var(--type-display-tracking);
   line-height: var(--type-display-leading);
-}
-
-body.project-home .project-hero h1 {
-  font-size: var(--type-display-size-xl);
 }
 
 body.project-home .section-heading h2,
@@ -302,7 +297,6 @@ body.project-home .system-explainer-heading h2 {
 }
 
 body.project-home :where(
-  .project-hero-content > p:not(.project-eyebrow),
   .section-heading > p:last-child,
   .showcase-copy > p:last-child,
   .system-explainer-heading > p:last-child,
@@ -325,8 +319,6 @@ body.project-home :where(.capability-grid strong, .project-case h3) {
 /* Uppercase Latin labels intentionally use the label tracking token in both languages. */
 body.project-home :where(
   .section-eyebrow,
-  .project-eyebrow,
-  .project-scroll,
   .project-stats span,
   .capability-grid small,
   .project-case > small,

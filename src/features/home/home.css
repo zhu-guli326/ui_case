@@ -1,5 +1,5 @@
 @import url("./home-foundation.css");
-@import url("./home-hero-contrast.css");
+@import url("./home-cover.css");
 
 
 /* Discovery visibility guard: custom preview hosts must still respect tab state. */
