@@ -150,6 +150,69 @@
       </div>
     </section>
 
+    <section class="home-rules" id="rules" aria-labelledby="homeRulesTitle" data-active="type">
+      <div class="project-container">
+        <header class="home-rules-head">
+          <p class="home-steps-eyebrow">Design system</p>
+          <h2 id="homeRulesTitle" data-zh="定好规则，每一页都好看。" data-en="Set the rules once. Every page looks right.">定好规则，每一页都好看。</h2>
+          <p class="home-steps-lead" data-zh="设计系统就是四类规则：字体、颜色、间距、组件。点右边的规则，看它管着界面的哪里。" data-en="A design system is four kinds of rules: type, color, spacing and components. Pick a rule to see what it controls.">设计系统就是四类规则：字体、颜色、间距、组件。点右边的规则，看它管着界面的哪里。</p>
+        </header>
+
+        <div class="home-rules-body">
+          <figure class="rules-canvas" aria-hidden="true">
+            <div class="rules-bar"><i></i><i></i><i></i><span>weekly.app</span></div>
+            <div class="rules-screen">
+              <nav class="rules-nav">
+                <b class="rules-logo" data-rule="color" data-spec="Primary">◆ Weekly</b>
+                <span class="rules-links" data-rule="type" data-spec="13 / Medium">Product · Pricing · Docs</span>
+                <span class="rules-btn rules-btn-ghost" data-rule="component" data-spec="Button / Secondary">Log in</span>
+              </nav>
+              <div class="rules-hero">
+                <span class="rules-pill" data-rule="color" data-spec="Primary soft">New · Shared calendars</span>
+                <span class="rules-gap rules-gap-24" data-rule="spacing"><b>24</b></span>
+                <strong class="rules-title" data-rule="type" data-spec="48 / Semibold">Plan your week<br>in one place.</strong>
+                <span class="rules-gap rules-gap-16" data-rule="spacing"><b>16</b></span>
+                <p class="rules-copy" data-rule="type" data-spec="16 / Regular">Tasks, notes and meetings together, so nothing slips.</p>
+                <span class="rules-gap rules-gap-24" data-rule="spacing"><b>24</b></span>
+                <div class="rules-actions">
+                  <span class="rules-btn" data-rule="component color" data-spec="Button / Primary">Start free</span>
+                  <span class="rules-btn rules-btn-ghost" data-rule="component" data-spec="Button / Secondary">See demo</span>
+                </div>
+              </div>
+              <div class="rules-cards">
+                <div class="rules-card"><em data-rule="color" data-spec="Text">Tasks</em><span class="rules-btn rules-btn-sm" data-rule="component">Open</span></div>
+                <div class="rules-card"><em>Notes</em><span class="rules-btn rules-btn-sm" data-rule="component">Open</span></div>
+                <div class="rules-card"><em>Meetings</em><span class="rules-btn rules-btn-sm" data-rule="component">Open</span></div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="rules-list" role="tablist" aria-label="Design rules" aria-orientation="vertical">
+            <button class="rules-rule" type="button" role="tab" aria-selected="true" data-rule-key="type">
+              <span class="rules-rule-icon" aria-hidden="true">Aa</span>
+              <span class="rules-rule-text"><strong data-zh="字体" data-en="Typography">字体</strong><small data-zh="只用 3 个字号：标题 48、正文 16、导航 13。" data-en="Three sizes only: title 48, body 16, nav 13.">只用 3 个字号：标题 48、正文 16、导航 13。</small></span>
+              <span class="rules-sample rules-sample-type" aria-hidden="true"><b>Aa</b><span>Aa</span><small>Aa</small></span>
+            </button>
+            <button class="rules-rule" type="button" role="tab" aria-selected="false" data-rule-key="color">
+              <span class="rules-rule-icon" aria-hidden="true"><i class="rules-icon-color"></i></span>
+              <span class="rules-rule-text"><strong data-zh="颜色" data-en="Color">颜色</strong><small data-zh="一个主色，加上黑、灰、白。主色只给最重要的东西。" data-en="One brand color plus black, gray and white. The brand color is for what matters most.">一个主色，加上黑、灰、白。主色只给最重要的东西。</small></span>
+              <span class="rules-sample rules-sample-color" aria-hidden="true"><i style="background:#18a957"></i><i style="background:#1f1f1f"></i><i style="background:#707070"></i><i style="background:#f5f5f5"></i></span>
+            </button>
+            <button class="rules-rule" type="button" role="tab" aria-selected="false" data-rule-key="spacing">
+              <span class="rules-rule-icon" aria-hidden="true">↕</span>
+              <span class="rules-rule-text"><strong data-zh="间距" data-en="Spacing">间距</strong><small data-zh="只用 8 的倍数。元素越相关，靠得越近。" data-en="Multiples of 8 only. Related things sit closer together.">只用 8 的倍数。元素越相关，靠得越近。</small></span>
+              <span class="rules-sample rules-sample-space" aria-hidden="true"><i style="width:8px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:48px"></i></span>
+            </button>
+            <button class="rules-rule" type="button" role="tab" aria-selected="false" data-rule-key="component">
+              <span class="rules-rule-icon" aria-hidden="true">▢</span>
+              <span class="rules-rule-text"><strong data-zh="组件" data-en="Components">组件</strong><small data-zh="一个按钮定义一次，6 个地方复用，改一处全都跟着变。" data-en="Define the button once and reuse it in 6 places. Change it once, all of them follow.">一个按钮定义一次，6 个地方复用，改一处全都跟着变。</small></span>
+              <span class="rules-sample rules-sample-btn" aria-hidden="true"><i>Primary</i><i>Secondary</i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="project-cta"><div class="project-container project-cta-inner"><div><h2 data-zh="别只收藏喜欢的设计，让它成为下一次设计的起点。" data-en="Don't just save what you like. Make it the starting point for what comes next.">别只收藏喜欢的设计，让它成为下一次设计的起点。</h2></div><div class="project-cta-actions"><a class="button-outline" href="./library.html?lang=zh" data-smart-lang-link="./library.html" data-zh="再看看案例" data-en="Browse more cases">再看看案例</a></div></div></section>
   </main>
 

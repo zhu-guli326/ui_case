@@ -1,0 +1,228 @@
+/* Home "design system" section: a light product screen on the left and the
+ * four rule cards on the right. The active rule (data-active on the section)
+ * outlines the parts of the screen it controls. Default state already shows
+ * the Typography rule, so the section reads without any interaction. */
+.home-rules {
+  padding: var(--ds-space-20) 0;
+  background: var(--ds-color-bg-page);
+  color: var(--ds-color-text);
+}
+.home-rules-head { max-width: 860px; margin-bottom: var(--ds-space-10); }
+body.project-home .home-rules-head h2 {
+  margin: 0;
+  color: var(--ds-color-text);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.home-rules-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: var(--ds-space-6);
+  align-items: start;
+}
+
+/* ---------- product screen ---------- */
+.rules-canvas {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-2xl);
+  background: var(--ds-color-bg-container);
+  box-shadow: var(--ds-shadow-md);
+}
+.rules-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-bg-subtle);
+}
+.rules-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--ds-color-border); }
+.rules-bar span { margin-left: 10px; color: var(--ds-color-text-tertiary); font-size: var(--ds-font-size-xs); }
+
+.rules-screen { padding: var(--ds-space-5) var(--ds-space-8) var(--ds-space-8); }
+.rules-nav { display: flex; align-items: center; gap: var(--ds-space-6); margin-bottom: var(--ds-space-10); }
+.rules-logo { color: var(--ds-color-primary-active); font-size: 15px; font-weight: 700; }
+.rules-links { flex: 1; color: var(--ds-color-text-secondary); font-size: 13px; font-weight: 500; }
+
+.rules-hero { display: flex; flex-direction: column; align-items: flex-start; }
+.rules-pill {
+  padding: 4px 12px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-primary-soft);
+  color: var(--ds-color-primary-active);
+  font-size: 13px;
+  font-weight: 600;
+}
+.rules-title {
+  color: var(--ds-color-text);
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.rules-copy { margin: 0; max-width: 420px; color: var(--ds-color-text-secondary); font-size: 16px; line-height: 1.5; }
+.rules-actions { display: flex; gap: var(--ds-space-3); }
+
+.rules-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--ds-color-primary-active);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-primary-active);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rules-btn-ghost { border-color: var(--ds-color-border); background: #fff; color: var(--ds-color-text); }
+.rules-btn-sm { height: 30px; padding: 0 12px; font-size: 12px; }
+
+.rules-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); margin-top: var(--ds-space-10); }
+.rules-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-4);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-color-bg-subtle);
+}
+.rules-card em { color: var(--ds-color-text); font-size: 14px; font-style: normal; font-weight: 600; }
+
+/* Spacers keep their real size and only become visible for the Spacing rule. */
+.rules-gap { position: relative; display: block; width: 100%; max-width: 260px; }
+.rules-gap-16 { height: 16px; }
+.rules-gap-24 { height: 24px; }
+.rules-gap b {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c2410c;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+}
+
+/* ---------- highlight of the active rule ---------- */
+.rules-canvas [data-rule] { position: relative; transition: outline-color .25s ease, background-color .25s ease, opacity .25s ease; outline: 2px dashed transparent; outline-offset: 4px; }
+.rules-canvas [data-spec]::after {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 8px);
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-primary-active);
+  color: #fff;
+  content: attr(data-spec);
+  font: 600 11px/1.5 var(--ds-font-family, system-ui, sans-serif);
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.rules-title[data-spec]::after { top: 4px; left: calc(100% + 12px); }
+
+.home-rules[data-active="type"] [data-rule~="type"],
+.home-rules[data-active="color"] [data-rule~="color"],
+.home-rules[data-active="component"] [data-rule~="component"] { outline-color: var(--ds-color-primary-active); }
+.home-rules[data-active="type"] [data-rule~="type"]::after,
+.home-rules[data-active="color"] [data-rule~="color"]::after,
+.home-rules[data-active="component"] .rules-actions [data-rule~="component"]::after,
+.home-rules[data-active="component"] .rules-nav [data-rule~="component"]::after { opacity: 1; }
+/* Two labels sit on the hero buttons for Color + Component; show only the
+ * relevant one per rule (the CSS attr label shows the element's spec). */
+.home-rules[data-active="color"] .rules-actions .rules-btn-ghost::after { opacity: 0; }
+.home-rules[data-active="spacing"] .rules-gap { background: repeating-linear-gradient(135deg, rgba(234, 88, 12, .22) 0 4px, rgba(234, 88, 12, .1) 4px 8px); }
+.home-rules[data-active="spacing"] .rules-gap b { opacity: 1; }
+
+/* ---------- rule cards ---------- */
+.rules-list { display: grid; gap: var(--ds-space-3); }
+.rules-rule {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "icon text" "icon sample";
+  gap: var(--ds-space-2) var(--ds-space-4);
+  width: 100%;
+  padding: var(--ds-space-5);
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-color-bg-container);
+  color: var(--ds-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.rules-rule:hover { border-color: var(--ds-color-border); }
+.rules-rule:focus-visible { outline: 2px solid var(--ds-color-primary-active); outline-offset: 2px; }
+.rules-rule[aria-selected="true"] { border-color: var(--ds-color-primary-active); box-shadow: 0 0 0 3px var(--ds-color-primary-soft), var(--ds-shadow-sm); }
+.rules-rule-icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-bg-muted);
+  color: var(--ds-color-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+.rules-rule[aria-selected="true"] .rules-rule-icon { background: var(--ds-color-primary-soft); color: var(--ds-color-primary-active); }
+.rules-icon-color { width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.rules-rule-text { grid-area: text; display: grid; gap: 4px; }
+.rules-rule-text strong { font-size: var(--ds-font-size-title-sm); font-weight: var(--ds-font-weight-semibold); }
+.rules-rule-text small { color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-body); line-height: 1.55; }
+
+.rules-sample { grid-area: sample; display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.rules-sample-type b { font-size: 26px; line-height: 1; }
+.rules-sample-type span { font-size: 16px; }
+.rules-sample-type small { color: var(--ds-color-text-secondary); font-size: 12px; }
+.rules-sample-color i { width: 24px; height: 24px; border: 1px solid rgba(0, 0, 0, .08); border-radius: 50%; }
+.rules-sample-space { align-items: flex-end; }
+.rules-sample-space i { height: 14px; border-radius: 3px; background: rgba(234, 88, 12, .3); }
+.rules-sample-btn i {
+  padding: 4px 10px;
+  border: 1px solid var(--ds-color-primary-active);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-primary-active);
+  color: #fff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+.rules-sample-btn i + i { border-color: var(--ds-color-border); background: #fff; color: var(--ds-color-text); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .home-rules-body { grid-template-columns: 1fr; }
+  .rules-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .home-rules { padding: var(--ds-space-16) 0; }
+  .home-rules-head { margin-bottom: var(--ds-space-8); }
+  .rules-screen { padding: var(--ds-space-4) var(--ds-space-5) var(--ds-space-6); }
+  .rules-nav { margin-bottom: var(--ds-space-8); }
+  .rules-links { display: none; }
+  .rules-nav { justify-content: space-between; }
+  .rules-cards { grid-template-columns: 1fr 1fr; }
+  .rules-cards .rules-card:nth-child(3) { display: none; }
+  .rules-list { grid-template-columns: 1fr; }
+  .rules-rule { padding: var(--ds-space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rules-canvas [data-rule], .rules-canvas [data-spec]::after, .rules-rule { transition: none; }
+}

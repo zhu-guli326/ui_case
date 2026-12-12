@@ -1,6 +1,7 @@
 @import url("./home-foundation.css");
 @import url("./home-cover.css");
 @import url("./home-steps.css");
+@import url("./home-rules.css");
 
 /* Discovery visibility guard: custom preview hosts must still respect tab state. */
 #templates .template-grid .template-card.home-vocab-host[hidden],

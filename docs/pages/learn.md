@@ -109,6 +109,13 @@ The old template gallery is no longer a template catalog. It is a compact “看
 - `UI 词库`: use a real Vocabulary sheet/card asset showing actual UI terms or components; present it in a `3:4` frame.
 - The preview image should use `object-fit: cover` or a controlled crop only when needed to preserve the required frame ratio; do not distort the source image.
 
+### Design-system section (rules)
+
+- Sits between the four steps and the final CTA, on the light page background. Styled only by `src/features/home/home-rules.css` (imported from `home.css`); the rule switching lives in `initHomeRules()` in `home.js`.
+- Left: a code-built product screen (browser bar, nav, hero, three small cards). Right: four rule cards — Typography (48 / 16 / 13), Color (one brand color plus black, gray, white), Spacing (multiples of 8) and Components (one button reused in 6 places).
+- The rule cards are an ARIA `tablist`; the selected rule sets `data-active` on the section and outlines exactly the elements it controls, with a small spec label (for Spacing, the real 24 / 16 / 24 gaps are shaded). Typography is selected by default, so the section reads without interaction. Click, arrow keys, Home and End switch rules.
+- Keep it light and readable: no dark stage, no wires, no auto-running tour. Below 1080px the cards sit under the screen; phones hide the nav links and the third card.
+
 ### Final CTA
 
 - Do not use a full-screen creator quote / self-attribution section before the final CTA unless an explicit later content decision restores it.
@@ -170,7 +177,7 @@ The Home page should feel calm while static and expressive while scrolling. Moti
 - Duplicated navigation or page-specific global header.
 - Oversized vertical whitespace that makes each section feel disconnected from the next.
 - Duplicate parallel Home motion/style/runtime files.
-- A dark design-system demo section (mock app canvas with rule callouts) after the four steps; removed 2026-12-12 because it clashed with the light page and repeated the four-step message. The page goes four steps → final CTA.
+- A dark design-system demo section (mock app canvas with rule callouts) after the four steps; removed 2026-12-12 because it clashed with the light page and repeated the four-step message. It was replaced by the light design-system section below.
 
 ## Modification boundary
 
