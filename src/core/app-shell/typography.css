@@ -274,9 +274,7 @@ html[lang^="zh"] body [data-zh] {
 /* Homepage mappings keep its existing scale but consume only global tokens. */
 body.project-home .section-heading h2,
 body.project-home .project-cta h2,
-body.project-home .showcase-copy h2,
-body.project-home .project-editorial blockquote,
-body.project-home .system-explainer-heading h2 {
+body.project-home .project-editorial blockquote {
   font-family: var(--type-font-display);
   font-weight: var(--type-display-weight);
   letter-spacing: var(--type-display-tracking);
@@ -285,8 +283,6 @@ body.project-home .system-explainer-heading h2 {
 
 body.project-home :where(
   .section-heading > p:last-child,
-  .showcase-copy > p:last-child,
-  .system-explainer-heading > p:last-child,
   .project-case p
 ) {
   font-family: var(--type-font-body);
@@ -316,13 +312,7 @@ body.project-home :where(
 
 body.project-home .section-heading h2,
 body.project-home .project-cta h2,
-body.project-home .showcase-copy h2,
 body.project-home .project-editorial blockquote {
   font-size: var(--type-display-size-md);
 }
 
-body.project-home .system-explainer-heading h2 {
-  max-width: 920px;
-  font-size: var(--type-display-size-lg);
-  text-wrap: balance;
-}

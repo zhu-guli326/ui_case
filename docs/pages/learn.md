@@ -10,7 +10,6 @@ Last updated: 2026-12-12
 - Canonical implementation: `src/features/home/home.css`, `src/features/home/home.js`
 - The four-step section is styled only by `src/features/home/home-steps.css` (imported from `home.css`); it has no dedicated script.
 - The final CTA may keep its small dedicated `src/features/home/home-cta.js` typewriter component as long as it owns only that CTA interaction and does not become a second general Home motion layer.
-- The existing design-system explainer may keep its dedicated visual stylesheet, but new Home behavior must have one clear owner rather than parallel versioned, motion-only or override files.
 
 ## Page goal
 
@@ -110,31 +109,6 @@ The old template gallery is no longer a template catalog. It is a compact “看
 - `UI 词库`: use a real Vocabulary sheet/card asset showing actual UI terms or components; present it in a `3:4` frame.
 - The preview image should use `object-fit: cover` or a controlled crop only when needed to preserve the required frame ratio; do not distort the source image.
 
-### Interactive design-system canvas
-
-The live design-system explainer keeps the central product workspace and the four core rule cards visible together: typography, color, spacing, and component states.
-
-- Keep the black stage and central workspace shell.
-- The four core design-system callouts must remain present in the default desktop state; users should never have to hover to discover that the section contains four rule cards.
-- Scroll/GSAP may still introduce the four callouts in a readable sequence as the section enters view, but after the entrance completes they remain visible.
-- Pointer movement/hover may progressively reveal more of the central workspace structure/content and may enhance the rule cards, but it must not be the only mechanism that makes those cards visible.
-- The visual should communicate that typography, color, spacing and component states are concrete rules applied to the same product canvas.
-- More small design-system signals may appear (grid, radius, state, surface, layout/token references), but they must support the main idea rather than become a dense card wall.
-- Touch/mobile shows the complete explainer without depending on hover.
-- `prefers-reduced-motion: reduce` shows a complete static explainer.
-- The central canvas is a code-built landing page (nav bar, dot grid, pixel blocks, display headline, body copy, secondary + primary actions, three track cards) that consumes the same rules the callouts state: 64 / 16 / 12 type scale, brand primary / secondary / semantic colors, real 24 · 16 · 24 spacers. Do not replace it with a screenshot; overlays cannot be aligned to a cropped bitmap.
-- The section's main message is **why components matter**. The canvas contains five instances of one Button component (nav, hero CTA, three track buttons); shape and states come from one shared definition (`--btn-radius` on the stage), and the fourth callout is the Button / Primary component card with its states and a live instance count.
-- Desktop (≥1181px): each callout is connected to the element it currently explains by a rounded orthogonal wire drawn in an SVG layer. After the entrance, a tour runs Typography → Color → Spacing (short beats: the card lights up, its sample row is marked, the wire re-routes to the matching element with one pulse, and that element shows a dashed spec outline + label) → Components (the climax):
-  1. No component — the five buttons drift apart (different radius / color / height), each labelled with its own values; caption "没有组件：5 个按钮，5 种样子".
-  2. Use the component — wires fan out from the component card to every instance; each snaps to the definition in turn and the count goes 0/5 → 5/5.
-  3. Edit once — radius 6 → 999 on the definition; all instances and the card's own samples change together.
-  4. States follow — Hover / Active / Disabled apply to every instance at once, with a cursor on the hero CTA.
-  A caption pill below the canvas states each phase in the current language.
-- Hovering or focusing a callout holds the tour on that rule; leaving resumes with the next rule. The tour runs only while the stage is in view and the tab is visible. Inactive cards dim but stay readable.
-- Every sample inside a callout is a button (Heading / Body / Supporting text, the three spacers, Primary / Secondary / Success / Info / Warning, Default / Hover / Active / Disabled). Pressing one pins exactly that step on the canvas — Success / Info / Warning each fix that single tone — and plays a short pop + ripple on the element it controls; the tour pauses while a step is pinned. Pressing it again, pressing Escape, or a real click outside the stage unpins and resumes the tour. Works at every width; below the desktop layout, pressing scrolls the canvas into view. Reduced motion pins without the pop or ripple.
-- ≤1180px stacks canvas and cards without wires, caption or tour (≤720px also hides the nav links and track cards). Reduced motion draws the wires statically with no loop or pulse; hover/focus still highlights a rule without motion.
-- Ownership: the entrance reveal stays in `home.js`; wires and the rule tour are owned only by `src/features/home/home-system-explainer.js`; visuals live in `home-system-explainer-base.css`.
-
 ### Final CTA
 
 - Do not use a full-screen creator quote / self-attribution section before the final CTA unless an explicit later content decision restores it.
@@ -171,8 +145,6 @@ The Home page should feel calm while static and expressive while scrolling. Moti
 - Stats: count up once when the section first enters view; do not loop.
 - Discovery: changing tabs should feel like a visual transition, using short blur/scale/fade handoffs instead of a hard image swap. The underlying tab semantics and destinations stay unchanged.
 - Four steps: the cards enter with a short staggered rise; there is no pinning or tilt.
-- Design-system cards: the typography/color/spacing/surface/component cards should assemble into view with staggered depth rather than appear as a static pile.
-- Design-system live explainer: the central product UI establishes first, then the four surrounding typography/spacing/color/state callouts enter in a readable order and remain visible after entry.
 - CTA: the final headline uses the single-run viewport typewriter owned by `home-cta.js`; do not layer the old ScrollReveal animation on top of it. Footer motion remains a restrained reveal.
 - Micro-interactions may include subtle magnetic response on primary links/buttons and pointer-following light in the Hero, but movement must stay small enough that text remains easy to target and read.
 - Avoid permanent looping particles, continuous bouncing, scroll-jacking, excessive blur or simultaneous animation of every element.
@@ -198,6 +170,7 @@ The Home page should feel calm while static and expressive while scrolling. Moti
 - Duplicated navigation or page-specific global header.
 - Oversized vertical whitespace that makes each section feel disconnected from the next.
 - Duplicate parallel Home motion/style/runtime files.
+- A dark design-system demo section (mock app canvas with rule callouts) after the four steps; removed 2026-12-12 because it clashed with the light page and repeated the four-step message. The page goes four steps → final CTA.
 
 ## Modification boundary
 

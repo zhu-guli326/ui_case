@@ -31,8 +31,6 @@
       [q("#overview"), q("#overview .project-stats-grid")],
       [q("#templates"), q("#templates .project-container")],
       [q("#steps"), q("#steps .home-steps-head")],
-      [q("#design-system"), q("#design-system .showcase-copy")],
-      [q("#design-system-live"), q("#design-system-live .system-explainer-heading")],
       [q(".project-cta"), q(".project-cta .project-cta-inner")],
       [q(".project-footer"), q(".project-footer .footer-brand")],
     ].filter(([section, target]) => Boolean(section && target));
@@ -59,8 +57,6 @@
     // intentionally excluded so their top and bottom edges never pull apart.
     const depthLayers = [
       [q("#cases .featured-carousel-track"), -1.8],
-      [q("#design-system .showcase-scene"), -2.8],
-      [q("#design-system-live .system-explainer-stage"), -2.2],
     ].filter(([node]) => Boolean(node));
 
     depthLayers.forEach(([node, amount]) => {
@@ -81,7 +77,7 @@
     });
 
     // Headings retain a soft focus reveal without changing section geometry.
-    qa("main .section-heading h2, main .template-gallery-heading h2, main .showcase-copy h2, main .system-explainer-heading h2, main .project-cta h2")
+    qa("main .section-heading h2, main .template-gallery-heading h2, main .project-cta h2")
       .forEach((heading) => {
         const section = heading.closest("section") || heading;
         gsap.fromTo(heading,
@@ -135,20 +131,6 @@
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
-        transformOrigin: "50% 50%",
-      });
-    }
-
-    const showcaseScene = q("#design-system .showcase-scene");
-    if (showcaseScene) {
-      gsap.to(showcaseScene, {
-        rotationX: .7,
-        rotationY: -.45,
-        duration: 5.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        transformPerspective: 1400,
         transformOrigin: "50% 50%",
       });
     }

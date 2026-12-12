@@ -29,10 +29,6 @@ body.project-home .showcase-scene {
   margin-top: 8px !important;
 }
 
-body.project-home .design-system-explainer {
-  padding-top: 64px !important;
-}
-
 body.project-home .template-gallery {
   padding-block: clamp(64px, 7vw, 88px) !important;
 }
@@ -145,10 +141,6 @@ body.project-home #templates .home-vocab-card .copy-prompt {
   body.project-home .showcase-scene {
     height: 470px !important;
     margin-top: 32px !important;
-  }
-
-  body.project-home .design-system-explainer {
-    padding-top: 56px !important;
   }
 
   body.project-home .template-gallery,
