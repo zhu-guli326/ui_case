@@ -257,6 +257,17 @@ function transitionDiscovery(index) {
 function ensureDiscoveryEnhancement() {
   if (!discoveryStrip || !discoveryTabs.length || !discoveryCards.length) return;
 
+  const tabList = discoveryTabs[0].parentElement;
+  tabList?.setAttribute("role", "tablist");
+  tabList?.addEventListener("keydown", (event) => {
+    const last = discoveryTabs.length - 1;
+    const next = { ArrowRight: activeDiscoveryIndex + 1, ArrowLeft: activeDiscoveryIndex - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = next > last ? 0 : next < 0 ? last : next;
+    transitionDiscovery(target);
+    discoveryTabs[target].focus();
+  });
   discoveryTabs.forEach((tab, index) => {
     tab.setAttribute("role", "tab");
     tab.removeAttribute("target");
@@ -292,7 +303,6 @@ function renderDiscovery(index) {
     const selected = tabIndex === activeDiscoveryIndex;
     tab.classList.toggle("is-active", selected);
     tab.setAttribute("aria-selected", String(selected));
-    tab.setAttribute("aria-pressed", String(selected));
     tab.tabIndex = selected ? 0 : -1;
   });
 

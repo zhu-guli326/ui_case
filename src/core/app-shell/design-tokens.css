@@ -31,13 +31,13 @@
    * focus rings) uses --ds-color-text instead. */
   --ds-color-primary: #18a957;
   --ds-color-primary-hover: #35b86d;
-  --ds-color-primary-active: #128746;
+  --ds-color-primary-active: #0f7a3f;
   --ds-color-primary-soft: #eaf7ef;
   --ds-color-primary-soft-hover: #d8f0e1;
 
   --ds-color-text: #1f1f1f;
   --ds-color-text-secondary: #666666;
-  --ds-color-text-tertiary: #8c8c8c;
+  --ds-color-text-tertiary: #707070;
   --ds-color-text-disabled: #bfbfbf;
   --ds-color-text-inverse: #ffffff;
 

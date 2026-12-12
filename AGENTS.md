@@ -253,6 +253,8 @@ The repository should contain product source and durable development infrastruct
 - Do not keep source files whose only purpose is to preserve how the site used to work.
 - Do not keep unused visual assets after their last production reference has been removed.
 - Do not embed image binaries as base64 in HTML, CSS or JS.
+- Ship media at the size it is shown: images as WebP no wider than 2× their largest display width, with `width`/`height` attributes; card and cover videos as H.264 MP4 with no audio, at most 960px wide, CRF 28, `+faststart`. Grid cards autoplay a short clip (`*-card.mp4`, about 8s) when the full video is large; the detail page keeps the full one.
+- Text colors must reach WCAG AA (4.5:1 for body and small text). Use `--ds-color-text-tertiary` (#707070) for muted gray text and `--ds-color-primary-active` for small green text on light backgrounds; `--ds-color-primary` is for fills and large text.
 - Do not recreate deleted `docs/**`, `references/**`, `tests/**`, `lab/**`, `src/legacy/**`, or feature `legacy/**` process structures unless the user explicitly requests a new product feature that genuinely needs them. The durable page requirement documents under `docs/pages/**` are an explicit exception.
 - Do not create extra agent documentation under feature folders. Update this root `AGENTS.md` instead.
 

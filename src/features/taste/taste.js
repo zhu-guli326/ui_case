@@ -284,7 +284,7 @@ function formatAnswer(raw) {
 const stripTrailer = (raw) => raw.replace(/\n?<!--coach:[a-z]+-->\s*$/, "");
 
 // ---- Rendering -------------------------------------------------------------
-const AVATAR = '<img class="taste-avatar" src="./assets/branding/ondesign-mark.png" width="322" height="348" alt="">';
+const AVATAR = '<img class="taste-avatar" src="./assets/branding/ondesign-mark.webp" width="96" height="103" alt="">';
 
 function userMarkup(turn) {
   const text = t();

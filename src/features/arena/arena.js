@@ -20,7 +20,7 @@ const WEB_WIDTH = 1280;
 const MAX_SYSTEMS = 3;
 const MAX_CONVERSATIONS = 8;
 const PAINT_MS = 700;
-const MARK = "./assets/branding/ondesign-mark.png";
+const MARK = "./assets/branding/ondesign-mark.webp";
 
 // Generation skills: extra expert rules for the AI. The ids match SKILLS in
 // api/design-arena.js. Motion and component states are on by default.
@@ -430,7 +430,7 @@ function turnMarkup(round) {
       <div class="arena-bubble">${round.image ? `<img src="${escapeHtml(round.image)}" alt="">` : ""}${round.text ? `<p>${escapeHtml(round.text)}</p>` : ""}</div>
     </div>
     <div class="arena-reply">
-      <img class="arena-avatar" src="${MARK}" width="322" height="348" alt="">
+      <img class="arena-avatar" src="${MARK}" width="96" height="103" alt="">
       <div class="arena-reply-body">
         <p class="arena-reply-lead" data-lead></p>
         ${round.device === "web" && systems.length > 1 ? switcherMarkup(round, systems) : ""}

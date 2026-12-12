@@ -1,6 +1,6 @@
 # Skills Page Requirements
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Page identity
 
@@ -91,6 +91,7 @@ Category wording can be refined, but three rules hold: the structure stays intui
 - Web card anatomy: preview, then purpose (and a 有源代码 / Source code mark when applicable), name, domain, a description clamped to three lines and one "适合 / Best for" line. The title link is stretched over the whole card and opens the site in a new tab.
 - Every Web preview sits on a generated title tile (site name and domain). It shows while a recording without a poster loads and replaces the preview if the media fails, so a card never shows an empty strip or placeholder copy.
 - Video previews play muted and loop while visible, and pause outside the viewport. Respect reduced-motion preferences by keeping automatic playback off; pointer hover or keyboard focus can explicitly preview the video.
+- A card may autoplay a short `*-card.mp4` clip instead of a large full video; the skill detail page still plays the full cover video.
 - WEB video previews keep their source aspect ratio and use the available card width without a fixed preview height or crop. The preview area is produced by the preview itself, so an entry without an official screenshot gets a generated tile with its own ratio instead of an empty strip. The desktop WEB list gives previews two broad columns; narrow screens use one column.
 - A flipped card state should reveal additional useful content rather than repeat the front.
 - Resources that cannot meaningfully flip should not fake a flip interaction.

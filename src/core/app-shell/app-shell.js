@@ -190,9 +190,9 @@
     header.className = "site-header";
     header.innerHTML = `
       <a class="site-brand" href="${resolveLocalHref("./learn.html")}" aria-label="${language === "en" ? "Back to ONDesign home" : "返回 ONDesign 首页"}">
-        <img class="site-brand-logo" src="${resolveLocalHref("./assets/branding/ondesign-mark.png")}" width="322" height="348" alt="">
+        <img class="site-brand-logo" src="${resolveLocalHref("./assets/branding/ondesign-mark.webp")}" width="96" height="103" alt="">
         <span class="site-brand-copy">
-          <img class="site-brand-wordmark" src="${resolveLocalHref("./assets/branding/ondesign-wordmark.png")}" width="837" height="150" alt="">
+          <img class="site-brand-wordmark" src="${resolveLocalHref("./assets/branding/ondesign-wordmark.webp")}" width="300" height="53" alt="">
           <small>DESIGN STUDIO</small>
         </span>
       </a>

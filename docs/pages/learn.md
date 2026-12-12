@@ -1,6 +1,6 @@
 # Learn / Home Page Requirements
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Page identity
 
@@ -91,6 +91,7 @@ The old template gallery is no longer a template catalog. It is a compact “看
 - Keep the supporting copy short and conversational; explain that users can jump into App, website design, Skills, tools or UI vocabulary.
 - Primary tags: `App 设计`, `官网设计`, `设计 Skill`, `设计工具`, `UI 词库`.
 - The five tags are mutually exclusive tabs/switches, not navigation links. Clicking a tag changes the preview content shown below and updates the active state.
+- The tag group is an ARIA `tablist`: the active tag has `aria-selected="true"`, only it is in the Tab order, and Left/Right/Home/End move between tags.
 - Show only the preview for the currently selected category instead of displaying all five category cards at the same time.
 - Preview cards are normally non-navigation surfaces; the current exception is `App 设计`, whose four image previews are clickable and all enter the case library.
 - Put a compact `查看更多 ↗` link at the lower-right of the section. This link is the navigation action and must update its destination to match the currently selected tag/category.

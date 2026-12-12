@@ -1,6 +1,6 @@
 # Vocabulary Page Requirements
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Page identity
 

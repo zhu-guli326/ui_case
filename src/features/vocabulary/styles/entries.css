@@ -44,7 +44,7 @@
 .entry-variant-specimen.is-navigation > span:first-of-type { background: #d9f2e2; color: #147a43; font-weight: 800; }
 .entry-variant-specimen.is-control { justify-content: space-between; }
 .entry-variant-specimen.is-control .variant-control-dot { width: 16px; height: 16px; padding: 0; border-radius: 50%; background: #b7e77a; }
-.entry-variant-specimen.is-control i { background: #21844f; color: #fff; }
+.entry-variant-specimen.is-control i { background: #1b7444; color: #fff; }
 .entry-variant-specimen.is-content { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .entry-variant-specimen.is-content > span { display: block; height: 28px; padding: 0; border-radius: 5px; background: linear-gradient(135deg, #d8e8de, #91b5a0); }
 .entry-variant-specimen.is-content > span:nth-child(2) { height: 38px; background: linear-gradient(135deg, #dbe7eb, #8ba3b0); }
@@ -162,7 +162,7 @@
 @keyframes variant-spin { to { transform: rotate(1turn); } }
 
 /* Code-rendered term previews. These are deliberately compact, non-interactive component specimens. */
-.vocabulary-preview { --vp-ink: #202a27; --vp-muted: #7a8580; --vp-line: #dfe5df; --vp-panel: #fff; --vp-soft: #f5f7f5; --vp-green: #21844f; --vp-lime: #c8ed83; display: block; position: relative; overflow: hidden; width: 100%; height: 100%; min-height: 0; background: var(--vp-panel); color: var(--vp-ink); font: 500 9px/1.35 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.vocabulary-preview { --vp-ink: #202a27; --vp-muted: #5f6a65; --vp-line: #dfe5df; --vp-panel: #fff; --vp-soft: #f5f7f5; --vp-green: #1b7444; --vp-lime: #c8ed83; display: block; position: relative; overflow: hidden; width: 100%; height: 100%; min-height: 0; background: var(--vp-panel); color: var(--vp-ink); font: 500 9px/1.35 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .vp-canvas { position: relative; width: 100%; height: 100%; min-height: 0; padding: 13px; }
 .vocabulary-preview * { box-sizing: border-box; }
 
@@ -195,10 +195,10 @@
 .entry-tile-visual > .vocabulary-preview { position: absolute; inset: 0; }
 
 .entry-tile-body { display: grid; align-content: start; gap: 6px; padding: 14px 16px 16px; }
-.entry-tile-category { display: flex; align-items: center; gap: 8px; color: var(--directory-tertiary, #8c8c8c); font-size: 11px; letter-spacing: .02em; }
+.entry-tile-category { display: flex; align-items: center; gap: 8px; color: var(--directory-tertiary, #707070); font-size: 11px; letter-spacing: .02em; }
 .entry-tile-category b { padding: 1px 6px; border: 1px solid var(--directory-border, #e5e5e5); border-radius: 4px; color: var(--directory-secondary, #666); font-weight: 500; }
 .entry-tile-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
-.entry-tile-title em { margin-left: 6px; color: var(--directory-tertiary, #8c8c8c); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: 0; }
+.entry-tile-title em { margin-left: 6px; color: var(--directory-tertiary, #707070); font-size: 12px; font-style: normal; font-weight: 500; letter-spacing: 0; }
 .entry-tile-open { all: unset; cursor: pointer; }
 /* Stretch the open button over the whole tile so the tile is one click target. */
 .entry-tile-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
